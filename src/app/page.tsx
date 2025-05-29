@@ -352,6 +352,1038 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Pricing Section */}
+      <section className="py-20 bg-gradient-to-br from-purple-50 to-blue-50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+              AFFORDABLE PRICING PLAN
+            </h2>
+            <p className="text-gray-600 text-lg max-w-2xl mx-auto mb-8">
+              Lorem ipsum dolor sit amet consectetur adipiscing elit dolor
+              posuere vel venenatis eu sit massa volutpat.
+            </p>
+
+            {/* Toggle Switch */}
+            <div className="flex items-center justify-center space-x-4 mb-12">
+              <span className="text-gray-600">Monthly</span>
+              <div className="relative inline-flex items-center">
+                <input type="checkbox" className="sr-only" />
+                <div className="w-14 h-8 bg-blue-600 rounded-full shadow-inner">
+                  <div className="w-6 h-6 bg-white rounded-full shadow transform translate-x-8 transition-transform duration-300 ease-in-out mt-1"></div>
+                </div>
+              </div>
+              <span className="text-gray-600">Annually 20% OFF</span>
+            </div>
+          </div>
+
+          {/* Pricing Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            {/* Primary Plan */}
+            <div className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <div className="flex items-center mb-6">
+                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                  <div className="w-6 h-6 bg-purple-600 rounded-full"></div>
+                </div>
+                <div>
+                  <p className="text-gray-500 text-sm">For individuals</p>
+                  <h3 className="text-2xl font-bold text-gray-800">Primary</h3>
+                </div>
+              </div>
+
+              <p className="text-gray-600 mb-6">
+                Essential AI for startups, freelancers, and small businesses to
+                decide smartly.
+              </p>
+
+              <div className="mb-6">
+                <span className="text-5xl font-bold text-gray-800">$30</span>
+                <span className="text-gray-500 ml-2">/monthly</span>
+                <p className="text-gray-500">$360 per Year</p>
+              </div>
+
+              <div className="bg-purple-100 rounded-xl p-4 mb-6">
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600">Token Available:</span>
+                  <span className="text-2xl font-bold text-purple-600">
+                    530K
+                  </span>
+                </div>
+              </div>
+
+              <div className="mb-8">
+                <h4 className="font-semibold text-gray-800 mb-4">
+                  What&apos;s included
+                </h4>
+                <ul className="space-y-3">
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Shifa AI, Business Plan
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Interview, Domain Checker
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Market and Import Analysis, OCR
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">QR Code, Translation</span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Cookings, Dream, Agriculture
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Teacher, Academic, Upload and Ask
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Buyers and Sellers, Paraphrasing
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-400">
+                      Plagiarism, Muallem, Export Analysis
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-400">
+                      Law AI, Link and Ask, Consultants
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-400">
+                      Meeting Summary, Product Analysis
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-400">
+                      Client Proposal, Competitor Analyst
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-400">
+                      URL Checker, Hidden Link Validation
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-400">
+                      Website Reputation, Email Rep
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-400">
+                      Number Validation, IP Validation
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-400">
+                      Global Trade Procedure, Email
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-400">
+                      Logistics, Global Trade Stats
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200">
+                Get started
+              </button>
+            </div>
+
+            {/* Pro Plan - Featured */}
+            <div className="my-6 md:my-0 bg-gradient-to-br from-purple-500 to-purple-600 rounded-3xl p-8  shadow-xl transform scale-105 relative">
+              <div className="absolute top-4 right-4">
+                <span className="bg-white bg-opacity-20 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                  Popular
+                </span>
+              </div>
+
+              <div className="flex items-center mb-6">
+                <div className="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center mr-4">
+                  <div className="w-6 h-6 bg-white rounded"></div>
+                </div>
+                <div>
+                  <p className="text-purple-100 text-sm">For startups</p>
+                  <h3 className="text-2xl font-bold text-white">Pro</h3>
+                </div>
+              </div>
+
+              <p className="text-purple-100 mb-6">
+                Advanced AI tools for SMEs, exporters, and agencies to scale and
+                grow fast.
+              </p>
+
+              <div className="mb-6">
+                <span className="text-5xl font-bold text-white">$60</span>
+                <span className="text-purple-100 ml-2">/monthly</span>
+                <p className="text-purple-100">$720 per Year</p>
+              </div>
+
+              <div className="bg-white bg-opacity-20 rounded-xl p-4 mb-6">
+                <div className="flex justify-between items-center">
+                  <span className="text-purple-100">Token Available:</span>
+                  <span className="text-2xl font-bold text-white">1.07M</span>
+                </div>
+              </div>
+
+              <div className="mb-8">
+                <h4 className="font-semibold text-white mb-4">
+                  What&apos;s included
+                </h4>
+                <ul className="space-y-3">
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-white rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-purple-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-white">
+                      Shifa AI, Meeting Summary
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-white rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-purple-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-white">
+                      Business Plan, Client Proposal
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-white rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-purple-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-white">
+                      Domain Checker, URL Checker
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-white rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-purple-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-white">
+                      Market Analysis, Export Analysis
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-white rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-purple-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-white">
+                      Import Analysis, IP Validation
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-white rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-purple-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-white">
+                      Global Trade Stats, Cookings, Dreams
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-white rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-purple-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-white">
+                      QR Code, Link and Ask, OCR
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-white rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-purple-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-white">
+                      Translation, Global Trade Procedure
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-white rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-purple-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-white">
+                      Agriculture, Teacher, Academic
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-white rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-purple-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-white">
+                      Paraphrasing, Interview, Email
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-white rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-purple-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-white">
+                      Law AI, Muallem, Upload and Ask
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-purple-200">
+                      Buyers and Sellers, Product Analysis
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-purple-200">
+                      Competitor Analyst, Website Rep
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-purple-200">
+                      Email Rep, Number Validation
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-purple-200">
+                      Hidden Link Validation
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-purple-200">
+                      Logistics, Consultants
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <button className="w-full bg-white text-purple-600 font-semibold py-4 px-6 rounded-full hover:bg-gray-50 transition-colors duration-200">
+                Get started
+              </button>
+            </div>
+
+            {/* Enterprise Plan */}
+            <div className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <div className="flex items-center mb-6">
+                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                  <div className="w-6 h-6 bg-purple-600 transform rotate-45"></div>
+                </div>
+                <div>
+                  <p className="text-gray-500 text-sm">For big companies</p>
+                  <h3 className="text-2xl font-bold text-gray-800">
+                    Enterprise
+                  </h3>
+                </div>
+              </div>
+
+              <p className="text-gray-600 mb-6">
+                Enterprise AI for large SMEs and agencies needing analytics and
+                automation.
+              </p>
+
+              <div className="mb-6">
+                <span className="text-5xl font-bold text-gray-800">$90</span>
+                <span className="text-gray-500 ml-2">/monthly</span>
+                <p className="text-gray-500">$1080 per Year</p>
+              </div>
+
+              <div className="bg-purple-100 rounded-xl p-4 mb-6">
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600">Token Available:</span>
+                  <span className="text-2xl font-bold text-purple-600">
+                    2.2M
+                  </span>
+                </div>
+              </div>
+
+              <div className="mb-8">
+                <h4 className="font-semibold text-gray-800 mb-4">
+                  What&apos;s included
+                </h4>
+                <ul className="space-y-3">
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Shifa AI, Business Plan
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Interview, Domain Checker
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Market and Import Analysis, OCR
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">QR Code, Translation</span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Cookings, Dream, Agriculture
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Teacher, Academic, Upload and Ask
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Buyers and Sellers, Paraphrasing
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Plagiarism, Muallem, Export Analysis
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Law AI, Link and Ask, Consultants
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Meeting Summary, Product Analysis
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Client Proposal, Competitor Analyst
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      URL Checker, Hidden Link Validation
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Website Reputation, Email Rep
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Number Validation, IP Validation
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Global Trade Procedure, Email
+                    </span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-gray-700">
+                      Logistics, Global Trade Stats
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200">
+                Get started
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
