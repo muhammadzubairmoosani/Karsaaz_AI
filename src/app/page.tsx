@@ -1,4 +1,9 @@
+"use client";
+import { useState } from "react";
+
 export default function Home() {
+  const [isAnnual, setIsAnnual] = useState(false);
+
   return (
     <>
       {/* Hero Section */}
@@ -368,14 +373,36 @@ export default function Home() {
 
             {/* Toggle Switch */}
             <div className="flex items-center justify-center space-x-4 mb-12">
-              <span className="text-gray-600">Monthly</span>
+              <span
+                className={`text-gray-600 ${!isAnnual ? "font-semibold" : ""}`}
+              >
+                Monthly
+              </span>
               <div className="relative inline-flex items-center">
-                <input type="checkbox" className="sr-only" />
-                <div className="w-14 h-8 bg-blue-600 rounded-full shadow-inner">
-                  <div className="w-6 h-6 bg-white rounded-full shadow transform translate-x-8 transition-transform duration-300 ease-in-out mt-1"></div>
+                <input
+                  type="checkbox"
+                  className="sr-only"
+                  checked={isAnnual}
+                  onChange={(e) => setIsAnnual(e.target.checked)}
+                />
+                <div
+                  className={`w-14 h-8 rounded-full shadow-inner cursor-pointer transition-colors duration-300 ${
+                    isAnnual ? "bg-blue-600" : "bg-gray-400"
+                  }`}
+                  onClick={() => setIsAnnual(!isAnnual)}
+                >
+                  <div
+                    className={`w-6 h-6 bg-white rounded-full shadow transform transition-transform duration-300 ease-in-out mt-1 ${
+                      isAnnual ? "translate-x-8" : "translate-x-1"
+                    }`}
+                  ></div>
                 </div>
               </div>
-              <span className="text-gray-600">Annually 20% OFF</span>
+              <span
+                className={`text-gray-600 ${isAnnual ? "font-semibold" : ""}`}
+              >
+                Annually 20% OFF
+              </span>
             </div>
           </div>
 
@@ -385,8 +412,13 @@ export default function Home() {
             <div className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
               <div className="flex items-center mb-6">
                 <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
-                  <div className="w-6 h-6 bg-purple-600 rounded-full"></div>
+                  <img
+                    src="/rounded.png"
+                    alt="Primary Plan Icon"
+                    className="w-6 h-6 object-contain"
+                  />
                 </div>
+
                 <div>
                   <p className="text-gray-500 text-sm">For individuals</p>
                   <h3 className="text-2xl font-bold text-gray-800">Primary</h3>
@@ -399,9 +431,15 @@ export default function Home() {
               </p>
 
               <div className="mb-6">
-                <span className="text-5xl font-bold text-gray-800">$30</span>
-                <span className="text-gray-500 ml-2">/monthly</span>
-                <p className="text-gray-500">$360 per Year</p>
+                <span className="text-5xl font-bold text-gray-800">
+                  ${isAnnual ? "24" : "30"}
+                </span>
+                <span className="text-gray-500 ml-2">
+                  /{isAnnual ? "monthly" : "monthly"}
+                </span>
+                <p className="text-gray-500">
+                  ${isAnnual ? "288" : "360"} per Year
+                </p>
               </div>
 
               <div className="bg-purple-100 rounded-xl p-4 mb-6">
@@ -713,7 +751,12 @@ export default function Home() {
             </div>
 
             {/* Pro Plan - Featured */}
-            <div className="my-6 md:my-0 bg-gradient-to-br from-purple-500 to-purple-600 rounded-3xl p-8  shadow-xl transform scale-105 relative">
+            <div
+              className="my-6 md:my-0 rounded-3xl p-8 shadow-xl transform scale-105 relative"
+              style={{
+                background: "linear-gradient(135deg, #DE64F9 0%, #7B43EA 100%)",
+              }}
+            >
               <div className="absolute top-4 right-4">
                 <span className="bg-white bg-opacity-20 text-white px-3 py-1 rounded-full text-sm font-semibold">
                   Popular
@@ -722,7 +765,11 @@ export default function Home() {
 
               <div className="flex items-center mb-6">
                 <div className="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center mr-4">
-                  <div className="w-6 h-6 bg-white rounded"></div>
+                  <img
+                    src="/square.png"
+                    alt="Primary Plan Icon"
+                    className="w-6 h-6 object-contain"
+                  />
                 </div>
                 <div>
                   <p className="text-purple-100 text-sm">For startups</p>
@@ -736,9 +783,13 @@ export default function Home() {
               </p>
 
               <div className="mb-6">
-                <span className="text-5xl font-bold text-white">$60</span>
+                <span className="text-5xl font-bold text-white">
+                  ${isAnnual ? "48" : "60"}
+                </span>
                 <span className="text-purple-100 ml-2">/monthly</span>
-                <p className="text-purple-100">$720 per Year</p>
+                <p className="text-purple-100">
+                  ${isAnnual ? "576" : "720"} per Year
+                </p>
               </div>
 
               <div className="bg-white bg-opacity-20 rounded-xl p-4 mb-6">
@@ -1044,7 +1095,7 @@ export default function Home() {
                 </ul>
               </div>
 
-              <button className="w-full bg-white text-purple-600 font-semibold py-4 px-6 rounded-full hover:bg-gray-50 transition-colors duration-200">
+              <button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200">
                 Get started
               </button>
             </div>
@@ -1053,7 +1104,11 @@ export default function Home() {
             <div className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
               <div className="flex items-center mb-6">
                 <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
-                  <div className="w-6 h-6 bg-purple-600 transform rotate-45"></div>
+                  <img
+                    src="/rectangle.png"
+                    alt="Primary Plan Icon"
+                    className="w-6 h-6 object-contain"
+                  />
                 </div>
                 <div>
                   <p className="text-gray-500 text-sm">For big companies</p>
@@ -1069,9 +1124,13 @@ export default function Home() {
               </p>
 
               <div className="mb-6">
-                <span className="text-5xl font-bold text-gray-800">$90</span>
+                <span className="text-5xl font-bold text-gray-800">
+                  ${isAnnual ? "72" : "90"}
+                </span>
                 <span className="text-gray-500 ml-2">/monthly</span>
-                <p className="text-gray-500">$1080 per Year</p>
+                <p className="text-gray-500">
+                  ${isAnnual ? "864" : "1080"} per Year
+                </p>
               </div>
 
               <div className="bg-purple-100 rounded-xl p-4 mb-6">
