@@ -109,36 +109,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Business Stream Section */}
-      <section className="text-center container mx-auto px-4 sm:px-6 lg:px-8 my-20">
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8">
-          <span className="text-purple-400">Karsaaz Business Stream</span>
-        </h1>
-
-        {/* Description */}
-        <div className="max-w-4xl mx-auto mb-12">
-          <p className="text-gray-600 text-lg mb-4">
-            30+ million records of buyers and sellers, including exporters and
-            importers, to provide accurate insights and data-driven solutions…
-          </p>
-        </div>
-
-        {/* Responsive Video Container */}
-        <div className="relative w-full mx-auto mb-8">
-          <div className="relative pb-[56.25%] h-0 overflow-hidden rounded-xl ">
-            <iframe
-              className="absolute top-0 left-0 w-full h-full rounded-xl"
-              src="https://www.youtube.com/embed/okjrirJ_cOc?si=HN4fM8ZnXR63EZYG"
-              title="YouTube video player"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            ></iframe>
-          </div>
-        </div>
-      </section>
-
       {/* Services Carousel Section */}
       <section className="py-20 overflow-hidden bg-gradient-to-r from-purple-100 to-purple-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 mb-12">
@@ -247,6 +217,136 @@ export default function Home() {
                   alt="IP Reputation Checker"
                   className="w-full h-full object-contain"
                 />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Business Stream Section */}
+      <section className="text-center container mx-auto px-4 sm:px-6 lg:px-8 my-20">
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8">
+          <span className="text-purple-400">Karsaaz Business Stream</span>
+        </h1>
+
+        {/* Description */}
+        <div className="max-w-4xl mx-auto mb-12">
+          <p className="text-gray-600 text-lg mb-4">
+            30+ million records of buyers and sellers, including exporters and
+            importers, to provide accurate insights and data-driven solutions…
+          </p>
+        </div>
+
+        {/* Responsive Video Container */}
+        <div className="relative w-full mx-auto mb-8">
+          <div className="relative pb-[56.25%] h-0 overflow-hidden rounded-xl ">
+            <iframe
+              className="absolute top-0 left-0 w-full h-full rounded-xl"
+              src="https://www.youtube.com/embed/okjrirJ_cOc?si=HN4fM8ZnXR63EZYG"
+              title="YouTube video player"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      {/* Statistics Section */}
+      <section className="py-20 bg-gradient-to-r from-purple-100 to-purple-50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left Side - Content */}
+            <div className="text-left">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">
+                <span className="text-gray-700">Helping businesses</span>
+                <br />
+                <span className="text-purple-400">innovate and grow with</span>
+                <br />
+                <span className="text-purple-400">AI-driven insights</span>
+              </h2>
+              <p className="text-gray-600 text-lg leading-relaxed">
+                We empower users worldwide with smart AI tools and trusted data.
+              </p>
+            </div>
+
+            {/* Right Side - Statistics Grid */}
+            <div className="grid grid-cols-2 gap-8">
+              {/* Active Users */}
+              <div className="text-left">
+                <div className="flex items-start mb-4">
+                  <div className="w-12 h-12  flex items-center justify-center mr-4">
+                    <img
+                      src="/users.png"
+                      alt="Users Icon"
+                      className="w-12 h-12 object-contain"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-3xl font-bold text-gray-800 mb-1">
+                      150,000+
+                    </h3>
+                    <p className="text-gray-500">Active Users</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* AI-Generated Reports */}
+              <div className="text-left">
+                <div className="flex items-start mb-4">
+                  <div className="w-14 h-14 flex items-center justify-center mr-4">
+                    <img
+                      src="/hands.png"
+                      alt="Hands Icon"
+                      className="w-14 h-14 object-contain"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-3xl font-bold text-gray-800 mb-1">
+                      500,000+
+                    </h3>
+                    <p className="text-gray-500">AI-Generated Reports</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Verified Trade Records */}
+              <div className="text-left">
+                <div className="flex items-start mb-4">
+                  <div className="w-12 h-12 flex items-center justify-center mr-4">
+                    <img
+                      src="/click.png"
+                      alt="Click Icon"
+                      className="w-12 h-12 object-contain"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-3xl font-bold text-gray-800 mb-1">
+                      3,000,000+
+                    </h3>
+                    <p className="text-gray-500">Verified Trade Records</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Security Checks */}
+              <div className="text-left">
+                <div className="flex items-start mb-4">
+                  <div className="w-12 h-12 flex items-center justify-center mr-4">
+                    <img
+                      src="/visa.png"
+                      alt="Visa Icon"
+                      className="w-12 h-12 object-contain"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-3xl font-bold text-gray-800 mb-1">
+                      1,200,000+
+                    </h3>
+                    <p className="text-gray-500">Security Checks</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
