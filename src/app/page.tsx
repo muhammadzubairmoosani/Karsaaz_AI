@@ -115,6 +115,169 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Features Section */}
+      <section className="py-12 md:py-16 lg:py-20 relative overflow-hidden min-h-[1046px]">
+        {/* Background Image */}
+        <div className="absolute inset-0 w-full h-full">
+          <Image
+            src="/features-bg.png"
+            alt="Features Background"
+            fill
+            className="object-cover"
+            priority
+          />
+        </div>
+
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+          {/* Header */}
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+              FEATURES
+            </h2>
+            <p className="text-white text-lg max-w-4xl mx-auto opacity-90">
+              Our Tools Simplify And Accelerate Workflows, Foster Creativity,
+              And Enable Others
+              <br />
+              To Create New Products
+            </p>
+          </div>
+
+          {/* Features Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            {/* Feature Card 1 */}
+            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl p-8 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
+              <div className="text-center">
+                {/* Icon */}
+                <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
+                  <img
+                    src="/hammer.png"
+                    alt="Hammer Icon"
+                    className="w-16 h-16 object-contain"
+                  />
+                </div>
+
+                {/* Title */}
+                <h3 className="text-xl font-semibold text-white mb-4">
+                  Shifa AI – Health & Wellness Assistant
+                </h3>
+
+                {/* Description */}
+                <p className="text-white text-sm opacity-80 leading-relaxed">
+                  Describe your symptoms and let Shifa AI provide personalized
+                  wellness guidance. Receive mental health support, symptom
+                  tips, and smart nutrition advice.
+                </p>
+              </div>
+            </div>
+
+            {/* Feature Card 2 */}
+            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl p-8 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
+              <div className="text-center">
+                <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
+                  <img
+                    src="/hammer.png"
+                    alt="Hammer Icon"
+                    className="w-16 h-16 object-contain"
+                  />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-4">
+                  Shifa AI – Health & Wellness Assistant
+                </h3>
+                <p className="text-white text-sm opacity-80 leading-relaxed">
+                  Describe your symptoms and let Shifa AI provide personalized
+                  wellness guidance. Receive mental health support, symptom
+                  tips, and smart nutrition advice.
+                </p>
+              </div>
+            </div>
+
+            {/* Feature Card 3 */}
+            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl p-8 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
+              <div className="text-center">
+                <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
+                  <img
+                    src="/hammer.png"
+                    alt="Hammer Icon"
+                    className="w-16 h-16 object-contain"
+                  />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-4">
+                  Shifa AI – Health & Wellness Assistant
+                </h3>
+                <p className="text-white text-sm opacity-80 leading-relaxed">
+                  Describe your symptoms and let Shifa AI provide personalized
+                  wellness guidance. Receive mental health support, symptom
+                  tips, and smart nutrition advice.
+                </p>
+              </div>
+            </div>
+
+            {/* Feature Card 4 */}
+            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl p-8 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
+              <div className="text-center">
+                <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
+                  <img
+                    src="/hammer.png"
+                    alt="Hammer Icon"
+                    className="w-16 h-16 object-contain"
+                  />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-4">
+                  Shifa AI – Health & Wellness Assistant
+                </h3>
+                <p className="text-white text-sm opacity-80 leading-relaxed">
+                  Describe your symptoms and let Shifa AI provide personalized
+                  wellness guidance. Receive mental health support, symptom
+                  tips, and smart nutrition advice.
+                </p>
+              </div>
+            </div>
+
+            {/* Feature Card 5 */}
+            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl p-8 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
+              <div className="text-center">
+                <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
+                  <img
+                    src="/hammer.png"
+                    alt="Hammer Icon"
+                    className="w-16 h-16 object-contain"
+                  />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-4">
+                  Shifa AI – Health & Wellness Assistant
+                </h3>
+                <p className="text-white text-sm opacity-80 leading-relaxed">
+                  Describe your symptoms and let Shifa AI provide personalized
+                  wellness guidance. Receive mental health support, symptom
+                  tips, and smart nutrition advice.
+                </p>
+              </div>
+            </div>
+
+            {/* Feature Card 6 */}
+            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl p-8 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
+              <div className="text-center">
+                <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
+                  <img
+                    src="/hammer.png"
+                    alt="Hammer Icon"
+                    className="w-16 h-16 object-contain"
+                  />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-4">
+                  Shifa AI – Health & Wellness Assistant
+                </h3>
+                <p className="text-white text-sm opacity-80 leading-relaxed">
+                  Describe your symptoms and let Shifa AI provide personalized
+                  wellness guidance. Receive mental health support, symptom
+                  tips, and smart nutrition advice.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Services Carousel Section */}
       <section className="py-20 overflow-hidden bg-gradient-to-r from-purple-100 to-purple-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 mb-12">
@@ -282,7 +445,7 @@ export default function Home() {
               {/* Active Users */}
               <div className="text-left">
                 <div className="flex items-start mb-4">
-                  <div className="w-16 h-16  flex items-center justify-center mr-4">
+                  <div className="w-16 h-16 flex items-center justify-center mr-4">
                     <img
                       src="/users.png"
                       alt="Users Icon"
@@ -1440,169 +1603,6 @@ export default function Home() {
               <button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200">
                 Get started
               </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="py-12 md:py-16 lg:py-20 relative overflow-hidden min-h-[1046px]">
-        {/* Background Image */}
-        <div className="absolute inset-0 w-full h-full">
-          <Image
-            src="/features-bg.png"
-            alt="Features Background"
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
-          {/* Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">
-              FEATURES
-            </h2>
-            <p className="text-white text-lg max-w-4xl mx-auto opacity-90">
-              Our Tools Simplify And Accelerate Workflows, Foster Creativity,
-              And Enable Others
-              <br />
-              To Create New Products
-            </p>
-          </div>
-
-          {/* Features Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            {/* Feature Card 1 */}
-            <div className="group relative backdrop-blur-xl bg-white/10 border border-white/30 rounded-3xl p-8 transition-all duration-300 hover:bg-white/20 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
-              <div className="text-center">
-                {/* Icon */}
-                <div className="w-20 h-20 mx-auto mb-6 bg-purple-600 bg-opacity-80 rounded-2xl flex items-center justify-center">
-                  <img
-                    src="/hammer.png"
-                    alt="Hammer Icon"
-                    className="w-16 h-16 object-contain"
-                  />
-                </div>
-
-                {/* Title */}
-                <h3 className="text-xl font-semibold text-white mb-4">
-                  Shifa AI – Health & Wellness Assistant
-                </h3>
-
-                {/* Description */}
-                <p className="text-white text-sm opacity-80 leading-relaxed">
-                  Describe your symptoms and let Shifa AI provide personalized
-                  wellness guidance. Receive mental health support, symptom
-                  tips, and smart nutrition advice.
-                </p>
-              </div>
-            </div>
-
-            {/* Feature Card 2 */}
-            <div className="group relative backdrop-blur-xl bg-white/10 border border-white/30 rounded-3xl p-8 transition-all duration-300 hover:bg-white/20 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
-              <div className="text-center">
-                <div className="w-20 h-20 mx-auto mb-6 bg-purple-600 bg-opacity-80 rounded-2xl flex items-center justify-center">
-                  <img
-                    src="/hammer.png"
-                    alt="Hammer Icon"
-                    className="w-16 h-16 object-contain"
-                  />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-4">
-                  Shifa AI – Health & Wellness Assistant
-                </h3>
-                <p className="text-white text-sm opacity-80 leading-relaxed">
-                  Describe your symptoms and let Shifa AI provide personalized
-                  wellness guidance. Receive mental health support, symptom
-                  tips, and smart nutrition advice.
-                </p>
-              </div>
-            </div>
-
-            {/* Feature Card 3 */}
-            <div className="group relative backdrop-blur-xl bg-white/10 border border-white/30 rounded-3xl p-8 transition-all duration-300 hover:bg-white/20 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
-              <div className="text-center">
-                <div className="w-20 h-20 mx-auto mb-6 bg-purple-600 bg-opacity-80 rounded-2xl flex items-center justify-center">
-                  <img
-                    src="/hammer.png"
-                    alt="Hammer Icon"
-                    className="w-16 h-16 object-contain"
-                  />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-4">
-                  Shifa AI – Health & Wellness Assistant
-                </h3>
-                <p className="text-white text-sm opacity-80 leading-relaxed">
-                  Describe your symptoms and let Shifa AI provide personalized
-                  wellness guidance. Receive mental health support, symptom
-                  tips, and smart nutrition advice.
-                </p>
-              </div>
-            </div>
-
-            {/* Feature Card 4 */}
-            <div className="group relative backdrop-blur-xl bg-white/10 border border-white/30 rounded-3xl p-8 transition-all duration-300 hover:bg-white/20 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
-              <div className="text-center">
-                <div className="w-20 h-20 mx-auto mb-6 bg-purple-600 bg-opacity-80 rounded-2xl flex items-center justify-center">
-                  <img
-                    src="/hammer.png"
-                    alt="Hammer Icon"
-                    className="w-16 h-16 object-contain"
-                  />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-4">
-                  Shifa AI – Health & Wellness Assistant
-                </h3>
-                <p className="text-white text-sm opacity-80 leading-relaxed">
-                  Describe your symptoms and let Shifa AI provide personalized
-                  wellness guidance. Receive mental health support, symptom
-                  tips, and smart nutrition advice.
-                </p>
-              </div>
-            </div>
-
-            {/* Feature Card 5 */}
-            <div className="group relative backdrop-blur-xl bg-white/10 border border-white/30 rounded-3xl p-8 transition-all duration-300 hover:bg-white/20 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
-              <div className="text-center">
-                <div className="w-20 h-20 mx-auto mb-6 bg-purple-600 bg-opacity-80 rounded-2xl flex items-center justify-center">
-                  <img
-                    src="/hammer.png"
-                    alt="Hammer Icon"
-                    className="w-16 h-16 object-contain"
-                  />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-4">
-                  Shifa AI – Health & Wellness Assistant
-                </h3>
-                <p className="text-white text-sm opacity-80 leading-relaxed">
-                  Describe your symptoms and let Shifa AI provide personalized
-                  wellness guidance. Receive mental health support, symptom
-                  tips, and smart nutrition advice.
-                </p>
-              </div>
-            </div>
-
-            {/* Feature Card 6 */}
-            <div className="group relative backdrop-blur-xl bg-white/10 border border-white/30 rounded-3xl p-8 transition-all duration-300 hover:bg-white/20 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
-              <div className="text-center">
-                <div className="w-20 h-20 mx-auto mb-6 bg-purple-600 bg-opacity-80 rounded-2xl flex items-center justify-center">
-                  <img
-                    src="/hammer.png"
-                    alt="Hammer Icon"
-                    className="w-16 h-16 object-contain"
-                  />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-4">
-                  Shifa AI – Health & Wellness Assistant
-                </h3>
-                <p className="text-white text-sm opacity-80 leading-relaxed">
-                  Describe your symptoms and let Shifa AI provide personalized
-                  wellness guidance. Receive mental health support, symptom
-                  tips, and smart nutrition advice.
-                </p>
-              </div>
             </div>
           </div>
         </div>
