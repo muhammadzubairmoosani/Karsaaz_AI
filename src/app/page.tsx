@@ -31,9 +31,9 @@ export default function Home() {
 
           {/* Responsive Video Container */}
           <div className="relative w-full mx-auto mb-8">
-            <div className="relative pb-[56.25%] h-0 overflow-hidden rounded-xl shadow-2xl">
+            <div className="relative pb-[56.25%] h-0 overflow-hidden rounded-4xl shadow-2xl">
               <iframe
-                className="absolute top-0 left-0 w-full h-full rounded-xl"
+                className="absolute top-0 left-0 w-full h-full rounded-4xl"
                 src="https://www.youtube.com/embed/jiLi3lrUDQU?si=XFxTCTvao8EMnSfB"
                 title="YouTube video player"
                 frameBorder="0"
@@ -47,7 +47,7 @@ export default function Home() {
       </div>
 
       {/* About Us Section */}
-      <section className="my-20">
+      <section className="py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left Side - Phone Mockup */}
@@ -116,7 +116,7 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="py-12 md:py-16 lg:py-20 relative overflow-hidden min-h-[1046px]">
+      <section className="py-20 md:py-16 lg:py-20 relative overflow-hidden min-h-[1046px]">
         {/* Background Image */}
         <div className="absolute inset-0 w-full h-full">
           <Image
@@ -393,7 +393,7 @@ export default function Home() {
       </section>
 
       {/* Business Stream Section */}
-      <section className="text-center container mx-auto px-4 sm:px-6 lg:px-8 my-20">
+      <section className="py-20 text-center container mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8">
           <span className="text-purple-400">Karsaaz Business Stream</span>
         </h1>
@@ -408,9 +408,9 @@ export default function Home() {
 
         {/* Responsive Video Container */}
         <div className="relative w-full mx-auto mb-8">
-          <div className="relative pb-[56.25%] h-0 overflow-hidden rounded-xl ">
+          <div className="relative pb-[56.25%] h-0 overflow-hidden rounded-4xl ">
             <iframe
-              className="absolute top-0 left-0 w-full h-full rounded-xl"
+              className="absolute top-0 left-0 w-full h-full rounded-4xl"
               src="https://www.youtube.com/embed/okjrirJ_cOc?si=HN4fM8ZnXR63EZYG"
               title="YouTube video player"
               frameBorder="0"
@@ -425,15 +425,18 @@ export default function Home() {
       {/* Statistics Section */}
       <section className="py-20 bg-gradient-to-r from-purple-100 to-purple-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             {/* Left Side - Content */}
-            <div className="text-left">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">
-                <span className="text-gray-700">Helping businesses</span>
+            <div className="text-center lg:text-left mb-8 lg:mb-0">
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                <span className="text-gray-700">
+                  Helping businesses{" "}
+                  <span className="text-purple-400">innovate</span>
+                </span>
                 <br />
-                <span className="text-purple-400">innovate and grow with</span>
-                <br />
-                <span className="text-purple-400">AI-driven insights</span>
+                <span className="text-purple-400">
+                  and grow with AI-driven insights
+                </span>
               </h2>
               <p className="text-gray-600 text-lg leading-relaxed">
                 We empower users worldwide with smart AI tools and trusted data.
@@ -441,7 +444,7 @@ export default function Home() {
             </div>
 
             {/* Right Side - Statistics Grid */}
-            <div className="grid grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
               {/* Active Users */}
               <div className="text-left">
                 <div className="flex items-start mb-4">
@@ -1603,6 +1606,82 @@ export default function Home() {
               <button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200">
                 Get started
               </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Download App Section */}
+      <section className="pb-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative ">
+            <div className="relative  rounded-3xl min-h-[300px] lg:min-h-[393px]">
+              {/* Background Image */}
+              <div className="absolute inset-0 w-full h-full">
+                <Image
+                  src="/download.png"
+                  alt="Download Background"
+                  fill
+                  className="object-cover rounded-3xl"
+                  priority
+                />
+              </div>
+
+              <div className="relative z-10 py-16 px-8 lg:px-16">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                  {/* Left Side - Content */}
+                  <div className="text-left">
+                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8">
+                      Download Your AI. Do it Your Way
+                    </h2>
+
+                    <p className="text-white text-lg md:text-xl leading-relaxed mb-12 opacity-90">
+                      Chat, create, convert, and analyze — all in one powerful
+                      AI app. Karsaaz AI supports multiple languages offering
+                      smart tools for health, legal, business, and more.
+                      It&apos;s voice-enabled, scam-protected, and locally built
+                      for your everyday needs.
+                    </p>
+
+                    {/* Download Buttons */}
+                    <div className="flex flex-col sm:flex-row gap-4">
+                      <a
+                        href="#"
+                        className="inline-block hover:scale-105 transition-transform duration-200"
+                      >
+                        <img
+                          src="/google-play.png"
+                          alt="Get it on Google Play"
+                          className="h-14 w-auto"
+                        />
+                      </a>
+                      <a
+                        href="#"
+                        className="inline-block hover:scale-105 transition-transform duration-200"
+                      >
+                        <img
+                          src="/apple-store.png"
+                          alt="Download on the App Store"
+                          className="h-14 w-auto"
+                        />
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Right Side - Spacer for mobile */}
+                  <div className="hidden lg:block"></div>
+                </div>
+              </div>
+            </div>
+
+            {/* Phone Image - Contained within container */}
+            <div className="absolute -right-6 bottom-0 z-20 hidden md:block">
+              <img
+                src="/download1.png"
+                alt="Hand holding phone with Karsaaz AI app"
+                className="w-64 sm:w-80 md:w-96 lg:w-[500px] xl:w-[600px] object-contain hover:scale-105 transition-transform duration-300 ease-in-out cursor-pointer"
+                style={{ transformOrigin: "bottom right" }}
+              />
             </div>
           </div>
         </div>
