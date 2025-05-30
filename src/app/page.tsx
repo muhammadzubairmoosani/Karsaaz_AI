@@ -956,18 +956,10 @@ export default function Home() {
                 </p>
               </div>
 
-              {/* <div className="bg-white bg-opacity-20 rounded-xl p-4 mb-6">
+              <div className="backdrop-blur-xl bg-white/20 rounded-xl p-4 mb-6">
                 <div className="flex justify-between items-center">
-                  <span className="text-purple-100">Token Available:</span>
+                  <span className="text-white">Token Available:</span>
                   <span className="text-2xl font-bold text-white">1.07M</span>
-                </div>
-              </div> */}
-              <div className="bg-purple-100 rounded-xl p-4 mb-6">
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-600">Token Available:</span>
-                  <span className="text-2xl font-bold text-purple-600">
-                    1.07M
-                  </span>
                 </div>
               </div>
 
