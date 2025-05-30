@@ -282,7 +282,7 @@ export default function Home() {
               {/* Active Users */}
               <div className="text-left">
                 <div className="flex items-start mb-4">
-                  <div className="w-12 h-12  flex items-center justify-center mr-4">
+                  <div className="w-16 h-16  flex items-center justify-center mr-4">
                     <img
                       src="/users.png"
                       alt="Users Icon"
@@ -1479,19 +1479,11 @@ export default function Home() {
               <div className="text-center">
                 {/* Icon */}
                 <div className="w-20 h-20 mx-auto mb-6 bg-purple-600 bg-opacity-80 rounded-2xl flex items-center justify-center">
-                  <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
-                    <svg
-                      className="w-6 h-6 text-white"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M8 10h8v4H8z" />
-                      <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z" />
-                    </svg>
-                  </div>
-                  <div className="absolute bottom-2 right-2 w-6 h-6 bg-yellow-400 rounded-lg flex items-center justify-center">
-                    <span className="text-xs">💬</span>
-                  </div>
+                  <img
+                    src="/hammer.png"
+                    alt="Hammer Icon"
+                    className="w-16 h-16 object-contain"
+                  />
                 </div>
 
                 {/* Title */}
@@ -1512,19 +1504,11 @@ export default function Home() {
             <div className="group relative backdrop-blur-xl bg-white/10 border border-white/30 rounded-3xl p-8 transition-all duration-300 hover:bg-white/20 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
               <div className="text-center">
                 <div className="w-20 h-20 mx-auto mb-6 bg-purple-600 bg-opacity-80 rounded-2xl flex items-center justify-center">
-                  <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
-                    <svg
-                      className="w-6 h-6 text-white"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M8 10h8v4H8z" />
-                      <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z" />
-                    </svg>
-                  </div>
-                  <div className="absolute bottom-2 right-2 w-6 h-6 bg-yellow-400 rounded-lg flex items-center justify-center">
-                    <span className="text-xs">💬</span>
-                  </div>
+                  <img
+                    src="/hammer.png"
+                    alt="Hammer Icon"
+                    className="w-16 h-16 object-contain"
+                  />
                 </div>
                 <h3 className="text-xl font-semibold text-white mb-4">
                   Shifa AI – Health & Wellness Assistant
@@ -1541,19 +1525,11 @@ export default function Home() {
             <div className="group relative backdrop-blur-xl bg-white/10 border border-white/30 rounded-3xl p-8 transition-all duration-300 hover:bg-white/20 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
               <div className="text-center">
                 <div className="w-20 h-20 mx-auto mb-6 bg-purple-600 bg-opacity-80 rounded-2xl flex items-center justify-center">
-                  <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
-                    <svg
-                      className="w-6 h-6 text-white"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M8 10h8v4H8z" />
-                      <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z" />
-                    </svg>
-                  </div>
-                  <div className="absolute bottom-2 right-2 w-6 h-6 bg-yellow-400 rounded-lg flex items-center justify-center">
-                    <span className="text-xs">💬</span>
-                  </div>
+                  <img
+                    src="/hammer.png"
+                    alt="Hammer Icon"
+                    className="w-16 h-16 object-contain"
+                  />
                 </div>
                 <h3 className="text-xl font-semibold text-white mb-4">
                   Shifa AI – Health & Wellness Assistant
@@ -1570,19 +1546,11 @@ export default function Home() {
             <div className="group relative backdrop-blur-xl bg-white/10 border border-white/30 rounded-3xl p-8 transition-all duration-300 hover:bg-white/20 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
               <div className="text-center">
                 <div className="w-20 h-20 mx-auto mb-6 bg-purple-600 bg-opacity-80 rounded-2xl flex items-center justify-center">
-                  <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
-                    <svg
-                      className="w-6 h-6 text-white"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M8 10h8v4H8z" />
-                      <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z" />
-                    </svg>
-                  </div>
-                  <div className="absolute bottom-2 right-2 w-6 h-6 bg-yellow-400 rounded-lg flex items-center justify-center">
-                    <span className="text-xs">💬</span>
-                  </div>
+                  <img
+                    src="/hammer.png"
+                    alt="Hammer Icon"
+                    className="w-16 h-16 object-contain"
+                  />
                 </div>
                 <h3 className="text-xl font-semibold text-white mb-4">
                   Shifa AI – Health & Wellness Assistant
@@ -1599,19 +1567,11 @@ export default function Home() {
             <div className="group relative backdrop-blur-xl bg-white/10 border border-white/30 rounded-3xl p-8 transition-all duration-300 hover:bg-white/20 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
               <div className="text-center">
                 <div className="w-20 h-20 mx-auto mb-6 bg-purple-600 bg-opacity-80 rounded-2xl flex items-center justify-center">
-                  <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
-                    <svg
-                      className="w-6 h-6 text-white"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M8 10h8v4H8z" />
-                      <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z" />
-                    </svg>
-                  </div>
-                  <div className="absolute bottom-2 right-2 w-6 h-6 bg-yellow-400 rounded-lg flex items-center justify-center">
-                    <span className="text-xs">💬</span>
-                  </div>
+                  <img
+                    src="/hammer.png"
+                    alt="Hammer Icon"
+                    className="w-16 h-16 object-contain"
+                  />
                 </div>
                 <h3 className="text-xl font-semibold text-white mb-4">
                   Shifa AI – Health & Wellness Assistant
@@ -1628,19 +1588,11 @@ export default function Home() {
             <div className="group relative backdrop-blur-xl bg-white/10 border border-white/30 rounded-3xl p-8 transition-all duration-300 hover:bg-white/20 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
               <div className="text-center">
                 <div className="w-20 h-20 mx-auto mb-6 bg-purple-600 bg-opacity-80 rounded-2xl flex items-center justify-center">
-                  <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
-                    <svg
-                      className="w-6 h-6 text-white"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M8 10h8v4H8z" />
-                      <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z" />
-                    </svg>
-                  </div>
-                  <div className="absolute bottom-2 right-2 w-6 h-6 bg-yellow-400 rounded-lg flex items-center justify-center">
-                    <span className="text-xs">💬</span>
-                  </div>
+                  <img
+                    src="/hammer.png"
+                    alt="Hammer Icon"
+                    className="w-16 h-16 object-contain"
+                  />
                 </div>
                 <h3 className="text-xl font-semibold text-white mb-4">
                   Shifa AI – Health & Wellness Assistant
