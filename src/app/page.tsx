@@ -143,7 +143,7 @@ export default function Home() {
           </div>
 
           {/* Features Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8  mx-auto">
             {/* Feature Card 1 */}
             <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl p-8 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
               <div className="text-center">
@@ -919,7 +919,7 @@ export default function Home() {
 
             {/* Pro Plan - Featured */}
             <div
-              className="my-6 md:my-0 rounded-3xl p-8 shadow-xl transform scale-105 relative"
+              className="my-6 lg:my-0 rounded-3xl p-8 shadow-xl transform scale-105 relative"
               style={{
                 background: "linear-gradient(135deg, #8E60E4 0%, #B595F1 100%)",
               }}
@@ -1612,7 +1612,7 @@ export default function Home() {
       </section>
 
       {/* Download App Section */}
-      <section className="pb-20">
+      <section className="pb-20 pt-20 lg:pt-44">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative ">
             <div className="relative  rounded-3xl min-h-[300px] lg:min-h-[393px]">
@@ -1652,7 +1652,7 @@ export default function Home() {
                         <img
                           src="/google-play.png"
                           alt="Get it on Google Play"
-                          className="h-14 w-auto"
+                          className="h-16 w-auto"
                         />
                       </a>
                       <a
@@ -1662,7 +1662,7 @@ export default function Home() {
                         <img
                           src="/apple-store.png"
                           alt="Download on the App Store"
-                          className="h-14 w-auto"
+                          className="h-16 w-auto"
                         />
                       </a>
                     </div>
@@ -1675,11 +1675,11 @@ export default function Home() {
             </div>
 
             {/* Phone Image - Contained within container */}
-            <div className="absolute -right-6 bottom-0 z-20 hidden lg:block">
+            <div className="absolute right-0 bottom-1.5 z-20 hidden lg:block">
               <img
                 src="/download1.png"
                 alt="Hand holding phone with Karsaaz AI app"
-                className="w-64 sm:w-80 md:w-96 lg:w-[500px] xl:w-[600px] object-contain hover:scale-105 transition-transform duration-300 ease-in-out cursor-pointer"
+                className="w-64 sm:w-80 md:w-96 lg:w-[450px] xl:w-[450px] object-contain hover:scale-105 transition-transform duration-300 ease-in-out cursor-pointer"
                 style={{ transformOrigin: "bottom right" }}
               />
             </div>
