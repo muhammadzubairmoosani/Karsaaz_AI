@@ -542,6 +542,7 @@ export default function Home() {
               >
                 Monthly
               </span>
+
               <div className="relative inline-flex items-center">
                 <input
                   type="checkbox"
@@ -550,9 +551,7 @@ export default function Home() {
                   onChange={(e) => setIsAnnual(e.target.checked)}
                 />
                 <div
-                  className={`w-14 h-8 rounded-full shadow-inner cursor-pointer transition-colors duration-300 ${
-                    isAnnual ? "bg-blue-600" : "bg-gray-400"
-                  }`}
+                  className={`w-15 h-8 rounded-full shadow-inner cursor-pointer transition-colors duration-300 bg-[#8E60E4]`}
                   onClick={() => setIsAnnual(!isAnnual)}
                 >
                   <div
@@ -562,6 +561,7 @@ export default function Home() {
                   ></div>
                 </div>
               </div>
+
               <span
                 className={`text-gray-600 ${isAnnual ? "font-semibold" : ""}`}
               >
@@ -918,7 +918,7 @@ export default function Home() {
             <div
               className="my-6 md:my-0 rounded-3xl p-8 shadow-xl transform scale-105 relative"
               style={{
-                background: "linear-gradient(135deg, #DE64F9 0%, #7B43EA 100%)",
+                background: "linear-gradient(135deg, #8E60E4 0%, #B595F1 100%)",
               }}
             >
               <div className="absolute top-4 right-4">
@@ -956,10 +956,18 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="bg-white bg-opacity-20 rounded-xl p-4 mb-6">
+              {/* <div className="bg-white bg-opacity-20 rounded-xl p-4 mb-6">
                 <div className="flex justify-between items-center">
                   <span className="text-purple-100">Token Available:</span>
                   <span className="text-2xl font-bold text-white">1.07M</span>
+                </div>
+              </div> */}
+              <div className="bg-purple-100 rounded-xl p-4 mb-6">
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600">Token Available:</span>
+                  <span className="text-2xl font-bold text-purple-600">
+                    1.07M
+                  </span>
                 </div>
               </div>
 
