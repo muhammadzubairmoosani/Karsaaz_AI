@@ -145,7 +145,7 @@ export default function Home() {
           {/* Features Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8  mx-auto">
             {/* Feature Card 1 */}
-            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl p-8 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
+            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl py-10 px-14 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
               <div className="text-center">
                 {/* Icon */}
                 <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
@@ -171,7 +171,7 @@ export default function Home() {
             </div>
 
             {/* Feature Card 2 */}
-            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl p-8 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
+            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl py-10 px-14 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
               <div className="text-center">
                 <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
                   <img
@@ -192,7 +192,7 @@ export default function Home() {
             </div>
 
             {/* Feature Card 3 */}
-            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl p-8 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
+            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl py-10 px-14 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
               <div className="text-center">
                 <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
                   <img
@@ -213,7 +213,7 @@ export default function Home() {
             </div>
 
             {/* Feature Card 4 */}
-            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl p-8 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
+            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl py-10 px-14 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
               <div className="text-center">
                 <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
                   <img
@@ -234,7 +234,7 @@ export default function Home() {
             </div>
 
             {/* Feature Card 5 */}
-            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl p-8 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
+            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl py-10 px-14 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
               <div className="text-center">
                 <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
                   <img
@@ -255,7 +255,7 @@ export default function Home() {
             </div>
 
             {/* Feature Card 6 */}
-            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl p-8 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
+            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl py-10 px-14 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
               <div className="text-center">
                 <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
                   <img
@@ -279,7 +279,7 @@ export default function Home() {
       </section>
 
       {/* Services Carousel Section */}
-      <section className="py-20 overflow-hidden bg-gradient-to-r from-purple-100 to-purple-50">
+      <section className="py-20 mt-20 overflow-hidden bg-gradient-to-r from-purple-100 to-purple-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 mb-12">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
             <span className="text-purple-600">Our AI-Powered Services</span>
@@ -423,7 +423,7 @@ export default function Home() {
       </section>
 
       {/* Statistics Section */}
-      <section className="py-20 bg-gradient-to-r from-purple-100 to-purple-50">
+      <section className="py-20  mb-20 bg-gradient-to-r from-purple-100 to-purple-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             {/* Left Side - Content */}
@@ -1611,8 +1611,252 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FAQ Section */}
+      <section className="py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              Frequently asked questions
+            </h2>
+            <p className="text-gray-600 text-lg max-w-3xl mx-auto">
+              Aenean quis est erat. Pellentesque pretium convallis ligula, vitae
+              euismod nisl vehicula non. In felis leo, faucibus vel sagittis
+              pharetra, varius ullamcorper quam. Suspendisse potenti.
+            </p>
+          </div>
+
+          {/* FAQ Items */}
+          <div className="space-y-4">
+            {/* FAQ Item 1 */}
+            <FAQItem
+              question="Morbi fringilla metus ac lacus dapibus."
+              answer="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris."
+              isOpen={false}
+            />
+
+            {/* FAQ Item 2 - Expanded */}
+            <FAQItem
+              question="What we like to do & what we don't like to do"
+              answer="Sed nec pharetra felis, in ultrices neque. Phasellus varius semper tellus, ac imperdiet erat commodo id. Aenean lobortis justo et velit ornare malesuada. Nam lacus orci, elementum eu odio ac, molestie venenatis turpis. Mauris ex ipsum, dictum gravida pretium sed, molestie nec ante. Sed ac ullamcorper nisl."
+              isOpen={false}
+            />
+
+            {/* FAQ Item 3 */}
+            <FAQItem
+              question="Fusce fermentum tempus sapien a sagittis tellus mattis id. Cras et enim ex."
+              answer="Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+              isOpen={false}
+            />
+
+            {/* FAQ Item 4 */}
+            <FAQItem
+              question="Nunc aliquam tempus iaculis. Ut eu imperdiet velit."
+              answer="At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident."
+              isOpen={false}
+            />
+
+            {/* FAQ Item 5 */}
+            <FAQItem
+              question="Nam sit amet neque auctor, dignissim augue eu, condimentum justo."
+              answer="Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt."
+              isOpen={false}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Get in Touch Section */}
+      <section className="py-20 relative overflow-hidden min-h-[800px]">
+        {/* Background Image */}
+        <div className="absolute inset-0 w-full h-full">
+          <Image
+            src="/download2.png"
+            alt="Get in Touch Background"
+            fill
+            className="object-cover"
+            priority
+          />
+        </div>
+
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          {/* Header */}
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              Get in touch
+            </h2>
+            <p className="text-white text-lg max-w-3xl mx-auto opacity-90">
+              Reach out, and let&apos;s create a universe of possibilities
+              together!
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-8">
+            {/* Left Side - Contact Form */}
+            <div>
+              <div className="mb-8">
+                <h3 className="text-2xl font-bold text-white mb-4">
+                  Let&apos;s connect constellations
+                </h3>
+                <p className="text-white opacity-80">
+                  Let&apos;s align our constellations! Reach out and let the
+                  magic of collaboration illuminate our skies.
+                </p>
+              </div>
+
+              <form className="space-y-6">
+                {/* Name Fields */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <input
+                      type="text"
+                      placeholder="First Name"
+                      className="w-full backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl px-4 py-4 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200"
+                    />
+                  </div>
+                  <div>
+                    <input
+                      type="text"
+                      placeholder="Last Name"
+                      className="w-full backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl px-4 py-4 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200"
+                    />
+                  </div>
+                </div>
+
+                {/* Email */}
+                <div>
+                  <input
+                    type="email"
+                    placeholder="Email"
+                    className="w-full backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl px-4 py-4 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200"
+                  />
+                </div>
+
+                {/* Phone */}
+                <div>
+                  <input
+                    type="tel"
+                    placeholder="Phone Number"
+                    className="w-full backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl px-4 py-4 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200"
+                  />
+                </div>
+
+                {/* Message */}
+                <div>
+                  <textarea
+                    placeholder="Message"
+                    rows={4}
+                    className="w-full backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl px-4 py-4 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200 resize-none"
+                  ></textarea>
+                </div>
+
+                {/* Submit Button */}
+                <div>
+                  <button
+                    type="submit"
+                    className="w-full bg-white text-purple-600 font-semibold py-4 px-6 rounded-2xl hover:bg-white/90 transition-all duration-200 transform hover:scale-105"
+                  >
+                    Send
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            {/* Right Side - Contact Details */}
+            <div className="space-y-8">
+              {/* Robot/AI Character placeholder */}
+              <div className="flex justify-center mb-8">
+                <div className="w-32 h-32 bg-white/20 backdrop-blur-xl rounded-full flex items-center justify-center">
+                  <span className="text-4xl">🤖</span>
+                </div>
+              </div>
+
+              {/* Contact Details Card */}
+              <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-8">
+                <h3 className="text-2xl font-bold text-white mb-8">
+                  Contacts Details
+                </h3>
+
+                <div className="space-y-6">
+                  {/* Phone */}
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-white/20 backdrop-blur-xl rounded-full flex items-center justify-center">
+                      <svg
+                        className="w-6 h-6 text-white"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-white text-lg">+44 7365 605535</span>
+                  </div>
+
+                  {/* Email */}
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-white/20 backdrop-blur-xl rounded-full flex items-center justify-center">
+                      <svg
+                        className="w-6 h-6 text-white"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-white text-lg">
+                      info@karsaazai.com
+                    </span>
+                  </div>
+
+                  {/* Address */}
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 bg-white/20 backdrop-blur-xl rounded-full flex items-center justify-center mt-1">
+                      <svg
+                        className="w-6 h-6 text-white"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                        />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                      </svg>
+                    </div>
+                    <div className="text-white text-lg">
+                      <p>85 Great Portland Street, First Floor,</p>
+                      <p>London, W1W 7LT, United Kingdom</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Download App Section */}
-      <section className="pb-20 pt-20 lg:pt-44">
+      <section className="pb-20 pt-20 lg:pt-56">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative ">
             <div className="relative  rounded-3xl min-h-[300px] lg:min-h-[393px]">
@@ -1681,63 +1925,6 @@ export default function Home() {
                 alt="Hand holding phone with Karsaaz AI app"
                 className="w-64 sm:w-80 md:w-96 lg:w-[450px] xl:w-[450px] object-contain hover:scale-105 transition-transform duration-300 ease-in-out cursor-pointer"
                 style={{ transformOrigin: "bottom right" }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
-            {/* Header */}
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Frequently asked questions
-              </h2>
-              <p className="text-gray-600 text-lg max-w-3xl mx-auto">
-                Aenean quis est erat. Pellentesque pretium convallis ligula,
-                vitae euismod nisl vehicula non. In felis leo, faucibus vel
-                sagittis pharetra, varius ullamcorper quam. Suspendisse potenti.
-              </p>
-            </div>
-
-            {/* FAQ Items */}
-            <div className="space-y-4">
-              {/* FAQ Item 1 */}
-              <FAQItem
-                question="Morbi fringilla metus ac lacus dapibus."
-                answer=""
-                isOpen={false}
-              />
-
-              {/* FAQ Item 2 - Expanded */}
-              <FAQItem
-                question="What we like to do & what we don't like to do"
-                answer="Sed nec pharetra felis, in ultrices neque. Phasellus varius semper tellus, ac imperdiet erat commodo id. Aenean lobortis justo et velit ornare malesuada. Nam lacus orci, elementum eu odio ac, molestie venenatis turpis. Mauris ex ipsum, dictum gravida pretium sed, molestie nec ante. Sed ac ullamcorper nisl."
-                isOpen={true}
-              />
-
-              {/* FAQ Item 3 */}
-              <FAQItem
-                question="Fusce fermentum tempus sapien a sagittis tellus mattis id. Cras et enim ex."
-                answer=""
-                isOpen={false}
-              />
-
-              {/* FAQ Item 4 */}
-              <FAQItem
-                question="Nunc aliquam tempus iaculis. Ut eu imperdiet velit."
-                answer=""
-                isOpen={false}
-              />
-
-              {/* FAQ Item 5 */}
-              <FAQItem
-                question="Nam sit amet neque auctor, dignissim augue eu, condimentum justo."
-                answer=""
-                isOpen={false}
               />
             </div>
           </div>
