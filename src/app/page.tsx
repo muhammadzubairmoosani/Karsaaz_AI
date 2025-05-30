@@ -1686,6 +1686,120 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl mx-auto">
+            {/* Header */}
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                Frequently asked questions
+              </h2>
+              <p className="text-gray-600 text-lg max-w-3xl mx-auto">
+                Aenean quis est erat. Pellentesque pretium convallis ligula,
+                vitae euismod nisl vehicula non. In felis leo, faucibus vel
+                sagittis pharetra, varius ullamcorper quam. Suspendisse potenti.
+              </p>
+            </div>
+
+            {/* FAQ Items */}
+            <div className="space-y-4">
+              {/* FAQ Item 1 */}
+              <FAQItem
+                question="Morbi fringilla metus ac lacus dapibus."
+                answer=""
+                isOpen={false}
+              />
+
+              {/* FAQ Item 2 - Expanded */}
+              <FAQItem
+                question="What we like to do & what we don't like to do"
+                answer="Sed nec pharetra felis, in ultrices neque. Phasellus varius semper tellus, ac imperdiet erat commodo id. Aenean lobortis justo et velit ornare malesuada. Nam lacus orci, elementum eu odio ac, molestie venenatis turpis. Mauris ex ipsum, dictum gravida pretium sed, molestie nec ante. Sed ac ullamcorper nisl."
+                isOpen={true}
+              />
+
+              {/* FAQ Item 3 */}
+              <FAQItem
+                question="Fusce fermentum tempus sapien a sagittis tellus mattis id. Cras et enim ex."
+                answer=""
+                isOpen={false}
+              />
+
+              {/* FAQ Item 4 */}
+              <FAQItem
+                question="Nunc aliquam tempus iaculis. Ut eu imperdiet velit."
+                answer=""
+                isOpen={false}
+              />
+
+              {/* FAQ Item 5 */}
+              <FAQItem
+                question="Nam sit amet neque auctor, dignissim augue eu, condimentum justo."
+                answer=""
+                isOpen={false}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
     </>
+  );
+}
+
+// FAQ Item Component
+function FAQItem({
+  question,
+  answer,
+  isOpen: initialOpen,
+}: {
+  question: string;
+  answer: string;
+  isOpen: boolean;
+}) {
+  const [isOpen, setIsOpen] = useState(initialOpen);
+
+  return (
+    <div
+      className={`border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300 ${
+        isOpen ? "bg-purple-50" : "bg-white"
+      }`}
+    >
+      <button
+        className="w-full px-6 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-200"
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        <span className="text-lg font-semibold text-gray-900 pr-8">
+          {question}
+        </span>
+        <div
+          className={`w-8 h-8 flex items-center justify-center rounded-full transition-all duration-300 ${
+            isOpen
+              ? "bg-purple-600 text-white rotate-45"
+              : "bg-gray-100 text-gray-600"
+          }`}
+        >
+          <svg
+            className="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M12 4v16m8-8H4"
+            />
+          </svg>
+        </div>
+      </button>
+
+      {isOpen && answer && (
+        <div className="px-6 pb-6">
+          <p className="text-gray-600 leading-relaxed">{answer}</p>
+        </div>
+      )}
+    </div>
   );
 }
