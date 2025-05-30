@@ -574,7 +574,7 @@ export default function Home() {
           </div>
 
           {/* Pricing Cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8  mx-auto">
             {/* Primary Plan */}
             <div className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
               <div className="flex items-center mb-6">
@@ -1631,7 +1631,7 @@ export default function Home() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                   {/* Left Side - Content */}
                   <div className="text-left">
-                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8">
+                    <h2 className="text-2xl md:text-3xl  font-bold text-white mb-8">
                       Download Your AI. Do it Your Way
                     </h2>
 
@@ -1644,7 +1644,7 @@ export default function Home() {
                     </p>
 
                     {/* Download Buttons */}
-                    <div className="flex flex-col sm:flex-row gap-4">
+                    <div className="flex  md:justify-start justify-around gap-4">
                       <a
                         href="#"
                         className="inline-block hover:scale-105 transition-transform duration-200"
@@ -1675,7 +1675,7 @@ export default function Home() {
             </div>
 
             {/* Phone Image - Contained within container */}
-            <div className="absolute -right-6 bottom-0 z-20 hidden md:block">
+            <div className="absolute -right-6 bottom-0 z-20 hidden lg:block">
               <img
                 src="/download1.png"
                 alt="Hand holding phone with Karsaaz AI app"
