@@ -19,7 +19,7 @@ const Header = () => {
   ];
 
   return (
-    <header className="flex justify-center">
+    <header className="flex justify-center container">
       <div className="absolute mx-auto top-10 z-50 px-6 max-w-11/12 rounded-2xl container  w-full bg-white/80 backdrop-blur-md border-b border-purple-100">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}

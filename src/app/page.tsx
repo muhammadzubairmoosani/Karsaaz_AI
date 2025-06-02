@@ -1765,16 +1765,15 @@ export default function Home() {
             </div>
 
             {/* Right Side - Contact Details */}
-            <div className="space-y-8">
-              {/* Robot/AI Character placeholder */}
-
-              <div>
-                <div className="flex justify-center mb-8">
+            <div className="space-y-8 h-full">
+              <div className="h-full relative">
+                {/* Robot/AI Character placeholder */}
+                <div className="flex justify-center mb-8 w-full absolute -top-25">
                   <Lottie animationData={robotAnimation} loop={true} />
                 </div>
 
                 {/* Contact Details Card */}
-                <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-8">
+                <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-8 absolute right-0 bottom-0 w-full">
                   <h3 className="text-2xl font-bold text-white mb-8">
                     Contacts Details
                   </h3>
