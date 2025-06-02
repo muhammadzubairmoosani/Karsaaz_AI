@@ -19,9 +19,9 @@ const Header = () => {
   ];
 
   return (
-    <header className="flex justify-center container">
-      <div className="absolute mx-auto top-10 z-50 px-6 max-w-11/12 rounded-2xl container  w-full bg-white/80 backdrop-blur-md border-b border-purple-100">
-        <div className="flex items-center justify-between h-16">
+    <header className="container mx-auto px-4 sm:px-6 lg:px-8  h-0 top-10 sticky z-50 ">
+      <div className="backdrop-blur-xl bg-white/20 border-2 border-white px-6 py-4 rounded-2xl">
+        <div className="flex items-center justify-between h-10 lg:h-14">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
             <Image
@@ -29,7 +29,7 @@ const Header = () => {
               alt="Karsaaz.AI Logo"
               width={120}
               height={40}
-              className="h-8 w-auto"
+              className="h-10 lg:h-13 w-auto"
               priority
             />
           </Link>
@@ -74,7 +74,7 @@ const Header = () => {
         {/* Mobile Navigation Menu */}
         {isMobileMenuOpen && (
           <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-t border-purple-100">
+            <div className="px-2 pt-2 pb-3 space-y-1  border-t ">
               {navItems.map((item) => (
                 <Link
                   key={item.name}
