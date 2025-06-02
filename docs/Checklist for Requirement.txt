@@ -1,0 +1,176 @@
+﻿1. Website Requirements
+1.1 General UI & UX
+* Responsive design implemented (desktop/tablet/mobile)
+* Multi-language toggle (English, Urdu, Pashto) functional
+* Color scheme and branding applied as per Sir Waseem & Sir Yasir
+* Animated GIF added in About Us section
+* Hover animations implemented on Features section cards
+* Video embedded in features/banner section
+* Infinite scroll for bots/features listing functional
+* Monthly/Annual pricing toggle working correctly
+1.2 Navigation & Buttons
+* Account button opens drawer/sidebar for login/signup
+* Get Started button redirects to payment page
+* Buttons have hover and click states with smooth transitions
+* Play Store and App Store badges/links added and clickable
+1.3 Footer
+* Footer contains all policy links with correct URLs
+* Footer includes company description, address, support email, and phone number
+* Footer links open in new tabs where appropriate
+
+________________
+
+
+2. Authentication
+   * Login/signup drawer opens correctly
+   * Form validations for login and signup implemented
+   * Password recovery/reset option functional
+
+
+
+
+
+
+
+________________
+
+
+3. Pricing & Payment Flow
+      * Pricing plans (Primary, Pro, Premium) displayed correctly
+      * Monthly/Annual toggle updates pricing dynamically
+      * Get Started button leads to payment form
+      * Payment form supports multiple payment methods (credit card, PayPal, etc.)
+      * Payment form validation and error handling implemented
+      * Successful payment redirects user to dashboard
+________________
+
+
+4. Dashboard Flow
+4.1 General
+      * Dashboard loads after login/signup/payment
+      * Sidebar contains links: Orders, Subscription, Payment Method, Account Details, Billing & Invoices, Policies Center, Notifications, Logout
+      * Sidebar highlights active section
+      * Smooth content area transitions between sections
+4.2 Orders Section
+      * Past orders summary displayed with relevant details
+      * Upcoming orders/subscriptions shown with dates
+      * Order action buttons functional (view details, renew, cancel)
+4.3 Subscription Section
+      * Current and past subscription plans listed
+      * Upgrade/downgrade options available and functional
+4.4 Payment Method Section
+      * Saved payment cards displayed with masked numbers
+      * Add, edit, remove payment method functions work with confirmation
+      * Default payment method clearly indicated
+4.5 Billing & Invoices Section
+      * List of invoices with download/print options
+      * Filters for date range and payment status
+      * Total payments summary displayed
+
+4.6 Policies Center
+         * All policies listed and openable in modal/page
+         * Policies content matches footer links
+4.7 Notifications Section
+         * Notifications list shows recent items with timestamp and read/unread status
+         * Mark as read and delete functions work
+         * Pagination or infinite scroll implemented
+4.8 Logout
+         * Logout confirmation modal appears
+         * User session cleared and redirect to homepage after logout
+________________
+
+
+5. Affiliate Flow
+         * Affiliate dashboard accessible after login
+         * Affiliate stats (clicks, conversions, earnings) displayed correctly
+         * Affiliate terms linked clearly
+         * Referral links with copy button functional
+         * Payout requests and payout history accessible
+________________
+
+
+6. Animations & Interactive Elements
+         * Hover effects on feature cards and buttons smooth
+         * Drawer animation for login/signup functional
+         * Monthly/Annual toggle smooth transition
+         * Infinite scroll animation implemented for bot listings
+         * About Us section GIF animation displays correctly
+________________
+
+
+
+
+
+
+
+
+
+
+7. Technical Requirements
+         * API dynamic content loading for pricing, bots, orders, etc. working
+         * Secure JWT-based authentication implemented
+         * AES-256 encryption applied on sensitive data
+         * Responsive and accessible UI
+         * SEO best practices followed (meta tags, semantic HTML)
+         * CDN used for static assets (images, GIFs, videos)
+         * Payment gateway integrated and PCI compliant
+________________
+
+
+8. Data & Content Sources
+         * FAQ content loaded from final FAQ document
+         * Policies content loaded from provided documents
+         * Colors, logos, fonts applied as per branding guidelines
+         * Payment and subscription plans synced with backend
+
+________________
+
+
+9. Deliverables for Developers
+            * Website matches Figma designs across breakpoints
+            * Login/signup drawer with validations
+            * Payment page integrated with gateway
+            * Full dashboard with all sections functional
+            * Affiliate dashboard implemented
+            * Specified animations included
+            * Footer with all links and contact info present
+            * Pricing toggle updates prices correctly
+            * Video embed functional in correct section
+            * Infinite scroll for bots display works smoothly
+________________
+
+
+10. Blog Post Page
+10.1 Page Structure & Content
+            * Blog post title prominently displayed
+            * Author name and publish date shown
+            * Featured image/banner present
+            * Rich text content with headings, images, embedded videos/GIFs, blockquotes, code snippets
+            * Social share buttons (Facebook, Twitter, LinkedIn, WhatsApp, email) functional
+            * Tags/categories displayed
+            * Related articles section with 3-5 posts and thumbnails
+            * Comments section with threaded replies and submission form (name, email, comment, CAPTCHA)
+            * Optional sidebar with recent posts, popular posts, categories, newsletter signup, social media follow
+10.2 Functionality
+            * SEO-friendly URL structure (e.g., /blog/article-title)
+            * Dynamic content loaded from CMS/backend API
+            * Page loads fast and is responsive
+            * Social share buttons open correct platform dialogs
+            * Video embeds supported from YouTube, Vimeo, or self-hosted
+            * Comments securely saved and validated
+            * Admin panel supports blog creation, editing, and comment moderation
+10.3 SEO & Analytics
+            * Dynamic meta title and description
+            * Open Graph and Twitter Card metadata present
+            * Structured data markup for rich snippets
+            * Google Analytics or similar integrated
+
+10.4 Styling & Animations
+               * Clean typography matching brand guidelines
+               * Fade-in animations on scroll for images and text
+               * Color contrast compliant with WCAG 2.1 AA
+10.5 Security & Privacy
+               * Input sanitization on comments
+               * CAPTCHA or anti-spam implemented
+               * GDPR cookie notices present if needed
+               * HTTPS enforced

@@ -1,0 +1,181 @@
+﻿Karsaaz AI Dashboard Requirement Document
+________________
+
+
+1. Overview
+The Karsaaz AI Dashboard is the authenticated user interface where users manage subscriptions, orders, payment methods, account details, billing, policies, notifications, and affiliate program activities. This document details all functional and UI/UX requirements for the dashboard with the corresponding user flows.
+________________
+
+
+2. Access & Landing
+* Upon successful login or signup/payment confirmation, users land on the Pricing Dashboard Home.
+* Dashboard must load quickly with secure authentication (JWT).
+* Responsive design supporting desktop, tablet, and mobile views.
+
+________________
+
+
+3. Dashboard Layout
+3.1 Sidebar Navigation
+The sidebar is persistent and collapsible, containing links/buttons to:
+   * Orders
+   * Subscription
+   * Payment Method
+   * Account Details
+   * Billing & Invoices
+   * Policies Center
+   * Notifications
+   * Logout
+
+Sidebar highlights the active section.
+3.2 Main Content Area
+      * Displays the content corresponding to the selected sidebar item.
+      * Uses smooth transitions or fade animations between sections.
+
+________________
+
+
+4. Sections & Features
+4.1 Orders
+         * Show Summary of all past orders with details:
+         * Order ID
+         * Date
+         * Plan/Service purchased
+         * Status (active, expired, cancelled)
+         * Show Upcoming Orders with scheduled renewal or subscription expiry dates.
+         * Action buttons for order details, renew, or cancel.
+4.2 Subscription
+         * Display current active subscription plan with:
+         * Plan name
+         * Start and end dates
+         * Usage limits (if applicable)
+         * List of previous plans and upgrades/downgrades history.
+         * Button to Upgrade/Downgrade subscription:
+         * Opens modal or navigates to pricing page.
+         * Show subscription benefits and limits clearly.
+4.3 Payment Method
+         * Display current saved payment cards with masked card numbers.
+         * Buttons to:
+         * Add new payment method (opens form)
+         * Edit existing payment method (editable card expiry, billing address)
+         * Remove payment method (with confirmation)
+         * Show payment method status and default card indicator.
+         * Support multiple cards per user.
+
+
+
+4.4 Account Details
+            * Display editable user profile information:
+            * Name
+            * Email (non-editable or editable with confirmation)
+            * Phone number
+            * Password change option (with validation)
+            * Language preferences
+            * Save/Cancel buttons with real-time validation feedback.
+
+4.5 Billing & Invoices
+               * List all invoices and billing history in a tabular format:
+               * Invoice number
+               * Date issued
+               * Amount paid
+               * Status (paid/unpaid)
+               * Filters for date range and payment status.
+               * Download and print options for each invoice.
+               * Display total payments summary.
+4.6 Policies Center
+               * List all applicable policies:
+               * Terms of Service
+               * Privacy Policy
+               * Refund Policy
+               * Subscription & Billing Policy
+               * Cookies Policy
+               * Disclaimer Policy
+               * Affiliate Program Terms
+               * Each policy opens in a modal or dedicated page with scrollable text.
+               * Link to policies should be consistent with footer.
+
+4.7 Notifications
+                  * Display recent notifications:
+                  * Payment confirmations
+                  * Subscription renewals
+                  * Important announcements
+                  * Offers and promotions
+
+                     * Notifications should have timestamp and read/unread status.
+                     * Ability to mark notifications as read or delete them.
+                     * Pagination or infinite scroll if notifications list grows.
+
+4.8 Logout
+                        * Logout option triggers a confirmation dialog:
+                        * “Are you sure you want to log out?”
+                        * On confirmation, clear user session and JWT token.
+                        * Redirect user to the public homepage or login page.
+
+________________
+
+
+5. User Flow Diagrams (Summary)
+5.1 Login → Dashboard Landing
+                           * User logs in or completes signup/payment.
+                           * Redirected to Pricing Dashboard Home.
+
+5.2 Navigation Flow
+                              * User clicks sidebar links.
+                              * Main content area updates to selected section with smooth transition.
+
+5.3 Order Flow
+                                 * User views order summary.
+                                 * Can click to see detailed order or initiate renewal/cancellation.
+
+5.4 Subscription Flow
+                                    * User views current plan.
+                                    * Clicks “Upgrade/Downgrade” → navigates or opens pricing modal.
+                                    * User selects new plan → redirects to payment flow.
+5.5 Payment Method Flow
+                                    * User adds or edits card details.
+                                    * On save, payment method is updated via API.
+                                    * User can delete payment methods with confirmation.
+5.6 Billing & Invoice Flow
+                                    * User views invoices.
+                                    * Applies filters.
+                                    * Downloads or prints invoices.
+
+5.7 Policies Flow
+                                       * User opens any policy.
+                                       * Reads in modal or new page.
+                                       * Returns to dashboard.
+
+5.8 Notifications Flow
+                                          * User reads notifications.
+                                          * Marks as read or deletes.
+                                          * Older notifications load on scroll or pagination.
+
+5.9 Logout Flow
+                                             * User clicks Logout.
+                                             * Confirmation prompt.
+                                             * On confirmation, session cleared, user redirected.
+
+________________
+
+
+6. Technical Requirements
+                                                * Use secure JWT-based authentication.
+                                                * All data to be fetched and updated via RESTful APIs.
+                                                * Data validations both client- and server-side.
+                                                * AES-256 encryption for sensitive user data.
+                                                * Responsive and accessible UI.
+                                                * Smooth animations for sidebar toggle, page transitions, and modal dialogs.
+                                                * Error handling for API failures and input validations.
+                                                * Logging user actions for audit trail (optional).
+
+
+________________
+
+
+7. UI/UX Notes
+                                                   * Sidebar can be collapsed to icons only on smaller screens.
+                                                   * Use consistent brand colors and typography.
+                                                   * Provide visual feedback on button presses and input focus.
+                                                   * Confirm destructive actions (delete payment method, cancel order).
+                                                   * Keep forms simple and user-friendly.
+                                                   * Use toast notifications for successful actions (e.g., “Payment method saved”).

@@ -1,0 +1,204 @@
+﻿Karsaaz AI WebsiteRequirement Document
+________________
+
+
+1. Overview
+Karsaaz AI is a multi-module AI platform offering intelligent chat, business intelligence, creative tools, scam protection, and more. This document defines the requirements for the public-facing website (landing page) and the authenticated user dashboard and related flows.
+________________
+
+
+2. Website Requirements
+2.1 General UI & UX
+* Responsive design for desktop, tablet, and mobile.
+* Multi-language support toggle (English, Urdu, Pashto).
+* Color scheme and brand colors to be provided by Sir Waseem and Sir Yasir.
+* Use of animations:
+   * About Us Section: Animated GIF.
+   * Features Section: Hover animations on feature cards.
+* Video embedding in the features or banner section.
+* Infinite scroll for displaying bots/features on the landing page.
+* Toggle button for switching between Monthly and Annual subscription pricing.
+
+2.2 Navigation & Buttons
+   * Account Button: Opens a drawer/sidebar for login and signup forms.
+   * Get Started Button: Redirects users to the payment page.
+   * Buttons must have clear hover and click states with smooth transitions.
+   * Play Store and App Store badges/links must be included prominently in the banner.
+
+
+
+2.3 Footer
+   * Include the following policy links (each linking to its respective page):
+   * Terms of Service
+   * Privacy Policy
+   * Refund Policy
+   * Subscription & Billing Policy
+   * Cookies Policy
+   * Disclaimer Policy
+   * Affiliate Program Terms
+
+      * Footer must also display:
+      * Karsaaz AI short description
+      * Company address
+      * Support email address
+      * Support phone number
+
+         * Footer links must be functional and open in new tabs where appropriate.
+________________
+
+
+3. Authentication
+         * Drawer-based login/signup triggered by Account button.
+         * Validation messages for login/signup errors.
+         * Password recovery option integrated.
+
+________________
+
+
+4. Pricing & Payment Flow
+            * Pricing plans: Primary, Pro, Premium (detailed on the pricing page/dashboard).
+            * Toggle switch between Monthly and Annual billing:
+            * Annual pricing shows discounted rates.
+            * Get Started button directs to payment page.
+            * Payment page:
+            * Form for payment details.
+            * Support multiple payment methods (credit card, PayPal, etc.).
+            * Input validations and error handling.
+            * After successful payment, redirect to dashboard.
+
+________________
+
+
+5. Dashboard Flow
+5.1 General
+               * After login/signup/payment, user lands on Pricing Dashboard.
+               * Sidebar navigation with the following menu items:
+               * Orders
+               * Subscription
+               * Payment Method
+               * Account Details
+               * Billing & Invoices
+               * Policies Center
+               * Notifications
+               * Logout
+
+5.2 Orders Section
+                  * Display summary of past orders.
+                  * Upcoming scheduled orders/subscriptions with dates.
+
+5.3 Subscription Section
+                     * List current and past subscription plans.
+                     * Show upgraded plans and expiration dates.
+                     * Option to upgrade/downgrade plans.
+
+5.4 Payment Method Section
+                        * Display saved payment card info with masked card number.
+                        * Buttons for:
+                        * Add new payment method
+                        * Edit existing payment method
+                        * Remove payment method
+
+5.5 Billing & Invoices Section
+                           * List all invoices with download and print options.
+                           * Filter invoices by date range and status (paid/unpaid).
+
+5.6 Policies Center
+                              * Display all company policies (same as footer policies).
+                              * Each policy opens in a readable format (modal or page).
+
+5.7 Notifications Section
+                                 * Show recent notifications such as payment confirmations, subscription renewals, offers, and system messages.
+
+5.8 Logout
+                                    * Logout flow with confirmation modal.
+                                    * Redirect to the homepage after logout.
+
+________________
+
+
+6. Affiliate Flow
+                                       * Separate affiliate dashboard accessible after login.
+                                       * Show affiliate stats: clicks, conversions, earnings.
+                                       * Affiliate program terms linked clearly.
+                                       * Provide affiliate referral links with copy button.
+                                       * Option to request payout or view payout history.
+________________
+
+
+7. Animations & Interactive Elements
+                                       * Hover effects on feature cards and buttons.
+                                       * Drawer animation for login/signup.
+                                       * Smooth transition for toggling monthly/annual pricing.
+                                       * Infinite scroll loading animation for bot listings.
+                                       * GIF animation embedded in the About Us section.
+
+________________
+
+
+8. Technical Requirements
+                                          * API-based dynamic content loading (pricing, bots, orders, etc.).
+                                          * Secure authentication with JWT tokens.
+                                          * AES-256 encryption for sensitive data.
+                                          * Responsive and accessible
+                                          * Support for SEO best practices, including meta tags and semantic HTML.
+                                          * Use CDN for static assets like images, GIFs, and videos.
+                                          * Payment gateway integration with secure PCI compliance.
+________________
+
+
+9. Data & Content Sources
+                                          * FAQ content and text to be pulled from the provided final FAQ document.
+                                          * Policies content from the provided documents.
+                                          * Color codes, logos, fonts, and branding from Sir Waseem and Sir Yasir.
+                                          * Payment and subscription plans from the backend system.
+
+________________
+
+
+10. Deliverables for Developers
+                                             * Fully functional website matching the Figma designs with responsive breakpoints.
+                                             * Login/signup drawer with validation.
+                                             * Payment page with integration to payment gateway.
+                                             * Dashboard with all listed flows and sections.
+                                             * Affiliate dashboard with required features.
+                                             * Animations as specified.
+                                             * Footer with all links and contact info.
+                                             * Toggle for pricing plans with correct price update.
+                                             * Video embed functionality in the appropriate section.
+                                             * Infinite scroll for bots display.
+
+11. Blog Post Page
+11.1 Page Structure & Content
+                                                * Title of the blog post prominently displayed.
+                                                * Author name and publish date under the title.
+                                                * Featured image/banner below the title.
+                                                * Rich text content with support for headings, paragraphs, images, embedded videos/GIFs, blockquotes, and code snippets.
+                                                * Social share buttons for Facebook, Twitter, LinkedIn, WhatsApp, and email.
+                                                * Tags/categories displayed.
+                                                * Related articles section showing 3-5 related posts with thumbnails and excerpts.
+                                                * Comments section with threaded replies and a comment submission form (name, email, comment, CAPTCHA).
+                                                * Sidebar with recent posts, popular posts, categories, newsletter signup, and social media follow buttons (optional).
+
+11.2 Functionality
+                                                   * SEO-friendly URL structure (e.g., /blog/article-title).
+                                                   * Dynamic content loaded from CMS/backend API.
+                                                   * Fast loading and fully responsive.
+                                                   * Social share buttons trigger platform share dialogs pre-filled with blog link and title.
+                                                   * Video embeds supported from YouTube, Vimeo, or self-hosted sources.
+                                                   * Comments securely stored with validation.
+                                                   * Admin panel for blog post creation, editing, and comment moderation.
+11.3 SEO & Analytics
+                                                   * Dynamic meta title and description per blog post.
+                                                   * Open Graph and Twitter Card metadata.
+                                                   * Structured data markup for rich snippets.
+                                                   * Google Analytics or similar integration.
+
+11.4 Styling & Animations
+                                                      * Clean typography consistent with brand guidelines.
+                                                      * Fade-in animations on scroll for images and text blocks.
+                                                      * Accessible color contrast compliant with WCAG 2.1 AA.
+11.5 Security & Privacy
+                                                      * Input sanitization on comments to prevent XSS/injection.
+                                                      * CAPTCHA or similar anti-spam.
+                                                      * GDPR cookie notices if user data is stored.
+                                                      * HTTPS enforced.
