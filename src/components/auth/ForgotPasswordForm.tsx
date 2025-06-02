@@ -62,13 +62,17 @@ export default function ForgotPasswordForm({
           </p>
         </div>
         <div className="space-y-3">
-          <Button onClick={onBackToLogin} variant="outline" className="w-full">
+          <Button
+            onClick={onBackToLogin}
+            variant="outline"
+            className="w-full h-12 border-gray-200 hover:bg-gray-50"
+          >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Sign In
           </Button>
           <Button
             onClick={onSuccess}
-            className="w-full bg-purple-600 hover:bg-purple-700"
+            className="w-full h-12 bg-purple-600 hover:bg-purple-700 text-white font-medium rounded-lg"
           >
             Close
           </Button>
@@ -79,16 +83,27 @@ export default function ForgotPasswordForm({
 
   return (
     <div className="space-y-6">
+      <div className="text-center space-y-2">
+        <h3 className="text-lg font-semibold text-gray-900">Reset Password</h3>
+        <p className="text-gray-600 text-sm">
+          Enter your email to receive a password reset link
+        </p>
+      </div>
+
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         {/* Email Field */}
         <div className="space-y-2">
-          <Label htmlFor="email">Email Address</Label>
+          <Label htmlFor="email" className="text-sm font-medium text-gray-700">
+            Email Address
+          </Label>
           <Input
             id="email"
             type="email"
             placeholder="Enter your email address"
             {...register("email")}
-            className={errors.email ? "border-red-500" : ""}
+            className={`h-12 px-4 border-gray-200 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 transition-colors ${
+              errors.email ? "border-red-500" : ""
+            }`}
           />
           {errors.email && (
             <p className="text-sm text-red-500">{errors.email.message}</p>
@@ -97,15 +112,17 @@ export default function ForgotPasswordForm({
 
         {/* Error Alert */}
         {error && (
-          <Alert variant="destructive">
-            <AlertDescription>{error}</AlertDescription>
+          <Alert variant="destructive" className="bg-red-50 border-red-200">
+            <AlertDescription className="text-red-700">
+              {error}
+            </AlertDescription>
           </Alert>
         )}
 
         {/* Submit Button */}
         <Button
           type="submit"
-          className="w-full bg-purple-600 hover:bg-purple-700"
+          className="w-full h-12 bg-purple-600 hover:bg-purple-700 text-white font-medium rounded-lg shadow-sm transition-all duration-200"
           disabled={isLoading}
         >
           {isLoading ? (
@@ -120,7 +137,11 @@ export default function ForgotPasswordForm({
       </form>
 
       {/* Back to Login */}
-      <Button onClick={onBackToLogin} variant="ghost" className="w-full">
+      <Button
+        onClick={onBackToLogin}
+        variant="ghost"
+        className="w-full h-12 text-gray-600 hover:text-purple-600"
+      >
         <ArrowLeft className="mr-2 h-4 w-4" />
         Back to Sign In
       </Button>

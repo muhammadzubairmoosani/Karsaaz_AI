@@ -8,6 +8,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { X } from "lucide-react";
 import LoginForm from "./LoginForm";
 import SignupForm from "./SignupForm";
 import ForgotPasswordForm from "./ForgotPasswordForm";
@@ -37,19 +38,23 @@ export default function AuthDrawer({ open, onOpenChange }: AuthDrawerProps) {
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full sm:max-w-md overflow-y-auto">
-        <SheetHeader className="space-y-4">
-          <SheetTitle className="text-2xl font-bold text-center">
-            {showForgotPassword ? "Reset Password" : "Welcome to Karsaaz AI"}
-          </SheetTitle>
-          <p className="text-gray-600 text-center">
-            {showForgotPassword
-              ? "Enter your email to receive a password reset link"
-              : "Sign in to your account or create a new one"}
-          </p>
+      <SheetContent className="w-full sm:max-w-lg overflow-y-auto bg-white p-0">
+        {/* Header */}
+        <SheetHeader className="p-6 pb-4 border-b border-gray-100">
+          <div className="flex items-center justify-between">
+            <SheetTitle className="text-2xl font-bold text-black flex items-center">
+              Karsaaz<span className="text-purple-600">AI</span>
+            </SheetTitle>
+            <button
+              onClick={() => onOpenChange(false)}
+              className="text-gray-400 hover:text-gray-600 transition-colors"
+            >
+              <X className="h-6 w-6" />
+            </button>
+          </div>
         </SheetHeader>
 
-        <div className="mt-8">
+        <div className="p-6">
           {showForgotPassword ? (
             <ForgotPasswordForm
               onSuccess={handleSuccess}
@@ -61,12 +66,18 @@ export default function AuthDrawer({ open, onOpenChange }: AuthDrawerProps) {
               onValueChange={setActiveTab}
               className="w-full"
             >
-              <TabsList className="grid w-full grid-cols-2 mb-8">
-                <TabsTrigger value="login" className="text-sm font-medium">
-                  Sign In
+              <TabsList className="grid w-full grid-cols-2 mb-8 bg-gray-50 p-1 rounded-lg">
+                <TabsTrigger
+                  value="login"
+                  className="text-sm font-medium data-[state=active]:bg-white data-[state=active]:text-purple-600 data-[state=active]:border-b-2 data-[state=active]:border-purple-600"
+                >
+                  Login
                 </TabsTrigger>
-                <TabsTrigger value="signup" className="text-sm font-medium">
-                  Sign Up
+                <TabsTrigger
+                  value="signup"
+                  className="text-sm font-medium data-[state=active]:bg-white data-[state=active]:text-purple-600 data-[state=active]:border-b-2 data-[state=active]:border-purple-600"
+                >
+                  Register
                 </TabsTrigger>
               </TabsList>
 
@@ -85,16 +96,15 @@ export default function AuthDrawer({ open, onOpenChange }: AuthDrawerProps) {
         </div>
 
         {/* Footer */}
-        <div className="mt-8 pt-6 border-t border-gray-200">
-          <p className="text-xs text-gray-500 text-center">
-            By continuing, you agree to our{" "}
+        <div className="px-6 pb-6 pt-4 border-t border-gray-100">
+          <p className="text-xs text-gray-500 text-center leading-relaxed">
+            Your personal data will be used to support your experience
+            throughout this website, to manage access to your account, and for
+            other purposes described in our{" "}
             <a href="#" className="text-purple-600 hover:underline">
-              Terms of Service
-            </a>{" "}
-            and{" "}
-            <a href="#" className="text-purple-600 hover:underline">
-              Privacy Policy
+              privacy policy
             </a>
+            .
           </p>
         </div>
       </SheetContent>

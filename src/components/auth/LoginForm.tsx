@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Loader2, Eye, EyeOff } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useAuth } from "@/store/authStore";
 import { loginSchema, LoginFormData } from "@/lib/validations";
 
@@ -21,6 +22,7 @@ export default function LoginForm({
   onForgotPassword,
 }: LoginFormProps) {
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const { login, isLoading, error, clearError } = useAuth();
 
   const {
@@ -48,13 +50,17 @@ export default function LoginForm({
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       {/* Email Field */}
       <div className="space-y-2">
-        <Label htmlFor="email">Email Address</Label>
+        <Label htmlFor="email" className="text-sm font-medium text-gray-700">
+          Username or email
+        </Label>
         <Input
           id="email"
           type="email"
-          placeholder="Enter your email"
+          placeholder="example@gmail.com"
           {...register("email")}
-          className={errors.email ? "border-red-500" : ""}
+          className={`h-12 px-4 border-gray-200 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 transition-colors ${
+            errors.email ? "border-red-500" : ""
+          }`}
         />
         {errors.email && (
           <p className="text-sm text-red-500">{errors.email.message}</p>
@@ -63,19 +69,23 @@ export default function LoginForm({
 
       {/* Password Field */}
       <div className="space-y-2">
-        <Label htmlFor="password">Password</Label>
+        <Label htmlFor="password" className="text-sm font-medium text-gray-700">
+          Password
+        </Label>
         <div className="relative">
           <Input
             id="password"
             type={showPassword ? "text" : "password"}
-            placeholder="Enter your password"
+            placeholder="••••••••"
             {...register("password")}
-            className={errors.password ? "border-red-500 pr-10" : "pr-10"}
+            className={`h-12 px-4 pr-12 border-gray-200 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 transition-colors ${
+              errors.password ? "border-red-500" : ""
+            }`}
           />
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
           >
             {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
           </button>
@@ -85,28 +95,39 @@ export default function LoginForm({
         )}
       </div>
 
-      {/* Error Alert */}
-      {error && (
-        <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      )}
-
-      {/* Forgot Password Link */}
-      <div className="text-right">
+      {/* Remember Me & Forgot Password */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center space-x-2">
+          <Checkbox
+            id="rememberMe"
+            checked={rememberMe}
+            onCheckedChange={(checked: boolean) => setRememberMe(checked)}
+            className="w-4 h-4"
+          />
+          <Label htmlFor="rememberMe" className="text-sm text-gray-600">
+            Remember me
+          </Label>
+        </div>
         <button
           type="button"
           onClick={onForgotPassword}
-          className="text-sm text-purple-600 hover:text-purple-700 hover:underline"
+          className="text-sm text-gray-500 hover:text-purple-600 transition-colors"
         >
-          Forgot your password?
+          Forgot password?
         </button>
       </div>
+
+      {/* Error Alert */}
+      {error && (
+        <Alert variant="destructive" className="bg-red-50 border-red-200">
+          <AlertDescription className="text-red-700">{error}</AlertDescription>
+        </Alert>
+      )}
 
       {/* Submit Button */}
       <Button
         type="submit"
-        className="w-full bg-purple-600 hover:bg-purple-700"
+        className="w-full h-12 bg-purple-600 hover:bg-purple-700 text-white font-medium rounded-lg shadow-sm transition-all duration-200"
         disabled={isLoading}
       >
         {isLoading ? (
@@ -115,17 +136,17 @@ export default function LoginForm({
             Signing In...
           </>
         ) : (
-          "Sign In"
+          "Login"
         )}
       </Button>
 
       {/* Demo Credentials */}
-      <div className="mt-4 p-3 bg-gray-50 rounded-lg">
-        <p className="text-xs text-gray-600 font-medium mb-2">
+      <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+        <p className="text-xs text-blue-700 font-medium mb-2">
           Demo Credentials:
         </p>
-        <p className="text-xs text-gray-500">Email: john@example.com</p>
-        <p className="text-xs text-gray-500">Password: Password123</p>
+        <p className="text-xs text-blue-600">Email: john@example.com</p>
+        <p className="text-xs text-blue-600">Password: Password123</p>
       </div>
     </form>
   );

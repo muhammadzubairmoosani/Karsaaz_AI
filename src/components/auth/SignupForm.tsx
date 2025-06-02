@@ -47,16 +47,20 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       {/* Name Field */}
       <div className="space-y-2">
-        <Label htmlFor="name">Full Name</Label>
+        <Label htmlFor="name" className="text-sm font-medium text-gray-700">
+          Full Name
+        </Label>
         <Input
           id="name"
           type="text"
           placeholder="Enter your full name"
           {...register("name")}
-          className={errors.name ? "border-red-500" : ""}
+          className={`h-12 px-4 border-gray-200 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 transition-colors ${
+            errors.name ? "border-red-500" : ""
+          }`}
         />
         {errors.name && (
           <p className="text-sm text-red-500">{errors.name.message}</p>
@@ -65,13 +69,17 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
 
       {/* Email Field */}
       <div className="space-y-2">
-        <Label htmlFor="email">Email Address</Label>
+        <Label htmlFor="email" className="text-sm font-medium text-gray-700">
+          Email
+        </Label>
         <Input
           id="email"
           type="email"
-          placeholder="Enter your email"
+          placeholder="Type Here"
           {...register("email")}
-          className={errors.email ? "border-red-500" : ""}
+          className={`h-12 px-4 border-gray-200 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 transition-colors ${
+            errors.email ? "border-red-500" : ""
+          }`}
         />
         {errors.email && (
           <p className="text-sm text-red-500">{errors.email.message}</p>
@@ -80,13 +88,17 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
 
       {/* Phone Field (Optional) */}
       <div className="space-y-2">
-        <Label htmlFor="phone">Phone Number (Optional)</Label>
+        <Label htmlFor="phone" className="text-sm font-medium text-gray-700">
+          Phone Number (Optional)
+        </Label>
         <Input
           id="phone"
           type="tel"
           placeholder="Enter your phone number"
           {...register("phone")}
-          className={errors.phone ? "border-red-500" : ""}
+          className={`h-12 px-4 border-gray-200 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 transition-colors ${
+            errors.phone ? "border-red-500" : ""
+          }`}
         />
         {errors.phone && (
           <p className="text-sm text-red-500">{errors.phone.message}</p>
@@ -95,19 +107,23 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
 
       {/* Password Field */}
       <div className="space-y-2">
-        <Label htmlFor="password">Password</Label>
+        <Label htmlFor="password" className="text-sm font-medium text-gray-700">
+          Password
+        </Label>
         <div className="relative">
           <Input
             id="password"
             type={showPassword ? "text" : "password"}
             placeholder="Create a password"
             {...register("password")}
-            className={errors.password ? "border-red-500 pr-10" : "pr-10"}
+            className={`h-12 px-4 pr-12 border-gray-200 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 transition-colors ${
+              errors.password ? "border-red-500" : ""
+            }`}
           />
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
           >
             {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
           </button>
@@ -119,21 +135,26 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
 
       {/* Confirm Password Field */}
       <div className="space-y-2">
-        <Label htmlFor="confirmPassword">Confirm Password</Label>
+        <Label
+          htmlFor="confirmPassword"
+          className="text-sm font-medium text-gray-700"
+        >
+          Confirm Password
+        </Label>
         <div className="relative">
           <Input
             id="confirmPassword"
             type={showConfirmPassword ? "text" : "password"}
             placeholder="Confirm your password"
             {...register("confirmPassword")}
-            className={
-              errors.confirmPassword ? "border-red-500 pr-10" : "pr-10"
-            }
+            className={`h-12 px-4 pr-12 border-gray-200 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 transition-colors ${
+              errors.confirmPassword ? "border-red-500" : ""
+            }`}
           />
           <button
             type="button"
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
           >
             {showConfirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
           </button>
@@ -147,16 +168,21 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
 
       {/* Terms and Conditions */}
       <div className="space-y-2">
-        <div className="flex items-start space-x-2">
+        <div className="flex items-start space-x-3">
           <Checkbox
             id="acceptTerms"
             checked={acceptTerms}
             onCheckedChange={(checked: boolean) =>
               setValue("acceptTerms", checked)
             }
-            className={errors.acceptTerms ? "border-red-500" : ""}
+            className={`w-4 h-4 mt-1 ${
+              errors.acceptTerms ? "border-red-500" : ""
+            }`}
           />
-          <Label htmlFor="acceptTerms" className="text-sm leading-5">
+          <Label
+            htmlFor="acceptTerms"
+            className="text-sm text-gray-600 leading-relaxed"
+          >
             I agree to the{" "}
             <a href="#" className="text-purple-600 hover:underline">
               Terms of Service
@@ -174,15 +200,15 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
 
       {/* Error Alert */}
       {error && (
-        <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
+        <Alert variant="destructive" className="bg-red-50 border-red-200">
+          <AlertDescription className="text-red-700">{error}</AlertDescription>
         </Alert>
       )}
 
       {/* Submit Button */}
       <Button
         type="submit"
-        className="w-full bg-purple-600 hover:bg-purple-700"
+        className="w-full h-12 bg-purple-600 hover:bg-purple-700 text-white font-medium rounded-lg shadow-sm transition-all duration-200"
         disabled={isLoading}
       >
         {isLoading ? (
@@ -191,7 +217,7 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
             Creating Account...
           </>
         ) : (
-          "Create Account"
+          "Register"
         )}
       </Button>
     </form>
