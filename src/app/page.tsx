@@ -10,7 +10,10 @@ export default function Home() {
   return (
     <>
       {/* Hero Section */}
-      <div className="bg-gradient-to-br from-purple-50 to-purple-100 pt-48 pb-20">
+      <div
+        id="home"
+        className="bg-gradient-to-br from-purple-50 to-purple-100 pt-48 pb-20"
+      >
         <section className="text-center container mx-auto px-4 sm:px-6 lg:px-8 ">
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8">
             <span className="text-purple-400">Empowering Your</span>
@@ -49,7 +52,7 @@ export default function Home() {
       </div>
 
       {/* About Us Section */}
-      <section className="py-20">
+      <section id="about" className="py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left Side - Phone Mockup */}
@@ -118,7 +121,10 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 md:py-16 lg:py-20 relative overflow-hidden min-h-[1046px]">
+      <section
+        id="features"
+        className="py-20 md:py-16 lg:py-20 relative overflow-hidden min-h-[1046px]"
+      >
         {/* Background Image */}
         <div className="absolute inset-0 w-full h-full">
           <Image
@@ -528,7 +534,10 @@ export default function Home() {
       </section>
 
       {/* Pricing Section */}
-      <section className="py-20 bg-gradient-to-br from-purple-50 to-blue-50">
+      <section
+        id="pricing"
+        className="py-20 bg-gradient-to-br from-purple-50 to-blue-50"
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center mb-16">
@@ -1614,7 +1623,7 @@ export default function Home() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20">
+      <section id="faq" className="py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center mb-16">
@@ -1669,7 +1678,10 @@ export default function Home() {
       </section>
 
       {/* Get in Touch Section */}
-      <section className="py-20 relative overflow-hidden min-h-[800px]">
+      <section
+        id="contact"
+        className="py-20 relative overflow-hidden min-h-[800px]"
+      >
         {/* Background Image */}
         <div className="absolute inset-0 w-full h-full">
           <Image
