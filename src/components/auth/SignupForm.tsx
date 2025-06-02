@@ -97,7 +97,7 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
       {/* Register Button */}
       <Button
         type="submit"
-        className="w-full h-14 bg-purple-600 hover:bg-purple-700 text-white font-medium text-base rounded-lg shadow-sm transition-all duration-200"
+        className="w-full h-14 bg-gradient-to-r from-[#928DFF] to-[#8757E2] hover:from-[#8278F0] hover:to-[#7A4FD9] text-white font-medium text-base rounded-lg shadow-sm transition-all duration-200"
         disabled={isLoading}
       >
         {isLoading ? (

@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/sheet";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { X } from "lucide-react";
+import Image from "next/image";
 import LoginForm from "./LoginForm";
 import SignupForm from "./SignupForm";
 import ForgotPasswordForm from "./ForgotPasswordForm";
@@ -42,8 +43,14 @@ export default function AuthDrawer({ open, onOpenChange }: AuthDrawerProps) {
         {/* Header */}
         <SheetHeader className="p-6 pb-4 border-b border-gray-100">
           <div className="flex items-center justify-between">
-            <SheetTitle className="text-2xl font-bold text-black flex items-center">
-              Karsaaz<span className="text-purple-600">AI</span>
+            <SheetTitle className="flex items-center">
+              <Image
+                src="/logo.png"
+                alt="Karsaaz AI"
+                width={140}
+                height={40}
+                className="object-contain"
+              />
             </SheetTitle>
             <button
               onClick={() => onOpenChange(false)}
@@ -102,19 +109,6 @@ export default function AuthDrawer({ open, onOpenChange }: AuthDrawerProps) {
               </TabsContent>
             </Tabs>
           )}
-        </div>
-
-        {/* Footer */}
-        <div className="px-6 pb-6 pt-4 border-t border-gray-100">
-          <p className="text-xs text-gray-500 text-center leading-relaxed">
-            Your personal data will be used to support your experience
-            throughout this website, to manage access to your account, and for
-            other purposes described in our{" "}
-            <a href="#" className="text-purple-600 hover:underline">
-              privacy policy
-            </a>
-            .
-          </p>
         </div>
       </SheetContent>
     </Sheet>
