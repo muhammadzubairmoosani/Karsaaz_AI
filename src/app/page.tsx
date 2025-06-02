@@ -16,9 +16,13 @@ export default function Home() {
       >
         <section className="text-center container mx-auto px-4 sm:px-6 lg:px-8 ">
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8">
-            <span className="text-purple-400">Empowering Your</span>
+            <span className="bg-gradient-to-b from-[#D3BFFF] to-[#8351E0] bg-clip-text text-transparent">
+              Empowering Your
+            </span>
             <br />
-            <span className="text-purple-400">Everyday with Karsaaz AI</span>
+            <span className="bg-gradient-to-b from-[#D3BFFF] to-[#8351E0] bg-clip-text text-transparent">
+              Everyday with Karsaaz AI
+            </span>
           </h1>
 
           {/* Description */}
@@ -82,10 +86,10 @@ export default function Home() {
 
               <div className="space-y-8">
                 <div>
-                  <h3 className="text-2xl font-semibold text-gray-700 mb-4">
+                  <h3 className="text-2xl font-semibold text-[#737373] mb-4">
                     Our Vision
                   </h3>
-                  <p className="text-gray-600 text-lg leading-relaxed">
+                  <p className="text-[#737373] text-lg leading-relaxed">
                     We at Karsaaz AI think everyone should have access to
                     intelligence. Our goal is to provide responsible, secure,
                     and multilingual AI tools that empower governments,
@@ -96,10 +100,10 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <h3 className="text-2xl font-semibold text-gray-700 mb-4">
+                  <h3 className="text-2xl font-semibold text-[#737373] mb-4">
                     Our Journey
                   </h3>
-                  <p className="text-gray-600 text-lg leading-relaxed">
+                  <p className="text-[#737373] text-lg leading-relaxed">
                     What started out as a straightforward invention has now
                     developed into a positive force on a global scale. Karsaaz
                     AI combines state-of-the-art AI with practical usability to
@@ -110,9 +114,11 @@ export default function Home() {
                 </div>
 
                 <div className="pt-6 flex justify-end ">
-                  <button className="bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 rounded-full font-medium text-lg transition-all duration-200 shadow-lg hover:shadow-xl">
-                    EXPLORE MORE
-                  </button>
+                  <img
+                    src="/explore-btn.png"
+                    alt="Explore More"
+                    className="cursor-pointer transition-all duration-200 hover:scale-105 hover:shadow-xl"
+                  />
                 </div>
               </div>
             </div>
@@ -290,7 +296,9 @@ export default function Home() {
       <section className="py-20 mt-20 overflow-hidden bg-gradient-to-r from-purple-100 to-purple-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 mb-12">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-            <span className="text-purple-600">Our AI-Powered Services</span>
+            <span className="bg-gradient-to-b from-[#D3BFFF] to-[#8351E0] bg-clip-text text-transparent">
+              Our AI-Powered Services
+            </span>
           </h2>
           <p className="text-gray-600 text-lg text-center max-w-3xl mx-auto">
             Comprehensive business intelligence tools powered by artificial
@@ -403,7 +411,9 @@ export default function Home() {
       {/* Business Stream Section */}
       <section className="py-20 text-center container mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8">
-          <span className="text-purple-400">Karsaaz Business Stream</span>
+          <span className="bg-gradient-to-b from-[#D3BFFF] to-[#8351E0] bg-clip-text text-transparent">
+            Karsaaz Business Stream
+          </span>
         </h1>
 
         {/* Description */}
@@ -936,7 +946,8 @@ export default function Home() {
               }}
             >
               <div className="absolute top-4 right-4">
-                <span className="bg-white bg-opacity-20 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                {/* <span className="bg-white/20 bg-opacity-20 text-white px-3 py-1 rounded-full text-sm font-semibold"> */}
+                <span className="bg-white/40 text-white border-1 border px-3 py-1 rounded text-sm font-semibold">
                   Popular
                 </span>
               </div>
