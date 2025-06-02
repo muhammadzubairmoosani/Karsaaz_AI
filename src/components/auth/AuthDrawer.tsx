@@ -94,19 +94,6 @@ export default function AuthDrawer({ open, onOpenChange }: AuthDrawerProps) {
             </Tabs>
           )}
         </div>
-
-        {/* Footer */}
-        <div className="px-6 pb-6 pt-4 border-t border-gray-100">
-          <p className="text-xs text-gray-500 text-center leading-relaxed">
-            Your personal data will be used to support your experience
-            throughout this website, to manage access to your account, and for
-            other purposes described in our{" "}
-            <a href="#" className="text-purple-600 hover:underline">
-              privacy policy
-            </a>
-            .
-          </p>
-        </div>
       </SheetContent>
     </Sheet>
   );
