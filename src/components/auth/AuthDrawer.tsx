@@ -7,7 +7,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { X } from "lucide-react";
 import LoginForm from "./LoginForm";
 import SignupForm from "./SignupForm";
@@ -66,33 +66,55 @@ export default function AuthDrawer({ open, onOpenChange }: AuthDrawerProps) {
               onValueChange={setActiveTab}
               className="w-full"
             >
-              <TabsList className="grid w-full grid-cols-2 mb-8 bg-gray-50 p-1 rounded-lg">
-                <TabsTrigger
-                  value="login"
-                  className="text-sm font-medium data-[state=active]:bg-white data-[state=active]:text-purple-600 data-[state=active]:border-b-2 data-[state=active]:border-purple-600"
+              {/* Custom Tab Navigation */}
+              <div className="flex mb-8 bg-gray-50 p-1 rounded-lg">
+                <button
+                  onClick={() => setActiveTab("login")}
+                  className={`flex-1 px-6 py-3 text-sm font-medium rounded-md transition-all duration-200 ${
+                    activeTab === "login"
+                      ? "bg-white text-purple-600 shadow-sm border border-purple-200"
+                      : "text-gray-600 hover:text-gray-900"
+                  }`}
                 >
                   Login
-                </TabsTrigger>
-                <TabsTrigger
-                  value="signup"
-                  className="text-sm font-medium data-[state=active]:bg-white data-[state=active]:text-purple-600 data-[state=active]:border-b-2 data-[state=active]:border-purple-600"
+                </button>
+                <button
+                  onClick={() => setActiveTab("signup")}
+                  className={`flex-1 px-6 py-3 text-sm font-medium rounded-md transition-all duration-200 ${
+                    activeTab === "signup"
+                      ? "bg-white text-purple-600 shadow-sm border border-purple-200"
+                      : "text-gray-600 hover:text-gray-900"
+                  }`}
                 >
                   Register
-                </TabsTrigger>
-              </TabsList>
+                </button>
+              </div>
 
-              <TabsContent value="login" className="space-y-4">
+              <TabsContent value="login" className="space-y-4 mt-0">
                 <LoginForm
                   onSuccess={handleSuccess}
                   onForgotPassword={handleForgotPassword}
                 />
               </TabsContent>
 
-              <TabsContent value="signup" className="space-y-4">
+              <TabsContent value="signup" className="space-y-4 mt-0">
                 <SignupForm onSuccess={handleSuccess} />
               </TabsContent>
             </Tabs>
           )}
+        </div>
+
+        {/* Footer */}
+        <div className="px-6 pb-6 pt-4 border-t border-gray-100">
+          <p className="text-xs text-gray-500 text-center leading-relaxed">
+            Your personal data will be used to support your experience
+            throughout this website, to manage access to your account, and for
+            other purposes described in our{" "}
+            <a href="#" className="text-purple-600 hover:underline">
+              privacy policy
+            </a>
+            .
+          </p>
         </div>
       </SheetContent>
     </Sheet>
