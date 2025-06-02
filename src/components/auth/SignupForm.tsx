@@ -47,7 +47,7 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
       await new Promise((resolve) => setTimeout(resolve, 1500));
 
       reset();
-      onSuccess();
+      onSuccess(); // Call without email parameter
     } catch (error) {
       console.error("Registration failed:", error);
     }
