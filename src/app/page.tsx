@@ -3,9 +3,53 @@ import { useState } from "react";
 import Image from "next/image";
 import Lottie from "lottie-react";
 import robotAnimation from "../../public/robot.json";
+import api from "@/lib/api";
+import { useAuth } from "@/store/authStore";
 
 export default function Home() {
   const [isAnnual, setIsAnnual] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const { user } = useAuth();
+
+  const handleCheckout = async (price_id: string) => {
+    setIsLoading(true);
+    try {
+      const response = await api.post("/create-checkout-session", {
+        email: user?.email,
+        price_id,
+      });
+      const { checkout_url } = response.data;
+      if (checkout_url) {
+        window.location.href = checkout_url;
+      } else {
+        alert("Unexpected response from server. Please try again.");
+      }
+    } catch (error: unknown) {
+      let message = "Unknown error";
+      if (
+        error &&
+        typeof error === "object" &&
+        "response" in error &&
+        error.response &&
+        typeof error.response === "object" &&
+        "data" in error.response &&
+        error.response.data &&
+        typeof error.response.data === "object" &&
+        "error" in (error.response.data as Record<string, unknown>) &&
+        typeof (error.response.data as Record<string, unknown>)["error"] ===
+          "string"
+      ) {
+        message = (error.response.data as Record<string, unknown>)[
+          "error"
+        ] as string;
+      } else if (error instanceof Error) {
+        message = error.message;
+      }
+      alert("Error: " + message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <>
@@ -933,8 +977,18 @@ export default function Home() {
                 </ul>
               </div>
 
-              <button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200">
-                Get started
+              <button
+                className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200"
+                onClick={() =>
+                  handleCheckout(
+                    isAnnual
+                      ? "price_1RiBijFbQiY6rDWWvBzNG4T9"
+                      : "price_1RiBgAFbQiY6rDWWsWOPIq5y"
+                  )
+                }
+                disabled={isLoading}
+              >
+                {isLoading ? "Processing..." : "Get started"}
               </button>
             </div>
 
@@ -1284,8 +1338,18 @@ export default function Home() {
                 </ul>
               </div>
 
-              <button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200">
-                Get started
+              <button
+                className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200"
+                onClick={() =>
+                  handleCheckout(
+                    isAnnual
+                      ? "price_1RiWAvFbQiY6rDWWNh9QGd0l"
+                      : "price_1RiW9ZFbQiY6rDWWW9kwuVlN"
+                  )
+                }
+                disabled={isLoading}
+              >
+                {isLoading ? "Processing..." : "Get started"}
               </button>
             </div>
 
@@ -1625,8 +1689,18 @@ export default function Home() {
                 </ul>
               </div>
 
-              <button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200">
-                Get started
+              <button
+                className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200"
+                onClick={() =>
+                  handleCheckout(
+                    isAnnual
+                      ? "price_1RiWCqFbQiY6rDWWvpHIUkdu"
+                      : "price_1RiWCqFbQiY6rDWWOJgwbAnB"
+                  )
+                }
+                disabled={isLoading}
+              >
+                {isLoading ? "Processing..." : "Get started"}
               </button>
             </div>
           </div>
