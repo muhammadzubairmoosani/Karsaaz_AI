@@ -1,17 +1,17 @@
 "use client";
 
 import React from "react";
-import SubscriptionsTable from "@/components/layout/SubscriptionsTable";
-import OrdersTable from "@/components/layout/OrdersTable";
 
-export default function DashboardPage({
-  activeTab = "orders",
-}: {
-  activeTab?: string;
-}) {
+export default function DashboardPage() {
   return (
-    <div className="w-full max-w-5xl mx-auto">
-      {activeTab === "orders" ? <OrdersTable /> : <SubscriptionsTable />}
+    <div className="w-full">
+      {/* This page is now handled by the layout component */}
+      <div className="text-center py-8">
+        <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+        <p className="text-gray-600 mt-2">
+          Welcome to your Karsaaz AI dashboard
+        </p>
+      </div>
     </div>
   );
 }

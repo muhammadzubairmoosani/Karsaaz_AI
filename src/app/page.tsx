@@ -97,16 +97,18 @@ export default function Home() {
           </div>
 
           {/* Responsive Video Container */}
-          <div className="relative w-full mx-auto mb-8">
+          <div
+            className="relative w-full mx-auto mb-8"
+            style={{ pointerEvents: "none" }}
+          >
             <div className="relative pb-[56.25%] h-0 overflow-hidden rounded-4xl shadow-2xl">
               <iframe
                 className="absolute top-0 left-0 w-full h-full rounded-4xl"
-                src="https://www.youtube.com/embed/jiLi3lrUDQU?si=XFxTCTvao8EMnSfB&autoplay=1&loop=1&playlist=jiLi3lrUDQU&controls=0&modestbranding=1&showinfo=0&rel=0&disablekb=1&fs=0"
-                // title="YouTube video player"
+                src="https://www.youtube.com/embed/jiLi3lrUDQU?autoplay=1&mute=1&loop=1&playlist=jiLi3lrUDQU&controls=0&modestbranding=1&rel=0&fs=0&disablekb=1&iv_load_policy=3&showinfo=0"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
+                allowFullScreen={false}
               />
             </div>
           </div>
@@ -483,7 +485,7 @@ export default function Home() {
         </div>
 
         {/* Responsive Video Container */}
-        <div className="relative w-full mx-auto mb-8">
+        {/* <div className="relative w-full mx-auto mb-8">
           <div className="relative pb-[56.25%] h-0 overflow-hidden rounded-4xl ">
             <iframe
               className="absolute top-0 left-0 w-full h-full rounded-4xl"
@@ -494,6 +496,22 @@ export default function Home() {
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             ></iframe>
+          </div>
+        </div> */}
+
+        <div
+          className="relative w-full mx-auto mb-8"
+          style={{ pointerEvents: "none" }}
+        >
+          <div className="relative pb-[56.25%] h-0 overflow-hidden rounded-4xl shadow-2xl">
+            <iframe
+              className="absolute top-0 left-0 w-full h-full rounded-4xl"
+              src="https://www.youtube.com/embed/okjrirJ_cOc?si=HN4fM8ZnXR63EZYG&autoplay=1&mute=1&loop=1&playlist=okjrirJ_cOc&controls=0&modestbranding=1&rel=0&fs=0&disablekb=1&iv_load_policy=3&showinfo=0"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen={false}
+            />
           </div>
         </div>
       </section>
