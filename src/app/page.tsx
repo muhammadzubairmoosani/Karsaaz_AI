@@ -5,17 +5,25 @@ import Lottie from "lottie-react";
 import robotAnimation from "../../public/robot.json";
 import api from "@/lib/api";
 import { useAuth } from "@/store/authStore";
+import AuthDrawer from "@/components/auth/AuthDrawer";
 
 export default function Home() {
   const [isAnnual, setIsAnnual] = useState(false);
   const [processingPriceId, setProcessingPriceId] = useState<string | null>(
     null
   );
-  const { user } = useAuth();
+  const [isAuthDrawerOpen, setIsAuthDrawerOpen] = useState(false);
+  const { user, isAuthenticated } = useAuth();
 
   const handleCheckout = async (price_id: string) => {
+    // Check if user is authenticated
+    if (!isAuthenticated || !user) {
+      setProcessingPriceId(price_id);
+      setIsAuthDrawerOpen(true);
+      return;
+    }
+
     setProcessingPriceId(price_id);
-    console.log(user);
     try {
       const response = await api.post("/create-checkout-session", {
         email: user?.email,
@@ -58,7 +66,7 @@ export default function Home() {
   return (
     <>
       {/* Hero Section */}
-      <div
+      <section
         id="home"
         className="bg-gradient-to-br from-purple-50 to-purple-100 pt-48 pb-20"
       >
@@ -101,7 +109,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-      </div>
+      </section>
 
       {/* About Us Section */}
       <section id="about" className="py-20">
@@ -2323,6 +2331,16 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      <AuthDrawer
+        open={isAuthDrawerOpen}
+        onOpenChange={(open) => {
+          setIsAuthDrawerOpen(open);
+          if (!open) {
+            setProcessingPriceId(null);
+          }
+        }}
+      />
     </>
   );
 }

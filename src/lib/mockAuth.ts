@@ -39,7 +39,7 @@ export interface User {
   name: string;
   email: string;
   avatar?: string;
-  country?: string;
+  country: string;
   createdAt: string;
 }
 
@@ -50,6 +50,7 @@ export const generateMockToken = (user: User): string => {
     sub: user.id,
     email: user.email,
     name: user.name,
+    country: user.country,
     iat: Math.floor(Date.now() / 1000),
     exp: Math.floor(Date.now() / 1000) + (24 * 60 * 60), // 24 hours
   };
@@ -103,6 +104,7 @@ export const mockAuthAPI = {
       name: user.name,
       email: user.email,
       avatar: user.avatar,
+      country: user.country,
       createdAt: user.createdAt,
     };
     const token = generateMockToken(userWithoutPassword);
@@ -191,6 +193,7 @@ export const mockAuthAPI = {
       name: user.name,
       email: user.email,
       avatar: user.avatar,
+      country: user.country,
       createdAt: user.createdAt,
     };
     return { user: userWithoutPassword };
