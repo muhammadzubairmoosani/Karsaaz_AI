@@ -13,16 +13,17 @@ export default function Home() {
     null
   );
   const [isAuthDrawerOpen, setIsAuthDrawerOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const { user, isAuthenticated } = useAuth();
 
   const handleCheckout = async (price_id: string) => {
     // Check if user is authenticated
     if (!isAuthenticated || !user) {
-      setProcessingPriceId(price_id);
+      // setProcessingPriceId(price_id);
       setIsAuthDrawerOpen(true);
       return;
     }
-
+    setIsLoading(true);
     setProcessingPriceId(price_id);
     try {
       const response = await api.post("/create-checkout-session", {
@@ -60,6 +61,7 @@ export default function Home() {
       alert("Error: " + message);
     } finally {
       setProcessingPriceId(null);
+      setIsLoading(false);
     }
   };
 
@@ -990,7 +992,7 @@ export default function Home() {
               </div>
 
               <button
-                className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200"
+                className="w-full bg-purple-600 hover:bg-purple-700 disabled:bg-purple-300 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200"
                 onClick={() =>
                   handleCheckout(
                     isAnnual
@@ -998,12 +1000,12 @@ export default function Home() {
                       : "price_1RiBgAFbQiY6rDWWsWOPIq5y"
                   )
                 }
-                disabled={
-                  !!processingPriceId &&
-                  processingPriceId !== "price_1RiBijFbQiY6rDWWvBzNG4T9"
-                }
+                disabled={isLoading}
               >
-                {processingPriceId === "price_1RiBijFbQiY6rDWWvBzNG4T9"
+                {processingPriceId ===
+                (isAnnual
+                  ? "price_1RiBijFbQiY6rDWWvBzNG4T9"
+                  : "price_1RiBgAFbQiY6rDWWsWOPIq5y")
                   ? "Processing..."
                   : "Get started"}
               </button>
@@ -1356,7 +1358,7 @@ export default function Home() {
               </div>
 
               <button
-                className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200"
+                className="w-full bg-purple-600 hover:bg-purple-700 disabled:bg-purple-300 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200"
                 onClick={() =>
                   handleCheckout(
                     isAnnual
@@ -1364,12 +1366,12 @@ export default function Home() {
                       : "price_1RiW9ZFbQiY6rDWWW9kwuVlN"
                   )
                 }
-                disabled={
-                  !!processingPriceId &&
-                  processingPriceId !== "price_1RiWAvFbQiY6rDWWNh9QGd0l"
-                }
+                disabled={isLoading}
               >
-                {processingPriceId === "price_1RiWAvFbQiY6rDWWNh9QGd0l"
+                {processingPriceId ===
+                (isAnnual
+                  ? "price_1RiWAvFbQiY6rDWWNh9QGd0l"
+                  : "price_1RiW9ZFbQiY6rDWWW9kwuVlN")
                   ? "Processing..."
                   : "Get started"}
               </button>
@@ -1712,7 +1714,7 @@ export default function Home() {
               </div>
 
               <button
-                className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200"
+                className="w-full bg-purple-600 hover:bg-purple-700 disabled:bg-purple-300 text-white font-semibold py-4 px-6 rounded-full transition-colors duration-200"
                 onClick={() =>
                   handleCheckout(
                     isAnnual
@@ -1720,12 +1722,12 @@ export default function Home() {
                       : "price_1RiWCqFbQiY6rDWWOJgwbAnB"
                   )
                 }
-                disabled={
-                  !!processingPriceId &&
-                  processingPriceId !== "price_1RiWCqFbQiY6rDWWvpHIUkdu"
-                }
+                disabled={isLoading}
               >
-                {processingPriceId === "price_1RiWCqFbQiY6rDWWvpHIUkdu"
+                {processingPriceId ===
+                (isAnnual
+                  ? "price_1RiWCqFbQiY6rDWWvpHIUkdu"
+                  : "price_1RiWCqFbQiY6rDWWOJgwbAnB")
                   ? "Processing..."
                   : "Get started"}
               </button>
