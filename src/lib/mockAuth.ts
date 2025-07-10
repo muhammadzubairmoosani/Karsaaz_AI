@@ -9,6 +9,7 @@ interface MockUser {
   password: string;
   avatar: string;
   createdAt: string;
+  country: string;
 }
 
 const MOCK_USERS: MockUser[] = [
@@ -16,6 +17,7 @@ const MOCK_USERS: MockUser[] = [
     id: "1",
     name: "John Doe",
     email: "john@example.com",
+    country: "PK",
     password: "Password123",
     avatar: "/avatars/avatar1.jpg",
     createdAt: "2024-01-01",
@@ -24,6 +26,7 @@ const MOCK_USERS: MockUser[] = [
     id: "2", 
     name: "Jane Smith",
     email: "jane@example.com",
+    country: "US",
     password: "Password123",
     avatar: "/avatars/avatar2.jpg",
     createdAt: "2024-01-02",
@@ -36,6 +39,7 @@ export interface User {
   name: string;
   email: string;
   avatar?: string;
+  country?: string;
   createdAt: string;
 }
 
@@ -127,6 +131,7 @@ export const mockAuthAPI = {
       email: userData.email,
       avatar: "/avatars/default.jpg",
       createdAt: new Date().toISOString(),
+      country: userData.country,
     };
 
     // Add to mock database (in real app, this would be API call)
@@ -134,6 +139,7 @@ export const mockAuthAPI = {
       ...newUser,
       password: userData.password,
       avatar: newUser.avatar || "/avatars/default.jpg",
+      country: userData.country,
     };
     MOCK_USERS.push(mockUser);
 

@@ -34,6 +34,7 @@ export const signupSchema = z
     confirmPassword: z
       .string()
       .min(1, "Please confirm your password"),
+    country: z.string().min(1, "Country is required"),
     phone: z
       .string()
       .optional()

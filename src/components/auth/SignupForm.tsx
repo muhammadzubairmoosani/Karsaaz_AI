@@ -8,17 +8,15 @@ import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Loader2 } from "lucide-react";
 import { useAuth } from "@/store/authStore";
-import { z } from "zod";
+import { signupSchema, SignupFormData } from "@/lib/validations";
 
-// Simplified schema for email-only registration
-const emailOnlySchema = z.object({
-  email: z
-    .string()
-    .min(1, "Email is required")
-    .email("Please enter a valid email address"),
-});
-
-type EmailOnlyFormData = z.infer<typeof emailOnlySchema>;
+const COUNTRIES = [
+  { label: "Pakistan", value: "PK" },
+  { label: "India", value: "IN" },
+  { label: "USA", value: "US" },
+  { label: "UK", value: "GB" },
+  { label: "UAE", value: "AE" },
+];
 
 interface SignupFormProps {
   onSuccess: () => void;
@@ -32,22 +30,19 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm<EmailOnlyFormData>({
-    resolver: zodResolver(emailOnlySchema),
+  } = useForm<SignupFormData>({
+    resolver: zodResolver(signupSchema),
   });
 
-  const onSubmit = async (data: EmailOnlyFormData) => {
+  const onSubmit = async (data: SignupFormData) => {
     try {
       clearError();
       // For now, just simulate successful registration
-      // In real implementation, this would create account with email only
-      console.log("Email registration:", data.email);
-
-      // Simulate API delay
+      // In real implementation, this would create account with all fields
+      console.log("Registration:", data);
       await new Promise((resolve) => setTimeout(resolve, 1500));
-
       reset();
-      onSuccess(); // Call without email parameter
+      onSuccess();
     } catch (error) {
       console.error("Registration failed:", error);
     }
@@ -71,6 +66,33 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
         />
         {errors.email && (
           <p className="text-sm text-red-500">{errors.email.message}</p>
+        )}
+      </div>
+
+      {/* Country Field */}
+      <div className="space-y-3">
+        <Label
+          htmlFor="country"
+          className="text-base font-medium text-gray-900"
+        >
+          Country
+        </Label>
+        <select
+          id="country"
+          {...register("country", { required: "Country is required" })}
+          className={`h-14 px-4 text-base border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 focus:ring-0 transition-colors w-full ${
+            errors.country ? "border-red-500" : ""
+          }`}
+        >
+          <option value="">Select country</option>
+          {COUNTRIES.map((c) => (
+            <option key={c.value} value={c.value}>
+              {c.label}
+            </option>
+          ))}
+        </select>
+        {errors.country && (
+          <p className="text-sm text-red-500">{errors.country.message}</p>
         )}
       </div>
 

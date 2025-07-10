@@ -8,15 +8,19 @@ import { useAuth } from "@/store/authStore";
 
 export default function Home() {
   const [isAnnual, setIsAnnual] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [processingPriceId, setProcessingPriceId] = useState<string | null>(
+    null
+  );
   const { user } = useAuth();
 
   const handleCheckout = async (price_id: string) => {
-    setIsLoading(true);
+    setProcessingPriceId(price_id);
+    console.log(user);
     try {
       const response = await api.post("/create-checkout-session", {
         email: user?.email,
         price_id,
+        country: user?.country,
       });
       const { checkout_url } = response.data;
       if (checkout_url) {
@@ -47,7 +51,7 @@ export default function Home() {
       }
       alert("Error: " + message);
     } finally {
-      setIsLoading(false);
+      setProcessingPriceId(null);
     }
   };
 
@@ -87,8 +91,8 @@ export default function Home() {
             <div className="relative pb-[56.25%] h-0 overflow-hidden rounded-4xl shadow-2xl">
               <iframe
                 className="absolute top-0 left-0 w-full h-full rounded-4xl"
-                src="https://www.youtube.com/embed/jiLi3lrUDQU?si=XFxTCTvao8EMnSfB"
-                title="YouTube video player"
+                src="https://www.youtube.com/embed/jiLi3lrUDQU?si=XFxTCTvao8EMnSfB&autoplay=1&loop=1&playlist=jiLi3lrUDQU&controls=0&modestbranding=1&showinfo=0&rel=0&disablekb=1&fs=0"
+                // title="YouTube video player"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
@@ -986,9 +990,14 @@ export default function Home() {
                       : "price_1RiBgAFbQiY6rDWWsWOPIq5y"
                   )
                 }
-                disabled={isLoading}
+                disabled={
+                  !!processingPriceId &&
+                  processingPriceId !== "price_1RiBijFbQiY6rDWWvBzNG4T9"
+                }
               >
-                {isLoading ? "Processing..." : "Get started"}
+                {processingPriceId === "price_1RiBijFbQiY6rDWWvBzNG4T9"
+                  ? "Processing..."
+                  : "Get started"}
               </button>
             </div>
 
@@ -1347,9 +1356,14 @@ export default function Home() {
                       : "price_1RiW9ZFbQiY6rDWWW9kwuVlN"
                   )
                 }
-                disabled={isLoading}
+                disabled={
+                  !!processingPriceId &&
+                  processingPriceId !== "price_1RiWAvFbQiY6rDWWNh9QGd0l"
+                }
               >
-                {isLoading ? "Processing..." : "Get started"}
+                {processingPriceId === "price_1RiWAvFbQiY6rDWWNh9QGd0l"
+                  ? "Processing..."
+                  : "Get started"}
               </button>
             </div>
 
@@ -1698,9 +1712,14 @@ export default function Home() {
                       : "price_1RiWCqFbQiY6rDWWOJgwbAnB"
                   )
                 }
-                disabled={isLoading}
+                disabled={
+                  !!processingPriceId &&
+                  processingPriceId !== "price_1RiWCqFbQiY6rDWWvpHIUkdu"
+                }
               >
-                {isLoading ? "Processing..." : "Get started"}
+                {processingPriceId === "price_1RiWCqFbQiY6rDWWvpHIUkdu"
+                  ? "Processing..."
+                  : "Get started"}
               </button>
             </div>
           </div>
@@ -2268,9 +2287,11 @@ export default function Home() {
                 {/* Certification Badges */}
                 <div className="flex items-center space-x-6 mt-8">
                   <div className="flex flex-col items-center text-center">
-                    <div className="w-16 h-16 bg-teal-600 rounded-lg flex items-center justify-center mb-2">
-                      <span className="text-white text-xs font-bold">PCI</span>
-                    </div>
+                    <img
+                      src="/pci-dss-compliant-logo-vector.svg"
+                      alt="PCI DSS Compliant"
+                      className="w-32 object-contain"
+                    />
                     <p className="text-xs text-gray-500 text-cente max-w-56">
                       All payments are securely processed via Stripe, a PCI-DSS
                       Level 1 Compliant gateway
@@ -2278,9 +2299,11 @@ export default function Home() {
                   </div>
 
                   <div className="flex flex-col items-center">
-                    <div className="w-16 h-16 bg-blue-900 rounded-full flex items-center justify-center mb-2">
-                      <span className="text-white text-xs font-bold">ICO</span>
-                    </div>
+                    <img
+                      src="/ico.png"
+                      alt="ICO"
+                      className="w-32 object-contain mb-2"
+                    />
                     <p className="text-xs text-gray-500 text-center">
                       ICO Registered : ZB891350
                     </p>
