@@ -91,7 +91,7 @@ export default function OrderHistory() {
   };
 
   return (
-    <div className="bg-white rounded-3xl shadow-xl border border-gray-100 p-6">
+    <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-gray-100 pb-4">
         <div>
