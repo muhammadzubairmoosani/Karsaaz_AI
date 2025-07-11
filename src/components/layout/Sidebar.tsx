@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useAuth } from "@/store/authStore";
 import {
   FiCreditCard,
   FiRepeat,
@@ -10,6 +11,7 @@ import {
   FiLogOut,
   FiMenu,
 } from "react-icons/fi";
+import { useRouter } from "next/navigation";
 
 const navItems = [
   { label: "Orders", icon: <FiCreditCard />, key: "orders" },
@@ -34,6 +36,17 @@ export default function Sidebar({
   onNavigate?: (key: string) => void;
 }) {
   const [collapsed, setCollapsed] = useState(false);
+  const { logout } = useAuth();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      router.push("/");
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
+  };
 
   // Auto-collapse on small screens, expand on large screens
   useEffect(() => {
@@ -132,7 +145,7 @@ export default function Sidebar({
       <div className="mb-8">
         <button
           className={`flex items-center w-full p-2 rounded-xl transition-all duration-200 gap-4 text-[#7c47ff] hover:bg-[#f3eaff] hover:text-[#7c47f`}
-          onClick={() => {}}
+          onClick={handleLogout}
         >
           <span
             className={`text-2xl p-2 rounded-full flex items-center justify-center bg-[#ede6fa] text-[#7c47ff] `}

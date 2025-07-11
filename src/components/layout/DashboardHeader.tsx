@@ -20,6 +20,8 @@ const DashboardHeader = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isAuthDrawerOpen, setIsAuthDrawerOpen] = useState(false);
   const { user, isAuthenticated, logout, initializeAuth } = useAuth();
+  const router = useRouter();
+  const pathname = usePathname();
 
   // Initialize auth on component mount
   useEffect(() => {
@@ -36,31 +38,6 @@ const DashboardHeader = () => {
   ];
 
   // Smooth scroll function
-  // const handleSmoothScroll = (
-  //   e: React.MouseEvent<HTMLAnchorElement>,
-  //   href: string
-  // ) => {
-  //   e.preventDefault();
-  //   const targetId = href.replace("#", "");
-  //   const targetElement = document.getElementById(targetId);
-
-  //   if (targetElement) {
-  //     const yOffset = -80; // Adjust this value as needed
-  //     const y =
-  //       targetElement.getBoundingClientRect().top +
-  //       window.pageYOffset +
-  //       yOffset;
-  //     window.scrollTo({ top: y, behavior: "smooth" });
-  //   }
-
-  //   // Close mobile menu if open
-  //   setIsMobileMenuOpen(false);
-  // };
-
-  // ... inside your component
-  const router = useRouter();
-  const pathname = usePathname();
-
   const handleSmoothScroll = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string
@@ -90,6 +67,7 @@ const DashboardHeader = () => {
   const handleLogout = async () => {
     try {
       await logout();
+      router.push("/");
     } catch (error) {
       console.error("Logout failed:", error);
     }
@@ -97,8 +75,6 @@ const DashboardHeader = () => {
 
   return (
     <>
-      {/* <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-0 top-10 sticky z-50"> */}
-      {/* <header className="mx-auto px-4 sm:px-6 lg:px-8"> */}
       <header className="mx-auto w-full">
         <div className="bg-white  shadow-lg border border-gray-100 px-6 py-4 rounded-2xl">
           <div className="flex items-center justify-between h-10 lg:h-14">
@@ -115,7 +91,6 @@ const DashboardHeader = () => {
             </Link>
 
             {/* Desktop Navigation */}
-            {/* <nav className="hidden md:flex items-center space-x-8"> */}
             <nav className="hidden md:flex items-center space-x-4 lg:space-x-8">
               {navItems.map((item) => (
                 <a
