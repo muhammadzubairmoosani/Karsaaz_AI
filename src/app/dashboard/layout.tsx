@@ -63,11 +63,11 @@ export default function DashboardLayout() {
   };
 
   return (
-    <div className="p-8 flex flex-col gap-4 min-h-screen bg-gradient-to-br from-purple-50 to-indigo-100">
+    <div className="p-2 lg:p-8 flex flex-col gap-4 min-h-screen bg-gradient-to-br from-purple-50 to-indigo-100">
       {/* Header */}
       <DashboardHeader />
 
-      <div className="flex gap-4">
+      <div className="flex gap-2 lg:gap-4">
         {/* Sidebar */}
         <Sidebar activeKey={activeTab} onNavigate={setActiveTab} />
 

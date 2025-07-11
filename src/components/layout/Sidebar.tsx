@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   FiCreditCard,
   FiRepeat,
@@ -35,12 +35,26 @@ export default function Sidebar({
 }) {
   const [collapsed, setCollapsed] = useState(false);
 
+  // Auto-collapse on small screens, expand on large screens
+  useEffect(() => {
+    function handleResize() {
+      if (window.innerWidth < 1024) {
+        // Tailwind's 'lg' breakpoint
+        setCollapsed(true);
+      } else {
+        setCollapsed(false);
+      }
+    }
+    handleResize(); // Set initial state
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
     <aside
-      // className={`flex flex-col h-full transition-all duration-300 bg-gradient-to-br from-[#ede6fa] via-[#f3eaff] to-[#e3d6ff] shadow-xl ${
-      className={`flex flex-col h-full transition-all duration-300 px-4 border-r border-[#919EFF33] ${
-        collapsed ? "w-[60px]" : "w-[260px]"
-      } min-h-[calc(100vh-32px)]`}
+      className={`flex flex-col transition-all duration-300 px-0 lg:px-4 border-r border-[#919EFF33] min-h-[calc(100vh-32px)] h-auto ${
+        collapsed ? "w-[60px]" : "w-[280px]"
+      }`}
       style={{ fontFamily: "Inter, Roboto, sans-serif" }}
     >
       {/* Hamburger for mobile/collapse */}
@@ -57,9 +71,9 @@ export default function Sidebar({
           {navItems.map((item) => (
             <li key={item.key} className="mb-1">
               <button
-                className={`flex items-center w-full px-5 py-3 rounded-xl transition-all duration-200 gap-4 ${
+                className={`flex items-center w-full p-2 rounded-xl transition-all duration-200 gap-4 ${
                   activeKey === item.key
-                    ? "bg-gradient-to-l from-[#a084fa] to-[#7c47ff] text-white shadow-md"
+                    ? "bg-gradient-to-r from-fuchsia-600 to-indigo-500 text-white shadow-md"
                     : "text-[#7c47ff] hover:bg-[#f3eaff] hover:text-[#7c47ff]"
                 }`}
                 onClick={() => onNavigate?.(item.key)}
@@ -89,9 +103,9 @@ export default function Sidebar({
           {accountPages.map((item) => (
             <li key={item.key} className="mb-1">
               <button
-                className={`flex items-center w-full px-5 py-3 rounded-xl transition-all duration-200 gap-4 ${
+                className={`flex items-center w-full p-2 rounded-xl transition-all duration-200 gap-4 ${
                   activeKey === item.key
-                    ? "bg-gradient-to-l from-[#a084fa] to-[#7c47ff] text-white shadow-md"
+                    ? "bg-gradient-to-l from-[#DC0AAE] to-[#565BE8] text-white shadow-md"
                     : "text-[#7c47ff] hover:bg-[#f3eaff] hover:text-[#7c47ff]"
                 }`}
                 onClick={() => onNavigate?.(item.key)}
@@ -115,10 +129,15 @@ export default function Sidebar({
           ))}
         </ul>
       </nav>
-      <div className="mt-auto mb-8 px-6">
-        <button className="flex items-center w-full px-5 py-3 rounded-xl transition-all duration-200 text-[#7c47ff] hover:bg-[#f3eaff] hover:text-[#7c47ff] gap-4 font-semibold">
-          <span className="text-2xl">
-            <FiLogOut />
+      <div className="mb-8">
+        <button
+          className={`flex items-center w-full p-2 rounded-xl transition-all duration-200 gap-4 text-[#7c47ff] hover:bg-[#f3eaff] hover:text-[#7c47f`}
+          onClick={() => {}}
+        >
+          <span
+            className={`text-2xl p-2 rounded-full flex items-center justify-center bg-[#ede6fa] text-[#7c47ff] `}
+          >
+            <FiLogOut style={{ transform: "scaleX(-1)" }} />
           </span>
           {!collapsed && (
             <span className="text-base font-semibold font-['Poppins'] leading-tight">
