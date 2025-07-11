@@ -49,7 +49,7 @@ export default function DashboardStats() {
       {stats.map((stat, index) => (
         <div
           key={index}
-          className={`flex-1 flex flex-col items-center justify-center py-4 px-2 bg-white  ${
+          className={`flex-1 flex items-center justify-center py-4 gap-4 px-2 bg-white  ${
             index !== stats.length - 1 ? "lg:border-r border-gray-200" : ""
           }`}
         >
@@ -58,30 +58,33 @@ export default function DashboardStats() {
           >
             {stat.icon}
           </div>
-          <h3 className="text-gray-400 text-base font-semibold mb-1">
-            {stat.title}
-          </h3>
-          <div className="text-3xl font-extrabold text-gray-900 mb-1">
-            {stat.value}
-          </div>
-          <div className="flex items-center text-sm font-semibold">
-            {stat.changeType === "positive" && (
-              <FiTrendingUp className="text-green-500 mr-1" />
-            )}
-            {stat.changeType === "negative" && (
-              <FiTrendingDown className="text-red-500 mr-1" />
-            )}
-            <span
-              className={
-                stat.changeType === "positive"
-                  ? "text-green-500"
-                  : stat.changeType === "negative"
-                  ? "text-red-500"
-                  : "text-gray-400"
-              }
-            >
-              {stat.change}
-            </span>
+
+          <div>
+            <h3 className="justify-start text-neutral-400 text-sm font-normal  mb-1">
+              {stat.title}
+            </h3>
+            <div className="justify-start text-zinc-800 text-3xl font-semibold  mb-1">
+              {stat.value}
+            </div>
+            <div className="flex items-center text-green-600 text-xs font-bold">
+              {stat.changeType === "positive" && (
+                <FiTrendingUp className="text-green-500 mr-1" />
+              )}
+              {stat.changeType === "negative" && (
+                <FiTrendingDown className="text-red-500 mr-1" />
+              )}
+              <span
+                className={
+                  stat.changeType === "positive"
+                    ? "text-green-500"
+                    : stat.changeType === "negative"
+                    ? "text-red-500"
+                    : "text-gray-400"
+                }
+              >
+                {stat.change}
+              </span>
+            </div>
           </div>
         </div>
       ))}
