@@ -14,6 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useRouter, usePathname } from "next/navigation";
 
 const DashboardHeader = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -35,24 +36,54 @@ const DashboardHeader = () => {
   ];
 
   // Smooth scroll function
+  // const handleSmoothScroll = (
+  //   e: React.MouseEvent<HTMLAnchorElement>,
+  //   href: string
+  // ) => {
+  //   e.preventDefault();
+  //   const targetId = href.replace("#", "");
+  //   const targetElement = document.getElementById(targetId);
+
+  //   if (targetElement) {
+  //     const yOffset = -80; // Adjust this value as needed
+  //     const y =
+  //       targetElement.getBoundingClientRect().top +
+  //       window.pageYOffset +
+  //       yOffset;
+  //     window.scrollTo({ top: y, behavior: "smooth" });
+  //   }
+
+  //   // Close mobile menu if open
+  //   setIsMobileMenuOpen(false);
+  // };
+
+  // ... inside your component
+  const router = useRouter();
+  const pathname = usePathname();
+
   const handleSmoothScroll = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
     e.preventDefault();
     const targetId = href.replace("#", "");
-    const targetElement = document.getElementById(targetId);
 
+    if (pathname === "/dashboard") {
+      // Go to home with hash, let scroll happen after navigation
+      router.push("/#" + targetId);
+      setIsMobileMenuOpen(false);
+      return;
+    }
+
+    const targetElement = document.getElementById(targetId);
     if (targetElement) {
-      const yOffset = -80; // Adjust this value as needed
+      const yOffset = -80; // Adjust as needed
       const y =
         targetElement.getBoundingClientRect().top +
         window.pageYOffset +
         yOffset;
       window.scrollTo({ top: y, behavior: "smooth" });
     }
-
-    // Close mobile menu if open
     setIsMobileMenuOpen(false);
   };
 
