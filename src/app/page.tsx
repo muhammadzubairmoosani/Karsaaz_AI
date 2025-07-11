@@ -13,7 +13,7 @@ export default function Home() {
     null
   );
   const [isAuthDrawerOpen, setIsAuthDrawerOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const { user, isAuthenticated } = useAuth();
 
   const handleCheckout = async (price_id: string) => {

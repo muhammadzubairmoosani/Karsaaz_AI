@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { FiSearch } from "react-icons/fi";
+import Image from "next/image";
 
 // Mock data for orders
 const mockOrders = [
@@ -136,8 +137,15 @@ export default function OrderHistory() {
       {/* Table with watermark */}
       <div className="relative overflow-x-auto mt-2 rounded-2xl">
         {/* Watermark */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-10 select-none z-0">
-          <img src="/logo.png" alt="Watermark" className="w-2/3 max-w-lg" />
+        {/* <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-10 select-none z-0"> */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none  select-none z-0">
+          <Image
+            src="/logo.svg"
+            alt="Watermark"
+            width={400}
+            height={400}
+            className="w-2/3 max-w-lg"
+          />
         </div>
         <table className="w-full relative z-10">
           <thead className="bg-gray-50">
@@ -159,7 +167,8 @@ export default function OrderHistory() {
               </th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-gray-100">
+          {/* <tbody className="bg-white divide-y divide-gray-100"> */}
+          <tbody className=" divide-y divide-gray-100">
             {sortedOrders.map((order, idx) => (
               <tr key={idx} className="hover:bg-[#f7f5fd] transition-colors">
                 <td className="px-6 py-4 whitespace-nowrap text-base font-semibold text-gray-700">
