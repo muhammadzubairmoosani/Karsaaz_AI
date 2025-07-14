@@ -2093,7 +2093,9 @@ export default function Home() {
                 <div className="flex space-x-4">
                   {/* Facebook */}
                   <a
-                    href="#"
+                    href="https://www.facebook.com/profile.php?id=61571546952359"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors duration-200"
                   >
                     <svg
@@ -2107,7 +2109,9 @@ export default function Home() {
 
                   {/* Instagram */}
                   <a
-                    href="#"
+                    href="https://www.instagram.com/karsaazai/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-500 rounded-full flex items-center justify-center hover:from-purple-700 hover:to-pink-600 transition-all duration-200"
                   >
                     <svg
@@ -2121,7 +2125,9 @@ export default function Home() {
 
                   {/* YouTube */}
                   <a
-                    href="#"
+                    href="https://www.youtube.com/@Karsaazai"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center hover:bg-red-700 transition-colors duration-200"
                   >
                     <svg
@@ -2207,35 +2213,20 @@ export default function Home() {
                   </Link>
                 </li>
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    href="/disclaimer-policy"
                     className="text-gray-600 hover:text-purple-600 transition-colors duration-200"
                   >
                     Disclaimer Policy
-                  </a>
+                  </Link>
                 </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-gray-600 hover:text-purple-600 transition-colors duration-200"
-                  >
-                    Affiliate Program Terms
-                  </a>
-                </li>
+
                 <li>
                   <a
                     href="#"
                     className="text-gray-600 hover:text-purple-600 transition-colors duration-200"
                   >
                     Blogs
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-gray-600 hover:text-purple-600 transition-colors duration-200"
-                  >
-                    Affiliate Section
                   </a>
                 </li>
               </ul>
