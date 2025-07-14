@@ -2222,12 +2222,12 @@ export default function Home() {
                 </li>
 
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    href="/blogs"
                     className="text-gray-600 hover:text-purple-600 transition-colors duration-200"
                   >
                     Blogs
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
