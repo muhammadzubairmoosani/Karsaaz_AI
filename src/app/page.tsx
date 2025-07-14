@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Lottie from "lottie-react";
 import robotAnimation from "../../public/robot.json";
 import api from "@/lib/api";
@@ -2166,12 +2167,12 @@ export default function Home() {
               </h3>
               <ul className="space-y-3">
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    href="/terms"
                     className="text-gray-600 hover:text-purple-600 transition-colors duration-200"
                   >
                     Terms of Service
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <a
