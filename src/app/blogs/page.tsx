@@ -1,8 +1,10 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const blogs = [
   {
+    id: 1,
     title:
       "How Intelligent Chat is Streamlining Customer Support for Businesses",
     date: "Jan 27, 2025",
@@ -11,6 +13,7 @@ const blogs = [
     image: "/blog1.jpg", // Replace with actual image or use a placeholder
   },
   {
+    id: 2,
     title: "Top 5 Use Cases for AI-Powered Assistance in 2025",
     date: "Jan 27, 2025",
     comments: 0,
@@ -18,6 +21,7 @@ const blogs = [
     image: "/blog1.jpg", // Same placeholder
   },
   {
+    id: 3,
     title:
       "Revolutionizing Communication: Karsaaz AI The Future of Intelligent Chatbots",
     date: "Jan 27, 2025",
@@ -71,9 +75,11 @@ export default function BlogsPage() {
                   {blog.author}
                 </span>
               </div>
-              <h2 className="text-2xl font-bold mb-4 leading-tight">
-                {blog.title}
-              </h2>
+              <Link href={`/blogs/${blog.id}`} className="block group">
+                <h2 className="text-2xl font-bold mb-4 leading-tight group-hover:text-[#8B5CF6] transition-colors">
+                  {blog.title}
+                </h2>
+              </Link>
               <div className="flex items-center text-gray-400 text-sm gap-6 mt-auto">
                 <span className="flex items-center gap-1">
                   <svg
