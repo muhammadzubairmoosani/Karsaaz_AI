@@ -2183,12 +2183,12 @@ export default function Home() {
                   </Link>
                 </li>
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    href="/refund-policy"
                     className="text-gray-600 hover:text-purple-600 transition-colors duration-200"
                   >
                     Refund Policy
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <a
