@@ -119,12 +119,12 @@ export default function Home() {
         className="bg-gradient-to-br from-purple-50 to-purple-100 pt-40 pb-20"
       >
         <section className="max-w-7xl text-center mx-auto px-4 sm:px-6 lg:px-8 ">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-medium mb-6 font-['Poppins']">
-            <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent text-6xl">
+          <h1 className="text-4xl md:text-6xl font-medium mb-6 font-['Poppins']">
+            <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent">
               Empowering Your
             </span>
             <br />
-            <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent text-6xl">
+            <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent">
               Everyday with Karsaaz AI
             </span>
           </h1>
@@ -297,15 +297,15 @@ export default function Home() {
       {/* Services Carousel Section */}
       <section className="py-12 mt-20 overflow-hidden bg-gradient-to-r from-purple-100 to-purple-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-medium font-['Poppins'] text-center mb-2">
-            <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent text-6xl">
+          <h2 className="text-4xl font-medium font-['Poppins'] text-center">
+            <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent">
               Our AI-Powered Services
             </span>
           </h2>
-          <p className="text-center max-w-3xl mx-auto text-stone-500 text-xs font-bold font-['Poppins']  leading-5">
+          {/* <p className="text-center max-w-3xl mx-auto text-stone-500 text-xs font-bold font-['Poppins']  leading-5">
             Comprehensive business intelligence tools powered by artificial
             intelligence
-          </p>
+          </p> */}
         </div>
 
         {/* Infinite Scrolling Carousel */}
@@ -411,16 +411,16 @@ export default function Home() {
       </section>
 
       {/* Business Stream Section */}
-      <section className="py-20 text-center container mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8">
-          <span className="bg-gradient-to-r from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent">
+      <section className="max-w-7xl text-center mx-auto px-4 sm:px-6 py-12 lg:py-20">
+        <h1 className="text-4xl md:text-4xl font-medium mb-8 font-['Poppins']">
+          <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent">
             Karsaaz Business Stream
           </span>
         </h1>
 
         {/* Description */}
         <div className="max-w-4xl mx-auto mb-12">
-          <p className="text-gray-600 text-lg mb-4">
+          <p className="text-stone-500 text-sm font-bold font-['Poppins'] mb-10">
             30+ million records of buyers and sellers, including exporters and
             importers, to provide accurate insights and data-driven solutions…
           </p>
