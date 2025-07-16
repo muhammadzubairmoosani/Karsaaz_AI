@@ -71,30 +71,28 @@ export default function Home() {
       {/* Hero Section */}
       <section
         id="home"
-        className="bg-gradient-to-br from-purple-50 to-purple-100 pt-48 pb-20"
+        className="bg-gradient-to-br from-purple-50 to-purple-100 pt-40 pb-20"
       >
         <section className="text-center container mx-auto px-4 sm:px-6 lg:px-8 ">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8">
-            <span className="bg-gradient-to-b from-[#D3BFFF] to-[#8351E0] bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-medium mb-6 font-['Poppins']">
+            <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent text-6xl ">
               Empowering Your
             </span>
             <br />
-            <span className="bg-gradient-to-b from-[#D3BFFF] to-[#8351E0] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent text-6xl ">
               Everyday with Karsaaz AI
             </span>
           </h1>
 
           {/* Description */}
-          <div className="max-w-4xl mx-auto mb-12">
-            <p className="text-gray-600 text-lg mb-4">
+          <div className="max-w-4xl mx-auto mb-12 text-stone-500 text-xs font-bold font-['Poppins']  leading-5">
+            <p className="mb-0">
               Our goal is to provide intelligent, AI-driven insights to
               professionals, businesses, and entrepreneurs so they can expand,
               safeguard, and innovate while maintaining complete transparency
               and respect for your expectations.
             </p>
-            <p className="text-gray-500 text-sm">
-              Full Trust & Transparency Statement
-            </p>
+            <p className="underline">Full Trust & Transparency Statement</p>
           </div>
 
           {/* Responsive Video Container */}
@@ -357,7 +355,7 @@ export default function Home() {
       <section className="py-20 mt-20 overflow-hidden bg-gradient-to-r from-purple-100 to-purple-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 mb-12">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-            <span className="bg-gradient-to-b from-[#D3BFFF] to-[#8351E0] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent">
               Our AI-Powered Services
             </span>
           </h2>
@@ -472,7 +470,7 @@ export default function Home() {
       {/* Business Stream Section */}
       <section className="py-20 text-center container mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8">
-          <span className="bg-gradient-to-b from-[#D3BFFF] to-[#8351E0] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent">
             Karsaaz Business Stream
           </span>
         </h1>
@@ -526,10 +524,10 @@ export default function Home() {
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
                 <span className="text-gray-700">
                   Helping businesses{" "}
-                  <span className="text-purple-400">innovate</span>
+                  <span className="text-[#8351E0]">innovate</span>
                 </span>
                 <br />
-                <span className="text-purple-400">
+                <span className="text-[#8351E0]">
                   and grow with AI-driven insights
                 </span>
               </h2>
