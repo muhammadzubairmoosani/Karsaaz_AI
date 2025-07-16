@@ -67,7 +67,8 @@ const Header = () => {
   return (
     <>
       <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-0 top-10 sticky z-50">
-        <div className="backdrop-blur-xl bg-white/20 border-2 border-white px-6 py-4 rounded-2xl">
+        {/* <div className=" bg-white/20 border-white px-6 py-4 bg-gradient-to-br from-white/25 to-purple-300/10 rounded-2xl shadow-[0px_0px_20px_0px_rgba(220,204,246,1.00)] shadow-[0px_2px_20px_0px_rgba(188,192,204,0.25)]  outline-[1.50px] outline-offset-[-0.75px] outline-white/60 backdrop-blur-md"> */}
+        <div className="px-6 py-4 bg-gradient-to-br from-white/25 to-purple-300/10 rounded-2xl shadow-[0px_0px_20px_0px_rgba(220,204,246,1.00),0px_2px_20px_0px_rgba(188,192,204,0.25)] outline-[1.50px] outline-offset-[-0.75px] outline-white/60 backdrop-blur-md">
           <div className="flex items-center justify-between h-10 lg:h-14">
             {/* Logo */}
             <Link href="/" className="flex items-center space-x-2">
@@ -103,7 +104,9 @@ const Header = () => {
                   <DropdownMenuTrigger asChild>
                     <Button
                       variant="ghost"
-                      className="flex items-center space-x-2 bg-purple-600 hover:bg-purple-700 text-white rounded-full px-4 py-2"
+                      className="bg-[#6C47FF] text-white px-5 py-2 rounded-lg font-medium shadow-sm hover:shadow-lg hover:bg-[#7d5fff] transition-all duration-150"
+
+                      // className="flex items-center space-x-2 bg-purple-600 hover:bg-purple-700 text-white rounded-full px-4 py-2"
                     >
                       <User className="h-4 w-4" />
                       <span className="font-medium">{user.name}</span>
@@ -130,7 +133,9 @@ const Header = () => {
               ) : (
                 <Button
                   onClick={() => setIsAuthDrawerOpen(true)}
-                  className="bg-purple-600 hover:bg-purple-700 text-white rounded-full px-6 py-2 font-medium shadow-lg hover:shadow-xl transition-all duration-200"
+                  className="bg-[#6C47FF] text-white px-5 py-2 rounded-lg font-medium shadow-sm hover:shadow-lg hover:bg-[#7d5fff] transition-all duration-150"
+
+                  // className="bg-purple-600 hover:bg-purple-700 text-white rounded-full px-6 py-2 font-medium shadow-lg hover:shadow-xl transition-all duration-200"
                 >
                   Account
                 </Button>
@@ -174,6 +179,7 @@ const Header = () => {
                       <div className="px-3 py-2 text-sm text-gray-600">
                         Welcome, {user.name}
                       </div>
+
                       <Button
                         onClick={handleLogout}
                         variant="outline"
