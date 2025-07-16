@@ -111,6 +111,48 @@ export default function Home() {
     },
   ];
 
+  // Statistics data object
+  const statisticsData = [
+    {
+      id: 1,
+      icon: "/users.svg",
+      iconAlt: "Users Icon",
+      // iconClass: "w-12 h-12",
+      iconClass: "w-full",
+      containerClass: "w-16 h-16",
+      value: "150,000+",
+      label: "Active Users",
+    },
+    {
+      id: 2,
+      icon: "/ai.svg",
+      iconAlt: "Hands Icon",
+      // iconClass: "w-14 h-14",
+      iconClass: "w-full",
+      containerClass: "w-14 h-14",
+      value: "500,000+",
+      label: "AI-Generated Reports",
+    },
+    {
+      id: 3,
+      icon: "/click.svg",
+      iconAlt: "Click Icon",
+      iconClass: "w-14 h-14",
+      containerClass: "w-14 h-14",
+      value: "3,000,000+",
+      label: "Verified Trade Records",
+    },
+    {
+      id: 4,
+      icon: "/visa.svg",
+      iconAlt: "Visa Icon",
+      iconClass: "w-12 h-12",
+      containerClass: "w-12 h-12",
+      value: "1,200,000+",
+      label: "Security Checks",
+    },
+  ];
+
   return (
     <>
       {/* Hero Section */}
@@ -411,7 +453,7 @@ export default function Home() {
       </section>
 
       {/* Business Stream Section */}
-      <section className="max-w-7xl text-center mx-auto px-4 sm:px-6 py-12 lg:py-20">
+      <section className="max-w-7xl text-center mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
         <h1 className="text-4xl md:text-4xl font-medium mb-8 font-['Poppins']">
           <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent">
             Karsaaz Business Stream
@@ -458,104 +500,53 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Statistics Section */}
+      {/* Helping businesses Section */}
       <section className="py-20  mb-20 bg-gradient-to-r from-purple-100 to-purple-50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 items-center">
             {/* Left Side - Content */}
-            <div className="text-center lg:text-left mb-8 lg:mb-0">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                <span className="text-gray-700">
+            <div className="text-center lg:text-left mb-8 lg:mb-0 lg:col-span-3">
+              <h2 className="text-3xl md:text-4xl  mb-2 font-semibold font-['Poppins'] leading-12">
+                <span className="text-neutral-600">
                   Helping businesses{" "}
-                  <span className="text-[#8351E0]">innovate</span>
+                  <span className="text-violet-400">innovate</span>
                 </span>
                 <br />
-                <span className="text-[#8351E0]">
+                <span className="text-violet-400">
                   and grow with AI-driven insights
                 </span>
               </h2>
+
               <p className="text-gray-600 text-lg leading-relaxed">
                 We empower users worldwide with smart AI tools and trusted data.
               </p>
             </div>
 
             {/* Right Side - Statistics Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
-              {/* Active Users */}
-              <div className="text-left">
-                <div className="flex items-start mb-4">
-                  <div className="w-16 h-16 flex items-center justify-center mr-4">
-                    <img
-                      src="/users.png"
-                      alt="Users Icon"
-                      className="w-12 h-12 object-contain"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="text-3xl font-bold text-gray-800 mb-1">
-                      150,000+
-                    </h3>
-                    <p className="text-gray-500">Active Users</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* AI-Generated Reports */}
-              <div className="text-left">
-                <div className="flex items-start mb-4">
-                  <div className="w-14 h-14 flex items-center justify-center mr-4">
-                    <img
-                      src="/hands.png"
-                      alt="Hands Icon"
-                      className="w-14 h-14 object-contain"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="text-3xl font-bold text-gray-800 mb-1">
-                      500,000+
-                    </h3>
-                    <p className="text-gray-500">AI-Generated Reports</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 lg:col-span-2">
+              {statisticsData.map((stat) => (
+                <div key={stat.id} className="text-left">
+                  <div className="flex items-start mb-4">
+                    <div
+                      className={`${stat.containerClass} flex items-center justify-center mr-4`}
+                    >
+                      <img
+                        src={stat.icon}
+                        alt={stat.iconAlt}
+                        className={`${stat.iconClass} object-contain`}
+                      />
+                    </div>
+                    <div>
+                      <h3 className="text-neutral-600 text-3xl font-bold font-['Poppins'] leading-9">
+                        {stat.value}
+                      </h3>
+                      <p className="text-neutral-500 text-base font-normal font-['Poppins'] leading-normal">
+                        {stat.label}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-
-              {/* Verified Trade Records */}
-              <div className="text-left">
-                <div className="flex items-start mb-4">
-                  <div className="w-12 h-12 flex items-center justify-center mr-4">
-                    <img
-                      src="/click.png"
-                      alt="Click Icon"
-                      className="w-12 h-12 object-contain"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="text-3xl font-bold text-gray-800 mb-1">
-                      3,000,000+
-                    </h3>
-                    <p className="text-gray-500">Verified Trade Records</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Security Checks */}
-              <div className="text-left">
-                <div className="flex items-start mb-4">
-                  <div className="w-12 h-12 flex items-center justify-center mr-4">
-                    <img
-                      src="/visa.png"
-                      alt="Visa Icon"
-                      className="w-12 h-12 object-contain"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="text-3xl font-bold text-gray-800 mb-1">
-                      1,200,000+
-                    </h3>
-                    <p className="text-gray-500">Security Checks</p>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
