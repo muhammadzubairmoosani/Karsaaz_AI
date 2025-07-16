@@ -85,7 +85,7 @@ export default function Home() {
           </h1>
 
           {/* Description */}
-          <div className="max-w-4xl mx-auto mb-12 text-stone-500 text-xs font-bold font-['Poppins']  leading-5">
+          <div className="max-w-4xl mx-auto mb-8 text-stone-500 text-xs font-bold font-['Poppins']  leading-5">
             <p className="mb-0">
               Our goal is to provide intelligent, AI-driven insights to
               professionals, businesses, and entrepreneurs so they can expand,
@@ -123,7 +123,7 @@ export default function Home() {
               {/* Dot Background */}
               <div className="absolute inset-0 flex items-center justify-center">
                 <img
-                  src="/dot.png"
+                  src="/dot.svg"
                   alt="Dot Background"
                   className=" object-contain opacity-80"
                 />
@@ -132,7 +132,7 @@ export default function Home() {
               {/* iPhone Mockup */}
               <div className="relative z-10">
                 <img
-                  src="/iPhone.png"
+                  src="/iPhone.svg"
                   alt="iPhone Mockup"
                   className="  object-contain transform"
                 />
@@ -141,14 +141,16 @@ export default function Home() {
 
             {/* Right Side - Content */}
             <div className="text-left">
-              <h2 className="text-5xl font-bold text-black mb-8">ABOUT US</h2>
+              <h2 className="text-neutral-900 text-4xl font-semibold font-['Poppins'] mb-8">
+                ABOUT US
+              </h2>
 
               <div className="space-y-8">
                 <div>
-                  <h3 className="text-2xl font-semibold text-[#737373] mb-4">
+                  <h3 className="text-neutral-500 text-lg font-extrabold font-['Poppins'] mb-4">
                     Our Vision
                   </h3>
-                  <p className="text-[#737373] text-lg leading-relaxed">
+                  <p className="text-neutral-500 text-xs font-medium font-['Poppins'] leading-7">
                     We at Karsaaz AI think everyone should have access to
                     intelligence. Our goal is to provide responsible, secure,
                     and multilingual AI tools that empower governments,
@@ -159,10 +161,10 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <h3 className="text-2xl font-semibold text-[#737373] mb-4">
+                  <h3 className="text-neutral-500 text-lg font-extrabold font-['Poppins'] mb-4">
                     Our Journey
                   </h3>
-                  <p className="text-[#737373] text-lg leading-relaxed">
+                  <p className="text-neutral-500 text-xs font-medium font-['Poppins'] leading-7">
                     What started out as a straightforward invention has now
                     developed into a positive force on a global scale. Karsaaz
                     AI combines state-of-the-art AI with practical usability to
@@ -174,7 +176,7 @@ export default function Home() {
 
                 <div className="pt-6 flex justify-end ">
                   <img
-                    src="/explore-btn.png"
+                    src="/explore-btn.svg"
                     alt="Explore More"
                     className="cursor-pointer transition-all duration-200 hover:scale-105 hover:shadow-xl"
                   />
