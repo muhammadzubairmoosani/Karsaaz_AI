@@ -51,7 +51,7 @@ export default function RefundPolicyPage() {
       <p className="mb-2">Refunds will not be granted if:</p>
       <ul className="list-disc pl-6 mb-6">
         <li>The user changes their mind after subscribing</li>
-        <li>Device/browser/internet issues block access on the user's side</li>
+        <li>Device/browser/internet issues block access on the user&apos;s side</li>
         <li>
           AI tools have already been used (e.g., report generation, summaries,
           trade data)
