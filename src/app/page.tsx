@@ -560,18 +560,20 @@ export default function Home() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+            <h2 className=" text-indigo-950 text-4xl font-medium font-['Poppins'] leading-[62px]">
               AFFORDABLE PRICING PLAN
             </h2>
-            <p className="text-gray-600 text-lg max-w-2xl mx-auto mb-8">
+            <p className="text-slate-500 text-lg font-normal font-['Poppins'] leading-loose max-w-2xl mx-auto">
               Lorem ipsum dolor sit amet consectetur adipiscing elit dolor
               posuere vel venenatis eu sit massa volutpat.
             </p>
 
             {/* Toggle Switch */}
-            <div className="flex items-center justify-center space-x-4 mb-12">
+            <div className="flex items-center justify-center space-x-4 mt-12">
               <span
-                className={`text-gray-600 ${!isAnnual ? "font-semibold" : ""}`}
+                className={`text-slate-500 text-2xl font-normal leading-loose ${
+                  !isAnnual ? "font-semibold" : ""
+                }`}
               >
                 Monthly
               </span>
@@ -596,7 +598,9 @@ export default function Home() {
               </div>
 
               <span
-                className={`text-gray-600 ${isAnnual ? "font-semibold" : ""}`}
+                className={`text-slate-500 text-2xl font-normal leading-loose ${
+                  isAnnual ? "font-semibold" : ""
+                }`}
               >
                 Annually 20% OFF
               </span>
