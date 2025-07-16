@@ -612,48 +612,55 @@ export default function Home() {
             {/* Primary Plan */}
             <div className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
               <div className="flex items-center mb-6">
-                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                <div className="w-16 h-16 relative flex items-center justify-center mr-4">
+                  <div className="w-16 h-16 left-0 top-0 absolute bg-violet-100 rounded-2xl " />
                   <img
                     src="/rounded.png"
                     alt="Primary Plan Icon"
-                    className="w-6 h-6 object-contain"
+                    className="w-9 object-contain absolute"
                   />
                 </div>
 
                 <div>
-                  <p className="text-gray-500 text-sm">For individuals</p>
-                  <h3 className="text-2xl font-bold text-gray-800">Primary</h3>
+                  <p className="text-slate-500 text-lg font-medium  leading-tight">
+                    For individuals
+                  </p>
+                  <h3 className="text-indigo-950 text-2xl font-bold  leading-9">
+                    Primary
+                  </h3>
                 </div>
               </div>
 
-              <p className="text-gray-600 mb-6">
+              <p className="text-slate-500 text-base font-normal font-['DM_Sans'] leading-normal">
                 Essential AI for startups, freelancers, and small businesses to
                 decide smartly.
               </p>
 
               <div className="mb-6">
-                <span className="text-5xl font-bold text-gray-800">
+                <span className="text-indigo-950 text-5xl font-bold  leading-[66px]">
                   ${isAnnual ? "24" : "30"}
                 </span>
-                <span className="text-gray-500 ml-2">
+                <span className="text-slate-500 text-xl font-medium leading-snug ml-2">
                   /{isAnnual ? "monthly" : "monthly"}
                 </span>
-                <p className="text-gray-500">
+                <p className="text-slate-500 text-lg font-medium  leading-tight">
                   ${isAnnual ? "288" : "360"} per Year
                 </p>
               </div>
 
               <div className="bg-purple-100 rounded-xl p-4 mb-6">
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-600">Token Available:</span>
-                  <span className="text-2xl font-bold text-purple-600">
+                  <span className="text-gray-800 text-lg font-medium font-['Poppins'] leading-tight">
+                    Token Available:
+                  </span>
+                  <span className="text-violet-500 text-4xl font-medium font-['Poppins'] leading-tight0">
                     530K
                   </span>
                 </div>
               </div>
 
               <div className="mb-8">
-                <h4 className="font-semibold text-gray-800 mb-4">
+                <h4 className="text-indigo-950 text-lg font-bold  leading-tight mb-4">
                   What&apos;s included
                 </h4>
                 <ul className="space-y-3">
@@ -671,7 +678,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Shifa AI, Business Plan
                     </span>
                   </li>
@@ -689,7 +696,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Interview, Domain Checker
                     </span>
                   </li>
@@ -707,7 +714,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Market and Import Analysis, OCR
                     </span>
                   </li>
@@ -725,7 +732,9 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">QR Code, Translation</span>
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
+                      QR Code, Translation
+                    </span>
                   </li>
                   <li className="flex items-center">
                     <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
@@ -741,7 +750,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Cookings, Dream, Agriculture
                     </span>
                   </li>
@@ -759,7 +768,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Teacher, Academic, Upload and Ask
                     </span>
                   </li>
@@ -777,7 +786,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Buyers and Sellers, Paraphrasing
                     </span>
                   </li>
@@ -795,7 +804,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-400">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Plagiarism, Muallem, Export Analysis
                     </span>
                   </li>
@@ -813,7 +822,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-400">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Law AI, Link and Ask, Consultants
                     </span>
                   </li>
@@ -831,7 +840,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-400">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Meeting Summary, Product Analysis
                     </span>
                   </li>
@@ -849,7 +858,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-400">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Client Proposal, Competitor Analyst
                     </span>
                   </li>
@@ -867,7 +876,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-400">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       URL Checker, Hidden Link Validation
                     </span>
                   </li>
@@ -885,7 +894,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-400">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Website Reputation, Email Rep
                     </span>
                   </li>
@@ -903,7 +912,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-400">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Number Validation, IP Validation
                     </span>
                   </li>
@@ -921,7 +930,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-400">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Global Trade Procedure, Email
                     </span>
                   </li>
@@ -939,7 +948,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-400">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Logistics, Global Trade Stats
                     </span>
                   </li>
@@ -974,32 +983,49 @@ export default function Home() {
               }}
             >
               <div className="absolute top-4 right-4">
-                {/* <span className="bg-white/20 bg-opacity-20 text-white px-3 py-1 rounded-full text-sm font-semibold"> */}
                 <span className="bg-white/40 text-white border-1 border px-3 py-1 rounded text-sm font-semibold">
                   Popular
                 </span>
               </div>
 
               <div className="flex items-center mb-6">
-                <div className="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center mr-4">
+                <div className="w-16 h-16 relative flex items-center justify-center mr-4">
+                  <div className="w-16 h-16 left-0 top-0 absolute bg-violet-100 rounded-2xl " />
                   <img
                     src="/square.png"
-                    alt="Primary Plan Icon"
-                    className="w-6 h-6 object-contain"
+                    alt="Enterprise Icon"
+                    className="w-9 object-contain absolute"
                   />
                 </div>
+
                 <div>
-                  <p className="text-purple-100 text-sm">For startups</p>
-                  <h3 className="text-2xl font-bold text-white">Pro</h3>
+                  <p className="text-slate-500 text-lg font-medium  leading-tight">
+                    For startups
+                  </p>
+                  <h3 className="text-indigo-950 text-2xl font-bold  leading-9">
+                    Pro
+                  </h3>
                 </div>
               </div>
 
-              <p className="text-purple-100 mb-6">
+              <p className="text-slate-500 text-base font-normal font-['DM_Sans'] leading-normal">
                 Advanced AI tools for SMEs, exporters, and agencies to scale and
                 grow fast.
               </p>
 
               <div className="mb-6">
+                <span className="text-indigo-950 text-5xl font-bold  leading-[66px]">
+                  ${isAnnual ? "48" : "60"}
+                </span>
+                <span className="text-slate-500 text-xl font-medium leading-snug ml-2">
+                  /{isAnnual ? "monthly" : "monthly"}
+                </span>
+                <p className="text-slate-500 text-lg font-medium  leading-tight">
+                  ${isAnnual ? "576" : "720"} per Year
+                </p>
+              </div>
+
+              {/* <div className="mb-6">
                 <span className="text-5xl font-bold text-white">
                   ${isAnnual ? "48" : "60"}
                 </span>
@@ -1007,7 +1033,7 @@ export default function Home() {
                 <p className="text-purple-100">
                   ${isAnnual ? "576" : "720"} per Year
                 </p>
-              </div>
+              </div> */}
 
               <div className="backdrop-blur-xl bg-white/20 rounded-xl p-4 mb-6">
                 <div className="flex justify-between items-center">
@@ -1335,11 +1361,12 @@ export default function Home() {
             {/* Enterprise Plan */}
             <div className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
               <div className="flex items-center mb-6">
-                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                <div className="w-16 h-16 relative flex items-center justify-center mr-4">
+                  <div className="w-16 h-16 left-0 top-0 absolute bg-violet-100 rounded-2xl " />
                   <img
                     src="/rectangle.png"
-                    alt="Primary Plan Icon"
-                    className="w-6 h-6 object-contain"
+                    alt="Enterprise Icon"
+                    className="w-9 object-contain absolute"
                   />
                 </div>
                 <div>
@@ -1393,7 +1420,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Shifa AI, Business Plan
                     </span>
                   </li>
@@ -1411,7 +1438,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Interview, Domain Checker
                     </span>
                   </li>
@@ -1429,7 +1456,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Market and Import Analysis, OCR
                     </span>
                   </li>
@@ -1447,7 +1474,9 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">QR Code, Translation</span>
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
+                      QR Code, Translation
+                    </span>
                   </li>
                   <li className="flex items-center">
                     <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
@@ -1463,7 +1492,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Cookings, Dream, Agriculture
                     </span>
                   </li>
@@ -1481,7 +1510,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Teacher, Academic, Upload and Ask
                     </span>
                   </li>
@@ -1499,7 +1528,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Buyers and Sellers, Paraphrasing
                     </span>
                   </li>
@@ -1517,7 +1546,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Plagiarism, Muallem, Export Analysis
                     </span>
                   </li>
@@ -1535,7 +1564,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Law AI, Link and Ask, Consultants
                     </span>
                   </li>
@@ -1553,7 +1582,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Meeting Summary, Product Analysis
                     </span>
                   </li>
@@ -1571,7 +1600,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Client Proposal, Competitor Analyst
                     </span>
                   </li>
@@ -1589,7 +1618,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       URL Checker, Hidden Link Validation
                     </span>
                   </li>
@@ -1607,7 +1636,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Website Reputation, Email Rep
                     </span>
                   </li>
@@ -1625,7 +1654,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Number Validation, IP Validation
                     </span>
                   </li>
@@ -1643,7 +1672,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Global Trade Procedure, Email
                     </span>
                   </li>
@@ -1661,7 +1690,7 @@ export default function Home() {
                         />
                       </svg>
                     </div>
-                    <span className="text-gray-700">
+                    <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Logistics, Global Trade Stats
                     </span>
                   </li>
