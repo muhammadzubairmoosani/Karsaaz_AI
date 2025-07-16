@@ -66,6 +66,51 @@ export default function Home() {
     }
   };
 
+  const featuresCards = [
+    {
+      icon: "/hammer.png",
+      alt: "Hammer Icon",
+      title: "Shifa AI – Health & Wellness Assistant",
+      description:
+        "Describe your symptoms and let Shifa AI provide personalized wellness guidance. Receive mental health support, symptom tips, and smart nutrition advice.",
+    },
+    {
+      icon: "/hammer.png",
+      alt: "Hammer Icon",
+      title: "Shifa AI – Health & Wellness Assistant",
+      description:
+        "Describe your symptoms and let Shifa AI provide personalized wellness guidance. Receive mental health support, symptom tips, and smart nutrition advice.",
+    },
+    {
+      icon: "/hammer.png",
+      alt: "Hammer Icon",
+      title: "Shifa AI – Health & Wellness Assistant",
+      description:
+        "Describe your symptoms and let Shifa AI provide personalized wellness guidance. Receive mental health support, symptom tips, and smart nutrition advice.",
+    },
+    {
+      icon: "/hammer.png",
+      alt: "Hammer Icon",
+      title: "Shifa AI – Health & Wellness Assistant",
+      description:
+        "Describe your symptoms and let Shifa AI provide personalized wellness guidance. Receive mental health support, symptom tips, and smart nutrition advice.",
+    },
+    {
+      icon: "/hammer.png",
+      alt: "Hammer Icon",
+      title: "Shifa AI – Health & Wellness Assistant",
+      description:
+        "Describe your symptoms and let Shifa AI provide personalized wellness guidance. Receive mental health support, symptom tips, and smart nutrition advice.",
+    },
+    {
+      icon: "/hammer.png",
+      alt: "Hammer Icon",
+      title: "Shifa AI – Health & Wellness Assistant",
+      description:
+        "Describe your symptoms and let Shifa AI provide personalized wellness guidance. Receive mental health support, symptom tips, and smart nutrition advice.",
+    },
+  ];
+
   return (
     <>
       {/* Hero Section */}
@@ -73,13 +118,13 @@ export default function Home() {
         id="home"
         className="bg-gradient-to-br from-purple-50 to-purple-100 pt-40 pb-20"
       >
-        <section className="text-center container mx-auto px-4 sm:px-6 lg:px-8 ">
+        <section className="max-w-7xl text-center mx-auto px-4 sm:px-6 lg:px-8 ">
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-medium mb-6 font-['Poppins']">
-            <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent text-6xl ">
+            <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent text-6xl">
               Empowering Your
             </span>
             <br />
-            <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent text-6xl ">
+            <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent text-6xl">
               Everyday with Karsaaz AI
             </span>
           </h1>
@@ -116,7 +161,7 @@ export default function Home() {
 
       {/* About Us Section */}
       <section id="about" className="py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left Side - Phone Mockup */}
             <div className="relative flex justify-center">
@@ -203,13 +248,13 @@ export default function Home() {
           />
         </div>
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
           {/* Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+          <div className="text-center mb-10">
+            <h2 className="text-white text-4xl font-semibold font-['Poppins'] mb-4">
               FEATURES
             </h2>
-            <p className="text-white text-lg max-w-4xl mx-auto opacity-90">
+            <p className="max-w-4xl mx-auto text-white text-base font-normal font-['Poppins'] leading-normal">
               Our Tools Simplify And Accelerate Workflows, Foster Creativity,
               And Enable Others
               <br />
@@ -218,137 +263,33 @@ export default function Home() {
           </div>
 
           {/* Features Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8  mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-14  mx-auto">
             {/* Feature Card 1 */}
-            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl py-10 px-14 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
-              <div className="text-center">
-                {/* Icon */}
-                <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
-                  <img
-                    src="/hammer.png"
-                    alt="Hammer Icon"
-                    className="w-16 h-16 object-contain"
-                  />
+            {featuresCards.map((card, idx) => (
+              <div
+                key={idx}
+                className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl py-10 px-14 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10"
+              >
+                <div className="text-center">
+                  {/* Icon */}
+                  <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
+                    <img
+                      src={card.icon}
+                      alt={card.alt}
+                      className="w-16 h-16 object-contain"
+                    />
+                  </div>
+                  {/* Title */}
+                  <h3 className="text-white text-lg font-bold font-['Poppins'] leading-normal mb-4">
+                    {card.title}
+                  </h3>
+                  {/* Description */}
+                  <p className="text-white text-sm font-light leading-tight font-['Poppins']">
+                    {card.description}
+                  </p>
                 </div>
-
-                {/* Title */}
-                <h3 className="text-xl font-semibold text-white mb-4">
-                  Shifa AI – Health & Wellness Assistant
-                </h3>
-
-                {/* Description */}
-                <p className="text-white text-sm opacity-80 leading-relaxed">
-                  Describe your symptoms and let Shifa AI provide personalized
-                  wellness guidance. Receive mental health support, symptom
-                  tips, and smart nutrition advice.
-                </p>
               </div>
-            </div>
-
-            {/* Feature Card 2 */}
-            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl py-10 px-14 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
-              <div className="text-center">
-                <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
-                  <img
-                    src="/hammer.png"
-                    alt="Hammer Icon"
-                    className="w-16 h-16 object-contain"
-                  />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-4">
-                  Shifa AI – Health & Wellness Assistant
-                </h3>
-                <p className="text-white text-sm opacity-80 leading-relaxed">
-                  Describe your symptoms and let Shifa AI provide personalized
-                  wellness guidance. Receive mental health support, symptom
-                  tips, and smart nutrition advice.
-                </p>
-              </div>
-            </div>
-
-            {/* Feature Card 3 */}
-            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl py-10 px-14 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
-              <div className="text-center">
-                <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
-                  <img
-                    src="/hammer.png"
-                    alt="Hammer Icon"
-                    className="w-16 h-16 object-contain"
-                  />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-4">
-                  Shifa AI – Health & Wellness Assistant
-                </h3>
-                <p className="text-white text-sm opacity-80 leading-relaxed">
-                  Describe your symptoms and let Shifa AI provide personalized
-                  wellness guidance. Receive mental health support, symptom
-                  tips, and smart nutrition advice.
-                </p>
-              </div>
-            </div>
-
-            {/* Feature Card 4 */}
-            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl py-10 px-14 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
-              <div className="text-center">
-                <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
-                  <img
-                    src="/hammer.png"
-                    alt="Hammer Icon"
-                    className="w-16 h-16 object-contain"
-                  />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-4">
-                  Shifa AI – Health & Wellness Assistant
-                </h3>
-                <p className="text-white text-sm opacity-80 leading-relaxed">
-                  Describe your symptoms and let Shifa AI provide personalized
-                  wellness guidance. Receive mental health support, symptom
-                  tips, and smart nutrition advice.
-                </p>
-              </div>
-            </div>
-
-            {/* Feature Card 5 */}
-            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl py-10 px-14 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
-              <div className="text-center">
-                <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
-                  <img
-                    src="/hammer.png"
-                    alt="Hammer Icon"
-                    className="w-16 h-16 object-contain"
-                  />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-4">
-                  Shifa AI – Health & Wellness Assistant
-                </h3>
-                <p className="text-white text-sm opacity-80 leading-relaxed">
-                  Describe your symptoms and let Shifa AI provide personalized
-                  wellness guidance. Receive mental health support, symptom
-                  tips, and smart nutrition advice.
-                </p>
-              </div>
-            </div>
-
-            {/* Feature Card 6 */}
-            <div className="group relative backdrop-blur-xl bg-white/5 border border-white/20 rounded-3xl py-10 px-14 transition-all duration-300 hover:bg-white/15 hover:backdrop-blur-2xl hover:border-white/40 hover:shadow-2xl hover:shadow-white/10">
-              <div className="text-center">
-                <div className="w-20 h-20 mx-auto mb-6 backdrop-blur-xl bg-white/5 rounded-2xl flex items-center justify-center">
-                  <img
-                    src="/hammer.png"
-                    alt="Hammer Icon"
-                    className="w-16 h-16 object-contain"
-                  />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-4">
-                  Shifa AI – Health & Wellness Assistant
-                </h3>
-                <p className="text-white text-sm opacity-80 leading-relaxed">
-                  Describe your symptoms and let Shifa AI provide personalized
-                  wellness guidance. Receive mental health support, symptom
-                  tips, and smart nutrition advice.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -356,12 +297,12 @@ export default function Home() {
       {/* Services Carousel Section */}
       <section className="py-20 mt-20 overflow-hidden bg-gradient-to-r from-purple-100 to-purple-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-            <span className="bg-gradient-to-r from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-2">
+            <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent text-6xl">
               Our AI-Powered Services
             </span>
           </h2>
-          <p className="text-gray-600 text-lg text-center max-w-3xl mx-auto">
+          <p className="text-center max-w-3xl mx-auto text-stone-500 text-xs font-bold font-['Poppins']  leading-5">
             Comprehensive business intelligence tools powered by artificial
             intelligence
           </p>
