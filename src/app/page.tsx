@@ -295,9 +295,9 @@ export default function Home() {
       </section>
 
       {/* Services Carousel Section */}
-      <section className="py-20 mt-20 overflow-hidden bg-gradient-to-r from-purple-100 to-purple-50">
+      <section className="py-12 mt-20 overflow-hidden bg-gradient-to-r from-purple-100 to-purple-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-2">
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-medium font-['Poppins'] text-center mb-2">
             <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent text-6xl">
               Our AI-Powered Services
             </span>
