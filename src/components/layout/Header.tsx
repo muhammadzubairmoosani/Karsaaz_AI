@@ -104,9 +104,7 @@ const Header = () => {
                   <DropdownMenuTrigger asChild>
                     <Button
                       variant="ghost"
-                      className="bg-[#6C47FF] text-white px-5 py-2 rounded-lg font-medium shadow-sm hover:shadow-lg hover:bg-[#7d5fff] transition-all duration-150"
-
-                      // className="flex items-center space-x-2 bg-purple-600 hover:bg-purple-700 text-white rounded-full px-4 py-2"
+                      className="bg-gradient-to-br from-[#a084fa] to-[#7c47ff] hover:from-[#7c47ff] hover:to-[#a084fa] text-white  rounded-3xl  text-sm font-bold shadow-sm transition-all duration-200"
                     >
                       <User className="h-4 w-4" />
                       <span className="font-medium">{user.name}</span>
@@ -133,9 +131,7 @@ const Header = () => {
               ) : (
                 <Button
                   onClick={() => setIsAuthDrawerOpen(true)}
-                  className="bg-[#6C47FF] text-white px-5 py-2 rounded-lg font-medium shadow-sm hover:shadow-lg hover:bg-[#7d5fff] transition-all duration-150"
-
-                  // className="bg-purple-600 hover:bg-purple-700 text-white rounded-full px-6 py-2 font-medium shadow-lg hover:shadow-xl transition-all duration-200"
+                  className="bg-gradient-to-br from-[#a084fa] to-[#7c47ff] hover:from-[#7c47ff] hover:to-[#a084fa] text-white  rounded-3xl  text-sm font-bold shadow-sm transition-all duration-200"
                 >
                   Account
                 </Button>
