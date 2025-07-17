@@ -2085,13 +2085,13 @@ export default function Home() {
 
       {/* FAQ Section */}
       <section id="faq" className="py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-black text-5xl font-semibold font-['Poppins'] leading-[60px]">
               Frequently asked questions
             </h2>
-            <p className="text-gray-600 text-lg max-w-3xl mx-auto">
+            <p className="text-gray-400 text-lg font-normal font-['Poppins'] leading-relaxed">
               Aenean quis est erat. Pellentesque pretium convallis ligula, vitae
               euismod nisl vehicula non. In felis leo, faucibus vel sagittis
               pharetra, varius ullamcorper quam. Suspendisse potenti.
@@ -2699,43 +2699,30 @@ function FAQItem({
 
   return (
     <div
-      className={`border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300 ${
-        isOpen ? "bg-purple-50" : "bg-white"
+      className={`rounded-2xl shadow-[0px_0px_15px_0px_rgba(191,194,208,0.25)] outline outline-1.5 outline-offset-[-1.5px] outline-slate-200  gap-6 w-full ${
+        isOpen ? " bg-violet-100" : "bg-white"
       }`}
     >
       <button
-        className="w-full px-6 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-200"
+        className="w-full px-6 py-6 text-left flex items-center justify-between 0 transition-colors duration-200"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <span className="text-lg font-semibold text-gray-900 pr-8">
+        <span className="text-neutral-600 text-base font-semibold font-['Poppins'] leading-7">
           {question}
         </span>
-        <div
-          className={`w-8 h-8 flex items-center justify-center rounded-full transition-all duration-300 ${
-            isOpen
-              ? "bg-purple-600 text-white rotate-45"
-              : "bg-gray-100 text-gray-600"
-          }`}
-        >
-          <svg
-            className="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M12 4v16m8-8H4"
-            />
-          </svg>
-        </div>
+
+        <img
+          src={isOpen ? "/minus.svg" : "/Plus.svg"}
+          alt={isOpen ? "Minus" : "Plus"}
+          className="w-6 h-6"
+        />
       </button>
 
       {isOpen && answer && (
-        <div className="px-6 pb-6">
-          <p className="text-gray-600 leading-relaxed">{answer}</p>
+        <div className="p-6">
+          <p className="text-gray-500 text-sm font-normal font-['Poppins'] leading-normal">
+            {answer}
+          </p>
         </div>
       )}
     </div>
