@@ -10,6 +10,7 @@ import {
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { X } from "lucide-react";
 import Image from "next/image";
+import { useAuth } from "@/store/authStore";
 import LoginForm from "./LoginForm";
 import SignupForm from "./SignupForm";
 import ForgotPasswordForm from "./ForgotPasswordForm";
@@ -22,8 +23,10 @@ interface AuthDrawerProps {
 export default function AuthDrawer({ open, onOpenChange }: AuthDrawerProps) {
   const [activeTab, setActiveTab] = useState("login");
   const [showForgotPassword, setShowForgotPassword] = useState(false);
+  const { error } = useAuth();
 
   const handleSuccess = () => {
+    console.log("🎯 AuthDrawer handleSuccess called - closing drawer");
     onOpenChange(false);
     setActiveTab("login");
     setShowForgotPassword(false);
@@ -39,7 +42,21 @@ export default function AuthDrawer({ open, onOpenChange }: AuthDrawerProps) {
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full sm:max-w-lg overflow-y-auto bg-white p-0">
+      <SheetContent
+        className="w-full sm:max-w-lg overflow-y-auto bg-white p-0"
+        onEscapeKeyDown={(e) => {
+          // Prevent closing on escape when there's an error
+          if (error) {
+            e.preventDefault();
+          }
+        }}
+        onPointerDownOutside={(e) => {
+          // Prevent closing on outside click when there's an error
+          if (error) {
+            e.preventDefault();
+          }
+        }}
+      >
         {/* Header */}
         <SheetHeader className="p-6 pb-4 border-b border-gray-100">
           <div className="flex items-center justify-between">

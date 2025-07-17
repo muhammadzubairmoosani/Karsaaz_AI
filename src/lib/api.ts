@@ -33,10 +33,30 @@ apiClient.interceptors.response.use(
     return response;
   },
   async (error: AxiosError) => {
+    console.log('🔍 Axios interceptor error:', {
+      status: error.response?.status,
+      url: error.config?.url,
+      method: error.config?.method
+    });
+    
     // Handle 401 errors - redirect to login
+    // But don't redirect for auth-related endpoints (login, signup, forgot password)
     if (error.response?.status === 401) {
-      Cookies.remove('auth_token');
-      window.location.href = '/';
+      const url = error.config?.url || '';
+      const isAuthEndpoint = url.includes('/token') || 
+                            url.includes('/website-user-creation') || 
+                            url.includes('/reset-password') ||
+                            url.includes('/update-password');
+      
+      console.log('🔍 401 error on URL:', url, 'isAuthEndpoint:', isAuthEndpoint);
+      
+      if (!isAuthEndpoint) {
+        console.log('🔄 Redirecting to home page due to 401 error');
+        Cookies.remove('auth_token');
+        window.location.href = '/';
+      } else {
+        console.log('🚫 Not redirecting - auth endpoint error');
+      }
     }
     
     return Promise.reject(error);
@@ -124,6 +144,12 @@ export const authAPI = {
     } catch (error) {
       console.error('❌ Login error:', error);
       if (axios.isAxiosError(error)) {
+        console.log('🔍 Login error details:', {
+          status: error.response?.status,
+          statusText: error.response?.statusText,
+          url: error.config?.url,
+          data: error.response?.data
+        });
         const errorData = error.response?.data as ErrorResponse;
         const message = errorData?.detail?.[0]?.msg || error.message;
         throw new Error(message);

@@ -37,12 +37,16 @@ export default function LoginForm({
   const onSubmit = async (data: LoginFormData) => {
     try {
       clearError();
+      console.log("🔐 Attempting login...");
       await login(data);
+      console.log("✅ Login successful, calling onSuccess");
       reset();
       onSuccess();
     } catch (error) {
       // Error is handled by the store
-      console.error("Login failed:", error);
+      console.error("❌ Login failed:", error);
+      console.log("🚫 Not calling onSuccess due to error");
+      // onSuccess() is not called when there's an error
     }
   };
 

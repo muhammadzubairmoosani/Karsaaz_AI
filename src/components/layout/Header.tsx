@@ -20,6 +20,15 @@ const Header = () => {
   const [isAuthDrawerOpen, setIsAuthDrawerOpen] = useState(false);
   const { user, isAuthenticated, logout, initializeAuth } = useAuth();
 
+  // Debug logging for auth state changes
+  useEffect(() => {
+    console.log("🔍 Header auth state changed:", {
+      isAuthenticated,
+      user,
+      isAuthDrawerOpen,
+    });
+  }, [isAuthenticated, user, isAuthDrawerOpen]);
+
   // Initialize auth on component mount
   useEffect(() => {
     initializeAuth();
