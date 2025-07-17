@@ -485,55 +485,6 @@ export default function SubscriptionsTable() {
                     </div>
                   </div>
                 </div>
-
-                {/* Storage & Balance */}
-                <div className="space-y-4 md:col-span-2">
-                  <h4 className="text-lg font-semibold text-gray-900 mb-4">
-                    Storage & Balance
-                  </h4>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-3">
-                      <div>
-                        <label className="text-sm font-medium text-gray-500">
-                          Allocated Space
-                        </label>
-                        <p className="text-base text-gray-900">
-                          {selectedSubscription.allocated_space} MB
-                        </p>
-                      </div>
-
-                      <div>
-                        <label className="text-sm font-medium text-gray-500">
-                          Consumed Space
-                        </label>
-                        <p className="text-base text-gray-900">
-                          {selectedSubscription.consumed_space} MB
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="space-y-3">
-                      <div>
-                        <label className="text-sm font-medium text-gray-500">
-                          Allocated Balance
-                        </label>
-                        <p className="text-base text-gray-900">
-                          $ {selectedSubscription.allocated_balance}
-                        </p>
-                      </div>
-
-                      <div>
-                        <label className="text-sm font-medium text-gray-500">
-                          Consumed Balance
-                        </label>
-                        <p className="text-base text-gray-900">
-                          $ {selectedSubscription.consumed_balance}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
 
