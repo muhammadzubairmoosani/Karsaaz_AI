@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { authAPI, Subscription } from "@/lib/api";
-import { Loader2 } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 import { FiSearch } from "react-icons/fi";
 import Image from "next/image";
 
@@ -37,6 +37,9 @@ export default function SubscriptionsTable() {
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [selectedSubscription, setSelectedSubscription] =
+    useState<Subscription | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const itemsPerPage = 8;
 
@@ -105,6 +108,16 @@ export default function SubscriptionsTable() {
     setCurrentPage(page);
   };
 
+  const openModal = (subscription: Subscription) => {
+    setSelectedSubscription(subscription);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedSubscription(null);
+  };
+
   // Show loading state
   if (isLoading) {
     return (
@@ -138,7 +151,11 @@ export default function SubscriptionsTable() {
   }
 
   return (
-    <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
+    <div
+      className={`bg-white rounded-3xl shadow-sm border border-gray-100 p-6 ${
+        isModalOpen ? "opacity-50 pointer-events-none" : ""
+      }`}
+    >
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-gray-100 pb-4">
         <div>
@@ -270,7 +287,10 @@ export default function SubscriptionsTable() {
                           Upgrade
                         </button>
                       )}
-                      <button className="border border-[#7c47ff] text-[#7c47ff] bg-white px-3 py-1 rounded text-sm font-semibold hover:bg-[#f7f5fd] transition-all duration-200">
+                      <button
+                        onClick={() => openModal(sub.originalData)}
+                        className="border border-[#7c47ff] text-[#7c47ff] bg-white px-3 py-1 rounded text-sm font-semibold hover:bg-[#f7f5fd] transition-all duration-200"
+                      >
                         View
                       </button>
                     </div>
@@ -335,6 +355,200 @@ export default function SubscriptionsTable() {
           </button>
         </div>
       </div>
+
+      {/* Subscription Details Modal */}
+      {isModalOpen && selectedSubscription && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-3xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            {/* Modal Header */}
+            <div className="flex items-center justify-between p-6 border-b border-gray-100">
+              <h3 className="text-xl font-bold text-gray-900">
+                Subscription Details
+              </h3>
+              <button
+                onClick={closeModal}
+                className="text-gray-400 hover:text-gray-600 transition-colors"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Modal Content */}
+            <div className="p-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Basic Information */}
+                <div className="space-y-4">
+                  <h4 className="text-lg font-semibold text-gray-900 mb-4">
+                    Basic Information
+                  </h4>
+
+                  <div className="space-y-3">
+                    <div>
+                      <label className="text-sm font-medium text-gray-500">
+                        Subscription ID
+                      </label>
+                      <p className="text-base text-gray-900 font-semibold">
+                        {selectedSubscription.subscription_id}
+                      </p>
+                    </div>
+
+                    <div>
+                      <label className="text-sm font-medium text-gray-500">
+                        Plan Name
+                      </label>
+                      <p className="text-base text-gray-900 font-semibold">
+                        {selectedSubscription.subscription_name}
+                      </p>
+                    </div>
+
+                    <div>
+                      <label className="text-sm font-medium text-gray-500">
+                        Description
+                      </label>
+                      <p className="text-base text-gray-900">
+                        {selectedSubscription.subscription_description}
+                      </p>
+                    </div>
+
+                    <div>
+                      <label className="text-sm font-medium text-gray-500">
+                        Amount
+                      </label>
+                      <p className="text-base text-gray-900 font-semibold">
+                        $ {selectedSubscription.amount}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Dates & Status */}
+                <div className="space-y-4">
+                  <h4 className="text-lg font-semibold text-gray-900 mb-4">
+                    Dates & Status
+                  </h4>
+
+                  <div className="space-y-3">
+                    <div>
+                      <label className="text-sm font-medium text-gray-500">
+                        Start Date
+                      </label>
+                      <p className="text-base text-gray-900">
+                        {formatDate(selectedSubscription.start_date)}
+                      </p>
+                    </div>
+
+                    <div>
+                      <label className="text-sm font-medium text-gray-500">
+                        Expire Date
+                      </label>
+                      <p className="text-base text-gray-900">
+                        {formatDate(selectedSubscription.expire_date)}
+                      </p>
+                    </div>
+
+                    <div>
+                      <label className="text-sm font-medium text-gray-500">
+                        Status
+                      </label>
+                      <div className="mt-1">
+                        {getSubscriptionStatus(selectedSubscription) ===
+                        "Active" ? (
+                          <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">
+                            Active
+                          </span>
+                        ) : getSubscriptionStatus(selectedSubscription) ===
+                          "Inactive" ? (
+                          <span className="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm font-semibold">
+                            Inactive
+                          </span>
+                        ) : (
+                          <span className="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">
+                            Expired
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="text-sm font-medium text-gray-500">
+                        Payment Accepted
+                      </label>
+                      <p className="text-base text-gray-900">
+                        {selectedSubscription.payment_accepted ? (
+                          <span className="text-green-600 font-semibold">
+                            Yes
+                          </span>
+                        ) : (
+                          <span className="text-red-600 font-semibold">No</span>
+                        )}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Storage & Balance */}
+                <div className="space-y-4 md:col-span-2">
+                  <h4 className="text-lg font-semibold text-gray-900 mb-4">
+                    Storage & Balance
+                  </h4>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-3">
+                      <div>
+                        <label className="text-sm font-medium text-gray-500">
+                          Allocated Space
+                        </label>
+                        <p className="text-base text-gray-900">
+                          {selectedSubscription.allocated_space} MB
+                        </p>
+                      </div>
+
+                      <div>
+                        <label className="text-sm font-medium text-gray-500">
+                          Consumed Space
+                        </label>
+                        <p className="text-base text-gray-900">
+                          {selectedSubscription.consumed_space} MB
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div>
+                        <label className="text-sm font-medium text-gray-500">
+                          Allocated Balance
+                        </label>
+                        <p className="text-base text-gray-900">
+                          $ {selectedSubscription.allocated_balance}
+                        </p>
+                      </div>
+
+                      <div>
+                        <label className="text-sm font-medium text-gray-500">
+                          Consumed Balance
+                        </label>
+                        <p className="text-base text-gray-900">
+                          $ {selectedSubscription.consumed_balance}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="flex justify-end gap-3 p-6 border-t border-gray-100">
+              <button
+                onClick={closeModal}
+                className="px-6 py-2 border border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-colors"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

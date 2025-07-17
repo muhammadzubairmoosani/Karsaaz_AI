@@ -10,7 +10,7 @@ import OrderHistory from "@/components/layout/OrderHistory";
 import SubscriptionsTable from "@/components/layout/SubscriptionsTable";
 
 export default function DashboardLayout() {
-  const [activeTab, setActiveTab] = useState("orders");
+  const [activeTab, setActiveTab] = useState("subscriptions");
   const { isAuthenticated, isLoading, initializeAuth } = useAuth();
   const router = useRouter();
 
@@ -87,7 +87,7 @@ export default function DashboardLayout() {
           </div>
         );
       default:
-        return <OrderHistory />;
+        return <SubscriptionsTable />;
     }
   };
 

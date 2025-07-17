@@ -29,7 +29,7 @@ const accountPages = [
 ];
 
 export default function Sidebar({
-  activeKey = "subscriptions",
+  activeKey = "orders",
   onNavigate,
 }: {
   activeKey?: string;
