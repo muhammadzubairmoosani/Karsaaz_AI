@@ -151,12 +151,12 @@ export default function SubscriptionsTable({
           <h2 className="text-2xl font-bold text-gray-900 mb-1">
             Subscriptions
           </h2>
-          <a
+          {/* <a
             href="#"
             className="text-[#1cc8ee] text-sm font-semibold hover:underline"
           >
             Subscription History
-          </a>
+          </a> */}
         </div>
         <div className="flex items-center gap-2 w-full md:w-auto">
           {/* Search Bar */}
@@ -272,7 +272,10 @@ export default function SubscriptionsTable({
                   <td className="px-6 py-4 whitespace-nowrap text-base">
                     <div className="flex gap-2">
                       {sub.status === "Active" && (
-                        <button className="bg-gradient-to-br from-[#a084fa] to-[#7c47ff] hover:from-[#7c47ff] hover:to-[#a084fa] text-white px-3 py-1 rounded text-sm font-semibold shadow-sm transition-all duration-200">
+                        <button
+                          onClick={() => (window.location.href = "/#pricing")}
+                          className="bg-gradient-to-br from-[#a084fa] to-[#7c47ff] hover:from-[#7c47ff] hover:to-[#a084fa] text-white px-3 py-1 rounded text-sm font-semibold shadow-sm transition-all duration-200"
+                        >
                           Upgrade
                         </button>
                       )}
