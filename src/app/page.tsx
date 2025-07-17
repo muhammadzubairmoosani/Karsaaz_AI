@@ -2154,7 +2154,7 @@ export default function Home() {
           />
         </div>
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Header */}
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
@@ -2170,10 +2170,10 @@ export default function Home() {
             {/* Left Side - Contact Form */}
             <div>
               <div className="mb-8">
-                <h3 className="text-2xl font-bold text-white mb-4">
+                <h3 className="text-white text-3xl font-semibold mb-4">
                   Let&apos;s connect constellations
                 </h3>
-                <p className="text-white opacity-80">
+                <p className="opacity-80  text-white text-[21px] font-normal">
                   Let&apos;s align our constellations! Reach out and let the
                   magic of collaboration illuminate our skies.
                 </p>
@@ -2186,14 +2186,14 @@ export default function Home() {
                     <input
                       type="text"
                       placeholder="First Name"
-                      className="w-full backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl px-4 py-4 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200"
+                      className="px-3.5 py-3 bg-gradient-to-br from-white/50 to-white/20 rounded outline-1 outline-offset-[-0.50px] outline-white/50 inline-flex flex-col justify-center items-start gap-2.5 w-full"
                     />
                   </div>
                   <div>
                     <input
                       type="text"
                       placeholder="Last Name"
-                      className="w-full backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl px-4 py-4 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200"
+                      className="px-3.5 py-3 bg-gradient-to-br from-white/50 to-white/20 rounded outline-1 outline-offset-[-0.50px] outline-white/50 inline-flex flex-col justify-center items-start gap-2.5 w-full"
                     />
                   </div>
                 </div>
@@ -2203,7 +2203,7 @@ export default function Home() {
                   <input
                     type="email"
                     placeholder="Email"
-                    className="w-full backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl px-4 py-4 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200"
+                    className="px-3.5 py-3 bg-gradient-to-br from-white/50 to-white/20 rounded outline-1 outline-offset-[-0.50px] outline-white/50 inline-flex flex-col justify-center items-start gap-2.5 w-full"
                   />
                 </div>
 
@@ -2212,7 +2212,7 @@ export default function Home() {
                   <input
                     type="tel"
                     placeholder="Phone Number"
-                    className="w-full backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl px-4 py-4 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200"
+                    className="px-3.5 py-3 bg-gradient-to-br from-white/50 to-white/20 rounded outline-1 outline-offset-[-0.50px] outline-white/50 inline-flex flex-col justify-center items-start gap-2.5 w-full"
                   />
                 </div>
 
@@ -2221,7 +2221,7 @@ export default function Home() {
                   <textarea
                     placeholder="Message"
                     rows={4}
-                    className="w-full backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl px-4 py-4 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200 resize-none"
+                    className="px-3.5 py-3 bg-gradient-to-br from-white/50 to-white/20 rounded outline-1 outline-offset-[-0.50px] outline-white/50 inline-flex flex-col justify-center items-start gap-2.5 w-full"
                   ></textarea>
                 </div>
 
@@ -2229,7 +2229,7 @@ export default function Home() {
                 <div>
                   <button
                     type="submit"
-                    className="w-full bg-white text-purple-600 font-semibold py-4 px-6 rounded-2xl hover:bg-white/90 transition-all duration-200 transform hover:scale-105"
+                    className="w-full h-14 px-2.5 py-3 bg-white rounded-[36.76px] inline-flex justify-center items-center gap-2.5 text-violet-500 text-lg font-semibold"
                   >
                     Send
                   </button>
@@ -2241,13 +2241,16 @@ export default function Home() {
             <div className="space-y-8 h-full">
               <div className="h-full relative">
                 {/* Robot/AI Character placeholder */}
-                <div className="hidden lg:flex justify-center mb-8 w-full absolute -top-25 ">
+                <div className="hidden lg:flex justify-center mb-8 w-full absolute -top-17 ">
                   <Lottie animationData={robotAnimation} loop={true} />
                 </div>
 
                 {/* Contact Details Card */}
-                <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-8  lg:absolute right-0 bottom-0 w-full">
-                  <h3 className="text-2xl font-bold text-white mb-8">
+                <div
+                  //  className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-8  lg:absolute right-0 bottom-0 w-full"
+                  className="bg-gradient-to-br from-white/20 to-white/10 rounded-[41px] outline outline-[1.50px] outline-offset-[-0.75px] outline-white/50 backdrop-blur-[20px] lg:absolute right-0 bottom-0 w-full p-8"
+                >
+                  <h3 className="text-white text-2xl font-semibold mb-8">
                     Contacts Details
                   </h3>
 
@@ -2269,7 +2272,7 @@ export default function Home() {
                           />
                         </svg>
                       </div>
-                      <span className="text-white text-lg">
+                      <span className="opacity-80 justify-start text-white text-lg font-normal">
                         +44 7365 605535
                       </span>
                     </div>
@@ -2291,7 +2294,7 @@ export default function Home() {
                           />
                         </svg>
                       </div>
-                      <span className="text-white text-lg">
+                      <span className="opacity-80 justify-start text-white text-lg font-normal">
                         info@karsaazai.com
                       </span>
                     </div>
@@ -2319,7 +2322,7 @@ export default function Home() {
                           />
                         </svg>
                       </div>
-                      <div className="text-white text-lg">
+                      <div className="opacity-80 justify-start text-white text-lg font-normal">
                         <p>85 Great Portland Street, First Floor,</p>
                         <p>London, W1W 7LT, United Kingdom</p>
                       </div>
@@ -2334,9 +2337,9 @@ export default function Home() {
 
       {/* Download App Section */}
       <section className="pb-20 pt-20 lg:pt-56">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative ">
-            <div className="relative  rounded-3xl min-h-[300px] lg:min-h-[393px]">
+            <div className="relative  rounded-[30px] min-h-[300px] lg:min-h-[393px]">
               {/* Background Image */}
               <div className="absolute inset-0 w-full h-full">
                 <Image
@@ -2352,11 +2355,11 @@ export default function Home() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                   {/* Left Side - Content */}
                   <div className="text-left">
-                    <h2 className="text-2xl md:text-3xl  font-bold text-white mb-8">
+                    <h2 className="text-white text-3xl font-semibold  leading-10 mb-8">
                       Download Your AI. Do it Your Way
                     </h2>
 
-                    <p className="text-white text-lg md:text-xl leading-relaxed mb-12 opacity-90">
+                    <p className="text-white text-lg font-normal  leading-loose mb-12">
                       Chat, create, convert, and analyze — all in one powerful
                       AI app. Karsaaz AI supports multiple languages offering
                       smart tools for health, legal, business, and more.
@@ -2699,12 +2702,12 @@ function FAQItem({
 
   return (
     <div
-      className={`rounded-2xl shadow-[0px_0px_15px_0px_rgba(191,194,208,0.25)] outline outline-1.5 outline-offset-[-1.5px] outline-slate-200  gap-6 w-full ${
-        isOpen ? " bg-violet-100" : "bg-white"
+      className={`rounded-2xl shadow-[0px_0px_15px_0px_rgba(191,194,208,0.25)] outline outline-1.5 outline-offset-[-1.5px] outline-slate-200 gap-6 w-full transition-all duration-300 ease-in-out ${
+        isOpen ? "bg-violet-100" : "bg-white"
       }`}
     >
       <button
-        className="w-full px-6 py-6 text-left flex items-center justify-between 0 transition-colors duration-200"
+        className="w-full px-6 py-6 text-left flex items-center justify-between transition-all duration-300 ease-in-out"
         onClick={() => setIsOpen(!isOpen)}
       >
         <span className="text-neutral-600 text-base font-semibold font-['Poppins'] leading-7">
@@ -2714,17 +2717,23 @@ function FAQItem({
         <img
           src={isOpen ? "/minus.svg" : "/Plus.svg"}
           alt={isOpen ? "Minus" : "Plus"}
-          className="w-6 h-6"
+          className={`w-6 h-6 transition-all duration-300 ease-in-out ${
+            isOpen ? "rotate-0" : "rotate-0"
+          }`}
         />
       </button>
 
-      {isOpen && answer && (
+      <div
+        className={`overflow-hidden transition-all duration-300 ease-in-out ${
+          isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
         <div className="p-6">
           <p className="text-gray-500 text-sm font-normal font-['Poppins'] leading-normal">
             {answer}
           </p>
         </div>
-      )}
+      </div>
     </div>
   );
 }
