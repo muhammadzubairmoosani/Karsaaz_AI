@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useAuth } from "@/store/authStore";
 import {
-  FiCreditCard,
+  // FiCreditCard,
   FiRepeat,
   FiSettings,
   FiUser,
@@ -14,7 +14,7 @@ import {
 import { useRouter } from "next/navigation";
 
 const navItems = [
-  { label: "Orders", icon: <FiCreditCard />, key: "orders" },
+  // { label: "Orders", icon: <FiCreditCard />, key: "orders" },
   { label: "Subscriptions", icon: <FiRepeat />, key: "subscriptions" },
   { label: "Payment Method", icon: <FiSettings />, key: "payment-method" },
 ];
@@ -29,7 +29,7 @@ const accountPages = [
 ];
 
 export default function Sidebar({
-  activeKey = "orders",
+  activeKey = "subscriptions",
   onNavigate,
 }: {
   activeKey?: string;

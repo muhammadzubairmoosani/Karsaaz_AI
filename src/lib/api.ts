@@ -120,6 +120,41 @@ export interface ResetPasswordRequest {
   password: string;
 }
 
+// Subscription Types
+export interface Subscription {
+  subscription_id: number;
+  consumed_space: number;
+  mobile_signup: boolean;
+  start_date: string;
+  currency_id: number;
+  payment_accepted: boolean;
+  id: number;
+  expire_date: string;
+  amount: number;
+  transaction_id: number;
+  pic_payment_receipt: string | null;
+  status_id: number;
+  message: string | null;
+  woocommerce_order_id: string | null;
+  allocated_balance: number;
+  payment_date: string | null;
+  stripe_subscription_id: string;
+  consumed_balance: number;
+  message_voice: string | null;
+  is_active: boolean;
+  user_id: number;
+  allocated_space: number;
+  stripe_user_subscription_id: string;
+  subscription_name: string;
+  subscription_description: string;
+}
+
+export interface SubscriptionsResponse {
+  status_code: number;
+  detail: string;
+  subscription_list: Subscription[];
+}
+
 // Authentication API Service
 export const authAPI = {
   // Login
@@ -249,6 +284,27 @@ export const authAPI = {
       
       return { message: response.data || 'Password updated successfully' };
     } catch (error) {
+      if (axios.isAxiosError(error)) {
+        const errorData = error.response?.data as ErrorResponse;
+        const message = errorData?.detail?.[0]?.msg || error.message;
+        throw new Error(message);
+      }
+      throw error;
+    }
+  },
+
+  // Get User Subscriptions
+  getSubscriptions: async (): Promise<SubscriptionsResponse> => {
+    try {
+      console.log('🚀 Fetching user subscriptions...');
+      
+      const response = await apiClient.get<SubscriptionsResponse>('/users/subscriptions-list');
+      
+      console.log('✅ Subscriptions response:', response.data);
+      
+      return response.data;
+    } catch (error) {
+      console.error('❌ Get subscriptions error:', error);
       if (axios.isAxiosError(error)) {
         const errorData = error.response?.data as ErrorResponse;
         const message = errorData?.detail?.[0]?.msg || error.message;

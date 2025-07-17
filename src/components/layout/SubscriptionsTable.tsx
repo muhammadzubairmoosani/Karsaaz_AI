@@ -1,383 +1,337 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { authAPI, Subscription } from "@/lib/api";
+import { Loader2 } from "lucide-react";
+import { FiSearch } from "react-icons/fi";
+import Image from "next/image";
 
-type SubscriptionStatus = "Active" | "Upgraded";
+type SubscriptionStatus = "Active" | "Inactive" | "Expired";
 
-const statusOrder: Record<SubscriptionStatus, number> = {
-  Active: 1,
-  Upgraded: 2,
+// Helper function to format date
+const formatDate = (dateString: string): string => {
+  const date = new Date(dateString);
+  return date.toLocaleDateString("en-US", {
+    month: "2-digit",
+    day: "2-digit",
+    year: "numeric",
+  });
 };
 
-const mockSubscriptions = [
-  {
-    plan: "Pro Plan",
-    start: "12/5/2025",
-    end: "12/3/2025",
-    renewal: "Auto",
-    price: 50,
-    status: "Active" as SubscriptionStatus,
-  },
-  {
-    plan: "Primary Plan",
-    start: "12/2/2025",
-    end: "12/5/2025",
-    renewal: "Stopped",
-    price: 200,
-    status: "Upgraded" as SubscriptionStatus,
-  },
-  {
-    plan: "Premium Plan",
-    start: "12/6/2025",
-    end: "12/8/2025",
-    renewal: "Auto",
-    price: 120,
-    status: "Active" as SubscriptionStatus,
-  },
-  {
-    plan: "Business Plan",
-    start: "12/9/2025",
-    end: "12/12/2025",
-    renewal: "Stopped",
-    price: 300,
-    status: "Upgraded" as SubscriptionStatus,
-  },
-  {
-    plan: "Starter Plan",
-    start: "12/13/2025",
-    end: "12/15/2025",
-    renewal: "Auto",
-    price: 80,
-    status: "Active" as SubscriptionStatus,
-  },
-  {
-    plan: "Growth Plan",
-    start: "12/16/2025",
-    end: "12/18/2025",
-    renewal: "Stopped",
-    price: 180,
-    status: "Upgraded" as SubscriptionStatus,
-  },
-  {
-    plan: "Scale Plan",
-    start: "12/19/2025",
-    end: "12/21/2025",
-    renewal: "Auto",
-    price: 220,
-    status: "Active" as SubscriptionStatus,
-  },
-  {
-    plan: "Ultimate Plan",
-    start: "12/22/2025",
-    end: "12/24/2025",
-    renewal: "Stopped",
-    price: 400,
-    status: "Upgraded" as SubscriptionStatus,
-  },
-  {
-    plan: "Essential Plan",
-    start: "12/25/2025",
-    end: "12/27/2025",
-    renewal: "Auto",
-    price: 60,
-    status: "Active" as SubscriptionStatus,
-  },
-  {
-    plan: "Professional Plan",
-    start: "12/28/2025",
-    end: "12/30/2025",
-    renewal: "Stopped",
-    price: 250,
-    status: "Upgraded" as SubscriptionStatus,
-  },
-  {
-    plan: "Innovation Plan",
-    start: "1/1/2026",
-    end: "1/3/2026",
-    renewal: "Auto",
-    price: 140,
-    status: "Active" as SubscriptionStatus,
-  },
-  {
-    plan: "Vision Plan",
-    start: "1/4/2026",
-    end: "1/6/2026",
-    renewal: "Stopped",
-    price: 210,
-    status: "Upgraded" as SubscriptionStatus,
-  },
-  {
-    plan: "Success Plan",
-    start: "1/7/2026",
-    end: "1/9/2026",
-    renewal: "Auto",
-    price: 170,
-    status: "Active" as SubscriptionStatus,
-  },
-  {
-    plan: "Deluxe Plan",
-    start: "1/10/2026",
-    end: "1/12/2026",
-    renewal: "Stopped",
-    price: 320,
-    status: "Upgraded" as SubscriptionStatus,
-  },
-  {
-    plan: "Foundation Plan",
-    start: "1/13/2026",
-    end: "1/15/2026",
-    renewal: "Auto",
-    price: 90,
-    status: "Active" as SubscriptionStatus,
-  },
-  {
-    plan: "Elite Plan",
-    start: "1/16/2026",
-    end: "1/18/2026",
-    renewal: "Stopped",
-    price: 350,
-    status: "Upgraded" as SubscriptionStatus,
-  },
-  {
-    plan: "Master Plan",
-    start: "1/19/2026",
-    end: "1/21/2026",
-    renewal: "Auto",
-    price: 200,
-    status: "Active" as SubscriptionStatus,
-  },
-];
+// Helper function to get subscription status
+const getSubscriptionStatus = (
+  subscription: Subscription
+): SubscriptionStatus => {
+  if (!subscription.is_active) return "Inactive";
 
-const pageSizes = [8, 16, 32];
+  const expireDate = new Date(subscription.expire_date);
+  const today = new Date();
+
+  if (expireDate < today) return "Expired";
+  return "Active";
+};
 
 export default function SubscriptionsTable() {
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(8);
-  const [sortAsc, setSortAsc] = useState(true);
+  const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  // Sorting logic
-  const sorted = [...mockSubscriptions].sort((a, b) => {
-    if (sortAsc) return statusOrder[a.status] - statusOrder[b.status];
-    return statusOrder[b.status] - statusOrder[a.status];
+  const itemsPerPage = 8;
+
+  // Fetch subscriptions on component mount
+  useEffect(() => {
+    const fetchSubscriptions = async () => {
+      try {
+        setIsLoading(true);
+        setError(null);
+        const response = await authAPI.getSubscriptions();
+        setSubscriptions(response.subscription_list);
+      } catch (err) {
+        console.error("Failed to fetch subscriptions:", err);
+        setError(
+          err instanceof Error ? err.message : "Failed to fetch subscriptions"
+        );
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchSubscriptions();
+  }, []);
+
+  // Transform API data to table format
+  const transformedSubscriptions = subscriptions.map((sub) => ({
+    orderId: sub.subscription_id?.toString() || "N/A",
+    planName: sub.subscription_name,
+    startDate: sub.start_date,
+    endDate: sub.expire_date,
+    totalPrice: sub.amount,
+    status: getSubscriptionStatus(sub),
+    originalData: sub,
+  }));
+
+  // Filter and sort subscriptions
+  const filteredSubscriptions = transformedSubscriptions.filter(
+    (sub) =>
+      sub.orderId.includes(search) ||
+      sub.planName.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const sortedSubscriptions = [...filteredSubscriptions].sort((a, b) => {
+    const dateA = new Date(a.startDate);
+    const dateB = new Date(b.startDate);
+    return sortOrder === "newest"
+      ? dateB.getTime() - dateA.getTime()
+      : dateA.getTime() - dateB.getTime();
   });
 
-  const total = sorted.length;
-  const totalPages = Math.ceil(total / pageSize);
-  const paginated = sorted.slice((page - 1) * pageSize, page * pageSize);
+  // Pagination
+  const totalItems = sortedSubscriptions.length;
+  const startItem = (currentPage - 1) * itemsPerPage + 1;
+  const endItem = Math.min(currentPage * itemsPerPage, totalItems);
+  const paginatedSubscriptions = sortedSubscriptions.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
 
-  // Responsive card for mobile
+  const handleSortChange = (order: "newest" | "oldest") => {
+    setSortOrder(order);
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  // Show loading state
+  if (isLoading) {
+    return (
+      <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
+        <div className="flex items-center justify-center py-12">
+          <div className="text-center">
+            <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4 text-purple-600" />
+            <p className="text-gray-600">Loading subscriptions...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Show error state
+  if (error) {
+    return (
+      <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
+        <div className="text-center py-12">
+          <p className="text-red-600 mb-4">Error loading subscriptions</p>
+          <p className="text-gray-600 text-sm mb-4">{error}</p>
+          <button
+            onClick={() => window.location.reload()}
+            className="bg-gradient-to-br from-[#a084fa] to-[#7c47ff] hover:from-[#7c47ff] hover:to-[#a084fa] text-white px-6 py-2 rounded-xl text-base font-bold shadow-sm transition-all duration-200"
+          >
+            Try Again
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="w-full max-w-5xl mx-auto font-inter">
-      {/* Desktop/tablet table */}
-      <div className="hidden md:block overflow-x-auto rounded-2xl shadow bg-white">
-        <table className="min-w-full text-sm">
-          <thead>
-            <tr className="bg-[#F9F8FF] text-[#333] border-b border-[#E3E3E3]">
-              <th className="text-left px-6 py-4 font-medium text-[16px]">
+    <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-gray-100 pb-4">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900 mb-1">
+            Subscriptions
+          </h2>
+          <a
+            href="#"
+            className="text-[#1cc8ee] text-sm font-semibold hover:underline"
+          >
+            Subscription History
+          </a>
+        </div>
+        <div className="flex items-center gap-2 w-full md:w-auto">
+          {/* Search Bar */}
+          <div className="relative w-full max-w-xs">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+              <FiSearch className="w-5 h-5" />
+            </span>
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search"
+              className="pl-10 pr-4 py-2 rounded-xl border border-gray-200 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#7c47ff] text-sm w-full"
+            />
+          </div>
+          {/* Sort Dropdown */}
+          <div>
+            <select
+              value={sortOrder}
+              onChange={(e) =>
+                handleSortChange(e.target.value as "newest" | "oldest")
+              }
+              className="ml-2 border border-gray-200 rounded-xl px-4 py-2 text-sm font-semibold text-gray-600 focus:outline-none focus:ring-2 focus:ring-[#7c47ff] bg-white"
+            >
+              <option value="newest">Sort by : Newest</option>
+              <option value="oldest">Sort by : Oldest</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {/* Table with watermark */}
+      <div className="relative overflow-x-auto mt-2 rounded-2xl min-h-[400px]">
+        {/* Watermark */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
+          <Image
+            src="/logo.svg"
+            alt="Watermark"
+            width={400}
+            height={400}
+            className="w-2/3 max-w-lg"
+          />
+        </div>
+        <table className="w-full relative z-10">
+          <thead className="bg-gray-50">
+            <tr>
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                Order ID
+              </th>
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Plan Name
               </th>
-              <th className="text-center px-6 py-4 font-medium text-[16px]">
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Start Date
               </th>
-              <th className="text-center px-6 py-4 font-medium text-[16px]">
-                End date
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                End Date
               </th>
-              <th className="text-center px-6 py-4 font-medium text-[16px]">
-                Renewal
-              </th>
-              <th className="text-right px-6 py-4 font-medium text-[16px]">
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Total Price
               </th>
-              <th
-                className="text-center px-6 py-4 font-medium text-[16px] cursor-pointer select-none"
-                onClick={() => setSortAsc((v) => !v)}
-              >
-                <span className="inline-flex items-center gap-1">
-                  <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
-                    <circle
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="#6C47FF"
-                      strokeWidth="2"
-                    />
-                    <path
-                      d="M12 8v4"
-                      stroke="#6C47FF"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M12 16h.01"
-                      stroke="#6C47FF"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                  Status
-                  <span className="ml-1 text-xs">{sortAsc ? "↑" : "↓"}</span>
-                </span>
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                Status
               </th>
-              <th className="text-right px-6 py-4 font-medium text-[16px]">
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Actions
               </th>
             </tr>
           </thead>
-          <tbody>
-            {paginated.map((sub, idx) => (
-              <tr
-                key={idx}
-                className="transition-colors duration-150 hover:bg-[#F9F8FF] border-b border-[#E3E3E3]"
-              >
-                <td className="px-6 py-4 text-left text-[14px] font-semibold">
-                  {sub.plan}
-                </td>
-                <td className="px-6 py-4 text-center text-[14px]">
-                  {sub.start}
-                </td>
-                <td className="px-6 py-4 text-center text-[14px]">{sub.end}</td>
-                <td className="px-6 py-4 text-center text-[14px]">
-                  {sub.renewal}
-                </td>
-                <td className="px-6 py-4 text-right text-[14px] font-medium">
-                  $ {sub.price}
-                </td>
-                <td className="px-6 py-4 text-center">
-                  {sub.status === "Active" ? (
-                    <span
-                      className="bg-green-500 text-white text-xs px-3 py-1 rounded"
-                      style={{ borderRadius: 4 }}
-                    >
-                      Active
-                    </span>
-                  ) : (
-                    <span
-                      className="bg-yellow-600 text-white text-xs px-3 py-1 rounded lowercase"
-                      style={{ borderRadius: 4 }}
-                    >
-                      upgraded
-                    </span>
-                  )}
-                </td>
-                <td className="px-6 py-4 text-right flex gap-2 justify-end">
-                  {sub.status === "Active" && (
-                    <button className="bg-[#6C47FF] text-white px-3 py-1.5 rounded-[6px] font-medium text-sm shadow-sm hover:shadow-md transition-all duration-150">
-                      Upgrade
-                    </button>
-                  )}
-                  <button className="border border-[#6C47FF] text-[#6C47FF] bg-white px-3 py-1.5 rounded-[6px] font-medium text-sm hover:shadow-md transition-all duration-150">
-                    View
-                  </button>
+          <tbody className="divide-y divide-gray-100">
+            {paginatedSubscriptions.length === 0 ? (
+              <tr>
+                <td
+                  colSpan={7}
+                  className="px-6 py-24 text-center text-gray-500"
+                >
+                  No subscriptions found
                 </td>
               </tr>
-            ))}
+            ) : (
+              paginatedSubscriptions.map((sub, idx) => (
+                <tr key={idx} className="hover:bg-[#f7f5fd] transition-colors">
+                  <td className="px-6 py-4 whitespace-nowrap text-base font-semibold text-gray-700">
+                    {sub.orderId}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-base text-gray-700">
+                    {sub.planName}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-base text-gray-500">
+                    {formatDate(sub.startDate)}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-base text-gray-500">
+                    {formatDate(sub.endDate)}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-base font-semibold text-gray-700">
+                    $ {sub.totalPrice}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-base">
+                    {sub.status === "Active" ? (
+                      <button className="bg-green-500 text-white px-3 py-1 rounded text-sm font-semibold">
+                        Active
+                      </button>
+                    ) : sub.status === "Inactive" ? (
+                      <button className="bg-gray-500 text-white px-3 py-1 rounded text-sm font-semibold">
+                        Inactive
+                      </button>
+                    ) : (
+                      <button className="bg-red-500 text-white px-3 py-1 rounded text-sm font-semibold">
+                        Expired
+                      </button>
+                    )}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-base">
+                    <div className="flex gap-2">
+                      {sub.status === "Active" && (
+                        <button className="bg-gradient-to-br from-[#a084fa] to-[#7c47ff] hover:from-[#7c47ff] hover:to-[#a084fa] text-white px-3 py-1 rounded text-sm font-semibold shadow-sm transition-all duration-200">
+                          Upgrade
+                        </button>
+                      )}
+                      <button className="border border-[#7c47ff] text-[#7c47ff] bg-white px-3 py-1 rounded text-sm font-semibold hover:bg-[#f7f5fd] transition-all duration-200">
+                        View
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>
-      {/* Mobile card layout */}
-      <div className="md:hidden space-y-4 mt-2">
-        {paginated.map((sub, idx) => (
-          <div
-            key={idx}
-            className="bg-white rounded-2xl shadow p-4 border border-[#E3E3E3] flex flex-col gap-2"
-          >
-            <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[14px]">
-              <span className="font-medium text-[#333]">Plan Name</span>
-              <span className="font-semibold">{sub.plan}</span>
-              <span className="font-medium text-[#333]">Start Date</span>
-              <span>{sub.start}</span>
-              <span className="font-medium text-[#333]">End date</span>
-              <span>{sub.end}</span>
-              <span className="font-medium text-[#333]">Renewal</span>
-              <span>{sub.renewal}</span>
-              <span className="font-medium text-[#333]">Total Price</span>
-              <span>${sub.price}</span>
-              <span className="font-medium text-[#333]">Status</span>
-              <span>
-                {sub.status === "Active" ? (
-                  <span
-                    className="bg-green-500 text-white text-xs px-3 py-1 rounded"
-                    style={{ borderRadius: 4 }}
-                  >
-                    Active
-                  </span>
-                ) : (
-                  <span
-                    className="bg-yellow-600 text-white text-xs px-3 py-1 rounded lowercase"
-                    style={{ borderRadius: 4 }}
-                  >
-                    upgraded
-                  </span>
-                )}
-              </span>
-            </div>
-            <div className="flex flex-col gap-2 mt-2">
-              {sub.status === "Active" && (
-                <button className="bg-[#6C47FF] text-white w-full px-3 py-2 rounded-[6px] font-medium text-sm shadow-sm hover:shadow-md transition-all duration-150">
-                  Upgrade
-                </button>
-              )}
-              <button className="border border-[#6C47FF] text-[#6C47FF] bg-white w-full px-3 py-2 rounded-[6px] font-medium text-sm hover:shadow-md transition-all duration-150">
-                View
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
-      {/* Pagination Controls */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 mt-4 px-2">
-        <div className="flex items-center gap-2">
-          <span className="text-[#333] font-medium">Pages</span>
-          <select
-            className="border rounded px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-[#6C47FF]"
-            value={pageSize}
-            onChange={(e) => {
-              setPageSize(Number(e.target.value));
-              setPage(1);
-            }}
-          >
-            {pageSizes.map((size) => (
-              <option key={size} value={size}>
-                {size}
-              </option>
-            ))}
-          </select>
+
+      {/* Pagination */}
+      <div className="flex flex-col md:flex-row items-center justify-between px-2 py-4 mt-2">
+        <div className="text-sm text-gray-400 mb-2 md:mb-0">
+          Showing data {startItem} to {endItem} of {totalItems.toLocaleString()}{" "}
+          entries
         </div>
-        <div className="flex items-center gap-2 text-[#333]">
-          <span>
-            {(page - 1) * pageSize + 1}-{Math.min(page * pageSize, total)} of{" "}
-            {total}
-          </span>
+        <div className="flex items-center space-x-2">
           <button
-            className="p-1 rounded disabled:opacity-40 hover:bg-[#F9F8FF]"
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            disabled={page === 1}
-            aria-label="Previous page"
+            onClick={() => handlePageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+            className="px-3 py-2 text-base rounded-xl border border-gray-200 bg-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#f7f5fd]"
           >
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
-              <path
-                d="M15 19l-7-7 7-7"
-                stroke="#6C47FF"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            &lt;
           </button>
+          {/* Page numbers */}
+          {Array.from(
+            { length: Math.min(4, Math.ceil(totalItems / itemsPerPage)) },
+            (_, i) => i + 1
+          ).map((page) => (
+            <button
+              key={page}
+              onClick={() => handlePageChange(page)}
+              className={`px-3 py-2 text-base rounded-xl border border-gray-200 bg-white font-bold transition-all duration-200 ${
+                currentPage === page
+                  ? "bg-gradient-to-br from-[#a084fa] to-[#7c47ff] text-white border-none"
+                  : "hover:bg-[#f7f5fd] text-gray-700"
+              }`}
+            >
+              {page}
+            </button>
+          ))}
+          {Math.ceil(totalItems / itemsPerPage) > 4 && (
+            <>
+              <span className="px-2 text-gray-400">...</span>
+              <button
+                onClick={() =>
+                  handlePageChange(Math.ceil(totalItems / itemsPerPage))
+                }
+                className="px-3 py-2 text-base rounded-xl border border-gray-200 bg-white hover:bg-[#f7f5fd] text-gray-700"
+              >
+                {Math.ceil(totalItems / itemsPerPage)}
+              </button>
+            </>
+          )}
           <button
-            className="p-1 rounded disabled:opacity-40 hover:bg-[#F9F8FF]"
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            disabled={page === totalPages}
-            aria-label="Next page"
+            onClick={() => handlePageChange(currentPage + 1)}
+            disabled={currentPage >= Math.ceil(totalItems / itemsPerPage)}
+            className="px-3 py-2 text-base rounded-xl border border-gray-200 bg-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#f7f5fd]"
           >
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
-              <path
-                d="M9 5l7 7-7 7"
-                stroke="#6C47FF"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            &gt;
           </button>
         </div>
       </div>

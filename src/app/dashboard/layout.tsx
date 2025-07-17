@@ -7,6 +7,7 @@ import Sidebar from "@/components/layout/Sidebar";
 import DashboardHeader from "@/components/layout/DashboardHeader";
 import DashboardStats from "@/components/layout/DashboardStats";
 import OrderHistory from "@/components/layout/OrderHistory";
+import SubscriptionsTable from "@/components/layout/SubscriptionsTable";
 
 export default function DashboardLayout() {
   const [activeTab, setActiveTab] = useState("orders");
@@ -51,16 +52,7 @@ export default function DashboardLayout() {
       case "orders":
         return <OrderHistory />;
       case "subscriptions":
-        return (
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">
-              Subscriptions
-            </h2>
-            <p className="text-gray-600">
-              Subscription management coming soon...
-            </p>
-          </div>
-        );
+        return <SubscriptionsTable />;
       case "payment-method":
         return (
           <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
