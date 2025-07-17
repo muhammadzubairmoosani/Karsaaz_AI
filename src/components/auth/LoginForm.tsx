@@ -143,10 +143,10 @@ export default function LoginForm({
       {/* Demo Credentials */}
       <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
         <p className="text-xs text-blue-700 font-medium mb-2">
-          Demo Credentials:
+          Test Credentials:
         </p>
-        <p className="text-xs text-blue-600">Email: john@example.com</p>
-        <p className="text-xs text-blue-600">Password: Password123</p>
+        <p className="text-xs text-blue-600">Email: yemewoj789@lhory.com</p>
+        <p className="text-xs text-blue-600">Password: Hello123!</p>
       </div>
     </form>
   );

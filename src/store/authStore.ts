@@ -49,10 +49,14 @@ export const useAuthStore = create<AuthState>()(
         set({ isLoading: true, error: null });
         
         try {
+          console.log('📝 Login form data received:', credentials);
+          
           const response: LoginResponse = await authAPI.login({
             username: credentials.email,
             password: credentials.password
           });
+          
+          console.log('📦 Login API response received:', response);
           
           // Convert API response to User format
           const user: User = {
@@ -66,6 +70,9 @@ export const useAuthStore = create<AuthState>()(
             is_subscription: response.is_subscription,
           };
           
+          console.log('👤 User object created:', user);
+          console.log('🔑 Access token:', response.access_token);
+          
           set({
             user,
             token: response.access_token,
@@ -73,7 +80,10 @@ export const useAuthStore = create<AuthState>()(
             isLoading: false,
             error: null,
           });
+          
+          console.log('✅ Login auth state updated successfully');
         } catch (error) {
+          console.error('❌ Login failed in store:', error);
           set({
             isLoading: false,
             error: error instanceof Error ? error.message : "Login failed",
@@ -87,17 +97,23 @@ export const useAuthStore = create<AuthState>()(
         set({ isLoading: true, error: null });
         
         try {
+          console.log('📝 Form data received:', userData);
+          
           // Convert form data to API format
           const apiData = {
-            first_name: userData.name.split(' ')[0] || userData.name,
-            last_name: userData.name.split(' ').slice(1).join(' ') || '',
+            first_name: userData.first_name,
+            last_name: userData.last_name,
             email: userData.email,
-            phone_number: userData.phone || '',
+            phone_number: userData.phone_number || "",
             password: userData.password,
             country: userData.country,
           };
           
+          console.log('🔄 Converting to API format:', apiData);
+          
           const response: SignupResponse = await authAPI.signup(apiData);
+          
+          console.log('📦 API response received:', response);
           
           // Convert API response to User format
           const user: User = {
@@ -108,6 +124,9 @@ export const useAuthStore = create<AuthState>()(
             country: apiData.country,
           };
           
+          console.log('👤 User object created:', user);
+          console.log('🔑 Access token:', response.user.access_token);
+          
           set({
             user,
             token: response.user.access_token,
@@ -115,7 +134,10 @@ export const useAuthStore = create<AuthState>()(
             isLoading: false,
             error: null,
           });
+          
+          console.log('✅ Auth state updated successfully');
         } catch (error) {
+          console.error('❌ Signup failed in store:', error);
           set({
             isLoading: false,
             error: error instanceof Error ? error.message : "Signup failed",

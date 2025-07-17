@@ -15,15 +15,26 @@ export const loginSchema = z.object({
 // Signup Form Validation
 export const signupSchema = z
   .object({
-    name: z
+    first_name: z
       .string()
-      .min(1, "Name is required")
-      .min(2, "Name must be at least 2 characters")
-      .max(50, "Name cannot exceed 50 characters"),
+      .min(1, "First name is required")
+      .min(2, "First name must be at least 2 characters")
+      .max(50, "First name cannot exceed 50 characters"),
+    last_name: z
+      .string()
+      .min(1, "Last name is required")
+      .min(2, "Last name must be at least 2 characters")
+      .max(50, "Last name cannot exceed 50 characters"),
     email: z
       .string()
       .min(1, "Email is required")
       .email("Please enter a valid email address"),
+    phone_number: z
+      .string()
+      .optional()
+      .refine((val) => !val || (val.length >= 10 && val.length <= 15), {
+        message: "Phone number must be between 10-15 digits",
+      }),
     password: z
       .string()
       .min(1, "Password is required")
@@ -35,12 +46,6 @@ export const signupSchema = z
       .string()
       .min(1, "Please confirm your password"),
     country: z.string().min(1, "Country is required"),
-    phone: z
-      .string()
-      .optional()
-      .refine((val) => !val || val.length >= 10, {
-        message: "Phone number must be at least 10 digits",
-      }),
     acceptTerms: z
       .boolean()
       .refine((val) => val === true, {

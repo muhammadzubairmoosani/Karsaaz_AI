@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Loader2 } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useAuth } from "@/store/authStore";
 import { signupSchema, SignupFormData } from "@/lib/validations";
 
@@ -23,11 +24,13 @@ interface SignupFormProps {
 }
 
 export default function SignupForm({ onSuccess }: SignupFormProps) {
-  const { isLoading, error, clearError } = useAuth();
+  const { signup, isLoading, error, clearError } = useAuth();
 
   const {
     register,
     handleSubmit,
+    watch,
+    setValue,
     formState: { errors },
     reset,
   } = useForm<SignupFormData>({
@@ -37,10 +40,7 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
   const onSubmit = async (data: SignupFormData) => {
     try {
       clearError();
-      // For now, just simulate successful registration
-      // In real implementation, this would create account with all fields
-      console.log("Registration:", data);
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await signup(data);
       reset();
       onSuccess();
     } catch (error) {
@@ -50,6 +50,50 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      {/* First Name Field */}
+      <div className="space-y-3">
+        <Label
+          htmlFor="first_name"
+          className="text-base font-medium text-gray-900"
+        >
+          First Name
+        </Label>
+        <Input
+          id="first_name"
+          type="text"
+          placeholder="Enter your first name"
+          {...register("first_name")}
+          className={`h-14 px-4 text-base border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 focus:ring-0 transition-colors ${
+            errors.first_name ? "border-red-500" : ""
+          }`}
+        />
+        {errors.first_name && (
+          <p className="text-sm text-red-500">{errors.first_name.message}</p>
+        )}
+      </div>
+
+      {/* Last Name Field */}
+      <div className="space-y-3">
+        <Label
+          htmlFor="last_name"
+          className="text-base font-medium text-gray-900"
+        >
+          Last Name
+        </Label>
+        <Input
+          id="last_name"
+          type="text"
+          placeholder="Enter your last name"
+          {...register("last_name")}
+          className={`h-14 px-4 text-base border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 focus:ring-0 transition-colors ${
+            errors.last_name ? "border-red-500" : ""
+          }`}
+        />
+        {errors.last_name && (
+          <p className="text-sm text-red-500">{errors.last_name.message}</p>
+        )}
+      </div>
+
       {/* Email Field */}
       <div className="space-y-3">
         <Label htmlFor="email" className="text-base font-medium text-gray-900">
@@ -58,7 +102,7 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
         <Input
           id="email"
           type="email"
-          placeholder="Type Here"
+          placeholder="Enter your email address"
           {...register("email")}
           className={`h-14 px-4 text-base border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 focus:ring-0 transition-colors ${
             errors.email ? "border-red-500" : ""
@@ -66,6 +110,74 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
         />
         {errors.email && (
           <p className="text-sm text-red-500">{errors.email.message}</p>
+        )}
+      </div>
+
+      {/* Phone Number Field */}
+      <div className="space-y-3">
+        <Label
+          htmlFor="phone_number"
+          className="text-base font-medium text-gray-900"
+        >
+          Phone Number <span className="text-gray-500 text-sm">(Optional)</span>
+        </Label>
+        <Input
+          id="phone_number"
+          type="tel"
+          placeholder="Enter your phone number (optional)"
+          {...register("phone_number")}
+          className={`h-14 px-4 text-base border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 focus:ring-0 transition-colors ${
+            errors.phone_number ? "border-red-500" : ""
+          }`}
+        />
+        {errors.phone_number && (
+          <p className="text-sm text-red-500">{errors.phone_number.message}</p>
+        )}
+      </div>
+
+      {/* Password Field */}
+      <div className="space-y-3">
+        <Label
+          htmlFor="password"
+          className="text-base font-medium text-gray-900"
+        >
+          Password
+        </Label>
+        <Input
+          id="password"
+          type="password"
+          placeholder="Create a strong password"
+          {...register("password")}
+          className={`h-14 px-4 text-base border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 focus:ring-0 transition-colors ${
+            errors.password ? "border-red-500" : ""
+          }`}
+        />
+        {errors.password && (
+          <p className="text-sm text-red-500">{errors.password.message}</p>
+        )}
+      </div>
+
+      {/* Confirm Password Field */}
+      <div className="space-y-3">
+        <Label
+          htmlFor="confirmPassword"
+          className="text-base font-medium text-gray-900"
+        >
+          Confirm Password
+        </Label>
+        <Input
+          id="confirmPassword"
+          type="password"
+          placeholder="Confirm your password"
+          {...register("confirmPassword")}
+          className={`h-14 px-4 text-base border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 focus:ring-0 transition-colors ${
+            errors.confirmPassword ? "border-red-500" : ""
+          }`}
+        />
+        {errors.confirmPassword && (
+          <p className="text-sm text-red-500">
+            {errors.confirmPassword.message}
+          </p>
         )}
       </div>
 
@@ -79,7 +191,7 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
         </Label>
         <select
           id="country"
-          {...register("country", { required: "Country is required" })}
+          {...register("country")}
           className={`h-14 px-4 text-base border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:border-purple-600 focus:ring-0 transition-colors w-full ${
             errors.country ? "border-red-500" : ""
           }`}
@@ -96,17 +208,32 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
         )}
       </div>
 
-      {/* Privacy Policy Text */}
-      <div className="py-4">
-        <p className="text-sm text-gray-500 leading-relaxed">
-          Your personal data will be used to support your experience throughout
-          this website, to manage access to your account, and for other purposes
-          described in our{" "}
-          <a href="#" className="text-purple-600 hover:underline">
-            privacy policy
-          </a>
-          .
-        </p>
+      {/* Terms and Conditions */}
+      <div className="space-y-3">
+        <div className="flex items-center space-x-2">
+          <Checkbox
+            id="acceptTerms"
+            checked={!!watch("acceptTerms")}
+            onCheckedChange={(checked) => setValue("acceptTerms", !!checked)}
+            className="w-4 h-4"
+          />
+          <Label htmlFor="acceptTerms" className="text-sm text-gray-600">
+            I agree to the{" "}
+            <a href="/terms" className="text-purple-600 hover:underline">
+              Terms of Service
+            </a>{" "}
+            and{" "}
+            <a
+              href="/privacy-policy"
+              className="text-purple-600 hover:underline"
+            >
+              Privacy Policy
+            </a>
+          </Label>
+        </div>
+        {errors.acceptTerms && (
+          <p className="text-sm text-red-500">{errors.acceptTerms.message}</p>
+        )}
       </div>
 
       {/* Error Alert */}

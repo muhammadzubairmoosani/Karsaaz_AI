@@ -9,7 +9,7 @@ const apiClient: AxiosInstance = axios.create({
   baseURL: API_BASE_URL,
   timeout: 10000,
   headers: {
-    'Content-Type': 'application/json',
+    'Content-Type': 'application/x-www-form-urlencoded',
   },
 });
 
@@ -105,13 +105,24 @@ export const authAPI = {
   // Login
   login: async (credentials: LoginRequest): Promise<LoginResponse> => {
     try {
-      const response = await apiClient.post<LoginResponse>('/token', credentials);
+      console.log('🚀 Sending login request:', credentials);
+      
+      // Convert to URLSearchParams for form-urlencoded
+      const formData = new URLSearchParams();
+      formData.append('username', credentials.username);
+      formData.append('password', credentials.password);
+      
+      const response = await apiClient.post<LoginResponse>('/token', formData);
+      
+      console.log('✅ Login response:', response.data);
       
       // Store token in cookie
       Cookies.set('auth_token', response.data.access_token, { expires: 7 });
+      console.log('🍪 Token stored in cookie:', response.data.access_token);
       
       return response.data;
     } catch (error) {
+      console.error('❌ Login error:', error);
       if (axios.isAxiosError(error)) {
         const errorData = error.response?.data as ErrorResponse;
         const message = errorData?.detail?.[0]?.msg || error.message;
@@ -124,13 +135,28 @@ export const authAPI = {
   // Signup
   signup: async (userData: SignupRequest): Promise<SignupResponse> => {
     try {
-      const response = await apiClient.post<SignupResponse>('/website-user-creation', userData);
+      console.log('🚀 Sending signup request:', userData);
+      
+      // Convert to URLSearchParams for form-urlencoded
+      const formData = new URLSearchParams();
+      formData.append('first_name', userData.first_name);
+      formData.append('last_name', userData.last_name);
+      formData.append('email', userData.email);
+      formData.append('phone_number', userData.phone_number);
+      formData.append('password', userData.password);
+      formData.append('country', userData.country);
+      
+      const response = await apiClient.post<SignupResponse>('/website-user-creation', formData);
+      
+      console.log('✅ Signup response:', response.data);
       
       // Store token in cookie
       Cookies.set('auth_token', response.data.user.access_token, { expires: 7 });
+      console.log('🍪 Token stored in cookie:', response.data.user.access_token);
       
       return response.data;
     } catch (error) {
+      console.error('❌ Signup error:', error);
       if (axios.isAxiosError(error)) {
         const errorData = error.response?.data as ErrorResponse;
         const message = errorData?.detail?.[0]?.msg || error.message;
@@ -150,7 +176,10 @@ export const authAPI = {
   // Forgot Password
   forgotPassword: async (email: string): Promise<{ message: string }> => {
     try {
-      const response = await apiClient.post<string>('/reset-password-email', { email });
+      const formData = new URLSearchParams();
+      formData.append('email', email);
+      
+      const response = await apiClient.post<string>('/reset-password-email', formData);
       
       return { message: response.data || 'Password reset email sent' };
     } catch (error) {
@@ -166,7 +195,11 @@ export const authAPI = {
   // Verify OTP
   verifyOTP: async (email: string, code: string): Promise<{ message: string }> => {
     try {
-      const response = await apiClient.post<string>('/reset-password-verify-otp', { email, code });
+      const formData = new URLSearchParams();
+      formData.append('email', email);
+      formData.append('code', code);
+      
+      const response = await apiClient.post<string>('/reset-password-verify-otp', formData);
       
       return { message: response.data || 'OTP verified successfully' };
     } catch (error) {
@@ -182,7 +215,11 @@ export const authAPI = {
   // Reset Password
   resetPassword: async (email: string, password: string): Promise<{ message: string }> => {
     try {
-      const response = await apiClient.post<string>('/update-password', { email, password });
+      const formData = new URLSearchParams();
+      formData.append('email', email);
+      formData.append('password', password);
+      
+      const response = await apiClient.post<string>('/update-password', formData);
       
       return { message: response.data || 'Password updated successfully' };
     } catch (error) {
