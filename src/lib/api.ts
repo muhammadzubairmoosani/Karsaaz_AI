@@ -313,6 +313,50 @@ export const authAPI = {
       throw error;
     }
   },
+
+  // Cancel Subscription
+  cancelSubscription: async (): Promise<{ message: string }> => {
+    try {
+      console.log('🚀 Cancelling subscription...');
+      
+      const response = await apiClient.post<string>('/cancel-subscription');
+      
+      console.log('✅ Cancel subscription response:', response.data);
+      
+      return { message: response.data || 'Subscription cancelled successfully' };
+    } catch (error) {
+      console.error('❌ Cancel subscription error:', error);
+      if (axios.isAxiosError(error)) {
+        console.log('🔍 Cancel subscription error details:', {
+          status: error.response?.status,
+          statusText: error.response?.statusText,
+          url: error.config?.url,
+          data: error.response?.data
+        });
+        
+        // Handle different error response formats
+        let errorMessage = 'Failed to cancel subscription';
+        
+        if (error.response?.data) {
+          if (typeof error.response.data === 'string') {
+            errorMessage = error.response.data;
+          } else if (typeof error.response.data === 'object') {
+            // Handle the specific backend error about 'updated_subscription'
+            if (error.response.data.detail) {
+              if (typeof error.response.data.detail === 'string') {
+                errorMessage = error.response.data.detail;
+              } else if (Array.isArray(error.response.data.detail)) {
+                errorMessage = error.response.data.detail[0]?.msg || errorMessage;
+              }
+            }
+          }
+        }
+        
+        throw new Error(errorMessage);
+      }
+      throw error;
+    }
+  },
 };
 
 // Export axios instance for other API calls

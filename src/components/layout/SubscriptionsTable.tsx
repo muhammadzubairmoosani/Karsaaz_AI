@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { authAPI, Subscription } from "@/lib/api";
-import { Loader2 } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 import { FiSearch } from "react-icons/fi";
 import Image from "next/image";
 
@@ -43,6 +43,8 @@ export default function SubscriptionsTable({
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isCancelling, setIsCancelling] = useState(false);
+  const [showCancelModal, setShowCancelModal] = useState(false);
 
   const itemsPerPage = 8;
 
@@ -109,6 +111,42 @@ export default function SubscriptionsTable({
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
+  };
+
+  const handleCancelSubscription = () => {
+    setShowCancelModal(true);
+  };
+
+  const confirmCancelSubscription = async () => {
+    try {
+      setIsCancelling(true);
+      setShowCancelModal(false);
+      await authAPI.cancelSubscription();
+      alert("Subscription cancelled successfully!");
+      // Refresh subscriptions list
+      const response = await authAPI.getSubscriptions();
+      setSubscriptions(response.subscription_list);
+    } catch (error) {
+      console.error("Failed to cancel subscription:", error);
+
+      // Provide more user-friendly error messages
+      let errorMessage = "Failed to cancel subscription";
+
+      if (error instanceof Error) {
+        if (error.message.includes("updated_subscription")) {
+          errorMessage =
+            "Unable to cancel subscription at this time. Please try again later or contact support.";
+        } else if (error.message.includes("500")) {
+          errorMessage = "Server error occurred. Please try again later.";
+        } else {
+          errorMessage = error.message;
+        }
+      }
+
+      alert(errorMessage);
+    } finally {
+      setIsCancelling(false);
+    }
   };
 
   // Show loading state
@@ -272,12 +310,21 @@ export default function SubscriptionsTable({
                   <td className="px-6 py-4 whitespace-nowrap text-base">
                     <div className="flex gap-2">
                       {sub.status === "Active" && (
-                        <button
-                          onClick={() => (window.location.href = "/#pricing")}
-                          className="bg-gradient-to-br from-[#a084fa] to-[#7c47ff] hover:from-[#7c47ff] hover:to-[#a084fa] text-white px-3 py-1 rounded text-sm font-semibold shadow-sm transition-all duration-200"
-                        >
-                          Upgrade
-                        </button>
+                        <>
+                          <button
+                            onClick={() => (window.location.href = "/#pricing")}
+                            className="bg-gradient-to-br from-[#a084fa] to-[#7c47ff] hover:from-[#7c47ff] hover:to-[#a084fa] text-white px-3 py-1 rounded text-sm font-semibold shadow-sm transition-all duration-200"
+                          >
+                            Upgrade
+                          </button>
+                          <button
+                            onClick={handleCancelSubscription}
+                            disabled={isCancelling}
+                            className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm font-semibold shadow-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                          >
+                            {isCancelling ? "Cancelling..." : "Cancel"}
+                          </button>
+                        </>
                       )}
                       <button
                         onClick={() => onOpenModal?.(sub.originalData)}
@@ -347,6 +394,64 @@ export default function SubscriptionsTable({
           </button>
         </div>
       </div>
+
+      {/* Cancel Subscription Confirmation Modal */}
+      {showCancelModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[99999]">
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full mx-4 relative">
+            {/* Close button */}
+            <button
+              onClick={() => setShowCancelModal(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Modal content */}
+            <div className="text-center">
+              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg
+                  className="w-8 h-8 text-red-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
+                  />
+                </svg>
+              </div>
+
+              <h3 className="text-xl font-bold text-gray-900 mb-2">
+                Cancel Subscription
+              </h3>
+              <p className="text-gray-600 mb-6">
+                Are you sure you want to cancel your subscription? This action
+                cannot be undone.
+              </p>
+
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setShowCancelModal(false)}
+                  className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-colors"
+                >
+                  Keep Subscription
+                </button>
+                <button
+                  onClick={confirmCancelSubscription}
+                  disabled={isCancelling}
+                  className="flex-1 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-xl font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isCancelling ? "Cancelling..." : "Cancel Subscription"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
