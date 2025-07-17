@@ -1,7 +1,21 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { User, mockAuthAPI } from "@/lib/mockAuth";
+import { authAPI, LoginResponse, SignupResponse } from "@/lib/api";
 import { LoginFormData, SignupFormData } from "@/lib/validations";
+import Cookies from "js-cookie";
+
+// User type from API
+export interface User {
+  id: number;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone_number?: string | null;
+  country?: string;
+  is_session_matched?: boolean;
+  is_first_login?: boolean;
+  is_subscription?: boolean;
+}
 
 interface AuthState {
   // State
@@ -35,11 +49,26 @@ export const useAuthStore = create<AuthState>()(
         set({ isLoading: true, error: null });
         
         try {
-          const { user, token } = await mockAuthAPI.login(credentials);
+          const response: LoginResponse = await authAPI.login({
+            username: credentials.email,
+            password: credentials.password
+          });
+          
+          // Convert API response to User format
+          const user: User = {
+            id: response.id,
+            first_name: response.first_name,
+            last_name: response.last_name,
+            email: response.email,
+            phone_number: response.phone_number,
+            is_session_matched: response.is_session_matched,
+            is_first_login: response.is_first_login,
+            is_subscription: response.is_subscription,
+          };
           
           set({
             user,
-            token,
+            token: response.access_token,
             isAuthenticated: true,
             isLoading: false,
             error: null,
@@ -58,11 +87,30 @@ export const useAuthStore = create<AuthState>()(
         set({ isLoading: true, error: null });
         
         try {
-          const { user, token } = await mockAuthAPI.signup(userData);
+          // Convert form data to API format
+          const apiData = {
+            first_name: userData.name.split(' ')[0] || userData.name,
+            last_name: userData.name.split(' ').slice(1).join(' ') || '',
+            email: userData.email,
+            phone_number: userData.phone || '',
+            password: userData.password,
+            country: userData.country,
+          };
+          
+          const response: SignupResponse = await authAPI.signup(apiData);
+          
+          // Convert API response to User format
+          const user: User = {
+            id: response.user.id,
+            first_name: response.user.first_name,
+            last_name: response.user.last_name,
+            email: response.user.email,
+            country: apiData.country,
+          };
           
           set({
             user,
-            token,
+            token: response.user.access_token,
             isAuthenticated: true,
             isLoading: false,
             error: null,
@@ -81,7 +129,7 @@ export const useAuthStore = create<AuthState>()(
         set({ isLoading: true });
         
         try {
-          await mockAuthAPI.logout();
+          await authAPI.logout();
           
           set({
             user: null,
@@ -107,7 +155,7 @@ export const useAuthStore = create<AuthState>()(
         set({ isLoading: true, error: null });
         
         try {
-          await mockAuthAPI.forgotPassword(email);
+          await authAPI.forgotPassword(email);
           set({ isLoading: false });
         } catch (error) {
           set({
@@ -124,14 +172,31 @@ export const useAuthStore = create<AuthState>()(
       },
 
       // Initialize auth from stored data
-      initializeAuth: () => {
-        const currentUser = mockAuthAPI.getCurrentUser();
-        
-        if (currentUser) {
+      initializeAuth: async () => {
+        try {
+          // Check if token exists in cookies
+          const token = Cookies.get('auth_token');
+          
+          if (token) {
+            // For now, we'll assume user is authenticated if token exists
+            // In a real app, you might want to verify the token with the server
+            set({
+              token: token,
+              isAuthenticated: true,
+            });
+          } else {
+            set({
+              user: null,
+              token: null,
+              isAuthenticated: false,
+            });
+          }
+        } catch {
+          // If initialization fails, user is not authenticated
           set({
-            user: currentUser,
-            token: mockAuthAPI.getCurrentUser() ? "token_exists" : null,
-            isAuthenticated: true,
+            user: null,
+            token: null,
+            isAuthenticated: false,
           });
         }
       },

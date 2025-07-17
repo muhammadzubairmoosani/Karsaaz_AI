@@ -108,7 +108,11 @@ const Header = () => {
                       className="bg-gradient-to-br from-[#a084fa] to-[#7c47ff] hover:from-[#7c47ff] hover:to-[#a084fa] text-white  rounded-3xl  text-sm font-bold shadow-sm transition-all duration-200"
                     >
                       <User className="h-4 w-4" />
-                      <span className="font-medium">{user.name}</span>
+                      <span className="font-medium">
+                        {`${user.first_name ?? ""} ${
+                          user.last_name ?? ""
+                        }`.trim()}
+                      </span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-56">
@@ -174,7 +178,10 @@ const Header = () => {
                   {isAuthenticated && user ? (
                     <div className="space-y-2">
                       <div className="px-3 py-2 text-sm text-gray-600">
-                        Welcome, {user.name}
+                        Welcome,{" "}
+                        {`${user.first_name ?? ""} ${
+                          user.last_name ?? ""
+                        }`.trim()}
                       </div>
 
                       <Button
