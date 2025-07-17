@@ -357,6 +357,57 @@ export const authAPI = {
       throw error;
     }
   },
+
+  // Create Checkout Session
+  createCheckoutSession: async (price_id: string): Promise<{ checkout_url: string }> => {
+    try {
+      console.log('🚀 Creating checkout session for price_id:', price_id);
+      
+      // Convert to URLSearchParams for form-urlencoded
+      const formData = new URLSearchParams();
+      formData.append('price_id', price_id);
+      
+      const response = await apiClient.post<{ checkout_url: string }>('/create-checkout-session', formData);
+      
+      console.log('✅ Checkout session response:', response.data);
+      
+      return response.data;
+    } catch (error) {
+      console.error('❌ Create checkout session error:', error);
+      if (axios.isAxiosError(error)) {
+        console.log('🔍 Checkout session error details:', {
+          status: error.response?.status,
+          statusText: error.response?.statusText,
+          url: error.config?.url,
+          data: error.response?.data
+        });
+        
+        // Handle different error response formats
+        let errorMessage = 'Failed to create checkout session';
+        
+        if (error.response?.data) {
+          if (typeof error.response.data === 'string') {
+            errorMessage = error.response.data;
+          } else if (typeof error.response.data === 'object') {
+            const errorData = error.response.data as Record<string, unknown>;
+            if (errorData.detail) {
+              if (typeof errorData.detail === 'string') {
+                errorMessage = errorData.detail;
+              } else if (Array.isArray(errorData.detail)) {
+                const detailItem = errorData.detail[0] as Record<string, unknown>;
+                errorMessage = (detailItem?.msg as string) || errorMessage;
+              }
+            } else if (errorData.error) {
+              errorMessage = errorData.error as string;
+            }
+          }
+        }
+        
+        throw new Error(errorMessage);
+      }
+      throw error;
+    }
+  },
 };
 
 // Export axios instance for other API calls

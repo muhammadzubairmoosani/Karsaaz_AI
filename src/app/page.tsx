@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Lottie from "lottie-react";
 import robotAnimation from "../../public/robot.json";
-import api from "@/lib/api";
+import { authAPI } from "@/lib/api";
+import axios from "axios";
 import { useAuth } from "@/store/authStore";
 import AuthDrawer from "@/components/auth/AuthDrawer";
 
@@ -14,51 +15,72 @@ export default function Home() {
     null
   );
   const [isAuthDrawerOpen, setIsAuthDrawerOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const { user, isAuthenticated } = useAuth();
 
   const handleCheckout = async (price_id: string) => {
+    console.log("🔍 handleCheckout called with price_id:", price_id);
+    console.log("🔍 Authentication state:", { isAuthenticated, user });
+    console.log("🔍 Loading state:", isLoading);
+
     // Check if user is authenticated
     if (!isAuthenticated || !user) {
-      // setProcessingPriceId(price_id);
+      console.log("🔍 User not authenticated, opening auth drawer");
       setIsAuthDrawerOpen(true);
       return;
     }
     setIsLoading(true);
     setProcessingPriceId(price_id);
     try {
-      const response = await api.post("/create-checkout-session", {
-        email: user?.email,
-        price_id,
-        country: user?.country,
-      });
-      const { checkout_url } = response.data;
+      console.log("🚀 Creating checkout session for price_id:", price_id);
+
+      const response = await authAPI.createCheckoutSession(price_id);
+
+      console.log("✅ Checkout session response:", response);
+
+      const { checkout_url } = response;
       if (checkout_url) {
+        console.log("🔗 Redirecting to checkout URL:", checkout_url);
         window.location.href = checkout_url;
       } else {
         alert("Unexpected response from server. Please try again.");
       }
     } catch (error: unknown) {
-      let message = "Unknown error";
-      if (
-        error &&
-        typeof error === "object" &&
-        "response" in error &&
-        error.response &&
-        typeof error.response === "object" &&
-        "data" in error.response &&
-        error.response.data &&
-        typeof error.response.data === "object" &&
-        "error" in (error.response.data as Record<string, unknown>) &&
-        typeof (error.response.data as Record<string, unknown>)["error"] ===
-          "string"
-      ) {
-        message = (error.response.data as Record<string, unknown>)[
-          "error"
-        ] as string;
+      console.error("❌ Checkout error:", error);
+      let message = "Failed to create checkout session";
+
+      if (axios.isAxiosError(error)) {
+        console.log("🔍 Checkout error details:", {
+          status: error.response?.status,
+          statusText: error.response?.statusText,
+          url: error.config?.url,
+          data: error.response?.data,
+        });
+
+        if (error.response?.data) {
+          if (typeof error.response.data === "string") {
+            message = error.response.data;
+          } else if (typeof error.response.data === "object") {
+            const errorData = error.response.data as Record<string, unknown>;
+            if (errorData.detail) {
+              if (typeof errorData.detail === "string") {
+                message = errorData.detail;
+              } else if (Array.isArray(errorData.detail)) {
+                const detailItem = errorData.detail[0] as Record<
+                  string,
+                  unknown
+                >;
+                message = (detailItem?.msg as string) || message;
+              }
+            } else if (errorData.error) {
+              message = errorData.error as string;
+            }
+          }
+        }
       } else if (error instanceof Error) {
         message = error.message;
       }
+
       alert("Error: " + message);
     } finally {
       setProcessingPriceId(null);
