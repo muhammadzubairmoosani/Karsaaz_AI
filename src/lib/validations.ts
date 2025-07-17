@@ -65,6 +65,15 @@ export const forgotPasswordSchema = z.object({
     .email("Please enter a valid email address"),
 });
 
+// OTP Validation
+export const otpSchema = z.object({
+  otp: z
+    .string()
+    .min(1, "OTP is required")
+    .length(4, "OTP must be 4 digits")
+    .regex(/^\d{4}$/, "OTP must contain only numbers"),
+});
+
 // Reset Password Validation
 export const resetPasswordSchema = z
   .object({
@@ -88,4 +97,5 @@ export const resetPasswordSchema = z
 export type LoginFormData = z.infer<typeof loginSchema>;
 export type SignupFormData = z.infer<typeof signupSchema>;
 export type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>;
+export type OtpFormData = z.infer<typeof otpSchema>;
 export type ResetPasswordFormData = z.infer<typeof resetPasswordSchema>; 

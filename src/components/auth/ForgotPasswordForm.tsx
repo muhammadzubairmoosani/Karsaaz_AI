@@ -13,6 +13,7 @@ import {
   forgotPasswordSchema,
   ForgotPasswordFormData,
 } from "@/lib/validations";
+import ResetPasswordForm from "./ResetPasswordForm";
 
 interface ForgotPasswordFormProps {
   onSuccess: () => void;
@@ -24,6 +25,7 @@ export default function ForgotPasswordForm({
   onBackToLogin,
 }: ForgotPasswordFormProps) {
   const [isSuccess, setIsSuccess] = useState(false);
+  const [resetEmail, setResetEmail] = useState<string>("");
   const { forgotPassword, isLoading, error, clearError } = useAuth();
 
   const {
@@ -39,6 +41,7 @@ export default function ForgotPasswordForm({
     try {
       clearError();
       await forgotPassword(data.email);
+      setResetEmail(data.email);
       setIsSuccess(true);
       reset();
     } catch (error) {
@@ -46,6 +49,17 @@ export default function ForgotPasswordForm({
       console.error("Forgot password failed:", error);
     }
   };
+
+  // Show ResetPasswordForm after email is sent
+  if (isSuccess && resetEmail) {
+    return (
+      <ResetPasswordForm
+        email={resetEmail}
+        onSuccess={onSuccess}
+        onBackToLogin={onBackToLogin}
+      />
+    );
+  }
 
   if (isSuccess) {
     return (

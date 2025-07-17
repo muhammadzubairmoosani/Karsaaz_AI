@@ -129,7 +129,7 @@ export const mockAuthAPI = {
     // Create new user
     const newUser: User = {
       id: String(Date.now()),
-      name: userData.name,
+      name: `${userData.first_name} ${userData.last_name}`,
       email: userData.email,
       avatar: "/avatars/default.jpg",
       createdAt: new Date().toISOString(),
