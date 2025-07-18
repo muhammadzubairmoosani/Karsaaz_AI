@@ -165,6 +165,43 @@ export interface UserSubscriptionResponse {
 // Direct subscription response (for /users/subscriptions endpoint)
 export type DirectSubscriptionResponse = Subscription;
 
+// Payment Methods API Response Type
+export interface PaymentMethodAPIResponse {
+  user_email: string;
+  stripe_customer_id: string;
+  payment_methods: Array<{
+    id: string;
+    object: string;
+    allow_redisplay: string;
+    billing_details: {
+      address: {
+        city: string | null;
+        country: string | null;
+        line1: string | null;
+        line2: string | null;
+        postal_code: string | null;
+        state: string | null;
+      };
+      email: string;
+      name: string;
+      phone: string | null;
+      tax_id: string | null;
+    };
+    card: {
+      brand: string;
+      display_brand: string;
+      exp_month: number;
+      exp_year: number;
+      last4: string;
+    };
+    created: number;
+    customer: string;
+    livemode: boolean;
+    metadata: Record<string, unknown>;
+    type: string;
+  }>;
+}
+
 // Authentication API Service
 export const authAPI = {
   // Login
@@ -581,6 +618,21 @@ export const authAPI = {
         }
         
         throw new Error(errorMessage);
+      }
+      throw error;
+    }
+  },
+
+  // Get Payment Methods
+  getPaymentMethods: async (): Promise<PaymentMethodAPIResponse> => {
+    try {
+      const response = await apiClient.get<PaymentMethodAPIResponse>("/get-payment-methods");
+      return response.data;
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        const errorData = error.response?.data as ErrorResponse;
+        const message = errorData?.detail?.[0]?.msg || error.message;
+        throw new Error(message);
       }
       throw error;
     }

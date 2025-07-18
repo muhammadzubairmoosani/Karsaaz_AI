@@ -9,6 +9,7 @@ import DashboardStats from "@/components/layout/DashboardStats";
 import OrderHistory from "@/components/layout/OrderHistory";
 import SubscriptionsTable from "@/components/layout/SubscriptionsTable";
 import BillingInvoicesTable from "@/components/layout/BillingInvoicesTable";
+import PaymentMethodTable from "@/components/layout/PaymentMethodTable";
 import AccountDetails from "@/components/layout/AccountDetails";
 import { Subscription } from "@/lib/api";
 import { X } from "lucide-react";
@@ -97,16 +98,7 @@ export default function DashboardLayout() {
       case "subscriptions":
         return <SubscriptionsTable onOpenModal={openModal} />;
       case "payment-method":
-        return (
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">
-              Payment Method
-            </h2>
-            <p className="text-gray-600">
-              Payment method management coming soon...
-            </p>
-          </div>
-        );
+        return <PaymentMethodTable />;
       case "account-details":
         return <AccountDetails />;
       case "billing-invoices":
