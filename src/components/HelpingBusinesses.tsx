@@ -19,7 +19,7 @@ const HelpingBusinesses: React.FC<HelpingBusinessesProps> = ({
 }) => {
   return (
     <section className="py-20  mb-20 bg-gradient-to-r from-purple-100 to-purple-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 items-center">
           {/* Left Side - Content */}
           <div className="text-center lg:text-left mb-8 lg:mb-0 lg:col-span-3">

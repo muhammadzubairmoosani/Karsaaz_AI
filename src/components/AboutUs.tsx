@@ -3,7 +3,7 @@ import React from "react";
 const AboutUs: React.FC = () => {
   return (
     <section id="about" className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Side - Phone Mockup */}
           <div className="relative flex justify-center">

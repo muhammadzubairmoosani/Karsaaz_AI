@@ -29,7 +29,7 @@ const Features: React.FC<FeaturesProps> = ({ featuresCards }) => {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
         {/* Header */}
         <div className="text-center mb-10">
           <h2 className="text-white text-4xl font-semibold font-['Poppins'] mb-4">

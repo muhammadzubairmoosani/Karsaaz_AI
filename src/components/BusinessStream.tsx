@@ -2,7 +2,7 @@ import React from "react";
 
 const BusinessStream: React.FC = () => {
   return (
-    <section className="max-w-7xl text-center mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+    <section className="container text-center mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
       <h1 className="text-4xl md:text-4xl font-medium mb-8 font-['Poppins']">
         <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent">
           Karsaaz Business Stream

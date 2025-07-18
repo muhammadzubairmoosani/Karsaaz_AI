@@ -6,7 +6,7 @@ const Hero: React.FC = () => {
       id="home"
       className="bg-gradient-to-br from-purple-50 to-purple-100 pt-40 pb-20"
     >
-      <section className="max-w-7xl text-center mx-auto px-4 sm:px-6 lg:px-8 ">
+      <section className="container text-center mx-auto px-4 sm:px-6 lg:px-8 ">
         <h1 className="text-4xl md:text-6xl font-medium mb-6 font-['Poppins']">
           <span className="bg-gradient-to-b from-[#8351E0] to-[#D3BBFF] bg-clip-text text-transparent">
             Empowering Your
