@@ -155,6 +155,16 @@ export interface SubscriptionsResponse {
   subscription_list: Subscription[];
 }
 
+// New interface for single active subscription response
+export interface UserSubscriptionResponse {
+  status_code: number;
+  detail: string;
+  subscription: Subscription | null;
+}
+
+// Direct subscription response (for /users/subscriptions endpoint)
+export type DirectSubscriptionResponse = Subscription;
+
 // Authentication API Service
 export const authAPI = {
   // Login
@@ -293,7 +303,7 @@ export const authAPI = {
     }
   },
 
-  // Get User Subscriptions
+  // Get User Subscriptions (old endpoint)
   getSubscriptions: async (): Promise<SubscriptionsResponse> => {
     try {
       console.log('🚀 Fetching user subscriptions...');
@@ -305,6 +315,27 @@ export const authAPI = {
       return response.data;
     } catch (error) {
       console.error('❌ Get subscriptions error:', error);
+      if (axios.isAxiosError(error)) {
+        const errorData = error.response?.data as ErrorResponse;
+        const message = errorData?.detail?.[0]?.msg || error.message;
+        throw new Error(message);
+      }
+      throw error;
+    }
+  },
+
+  // Get User Subscriptions (new endpoint - returns current active subscription only)
+  getUserSubscriptions: async (): Promise<DirectSubscriptionResponse> => {
+    try {
+      console.log('🚀 Fetching user current active subscription...');
+      
+      const response = await apiClient.get<DirectSubscriptionResponse>('/users/subscriptions');
+      
+      console.log('✅ User active subscription response:', response.data);
+      
+      return response.data;
+    } catch (error) {
+      console.error('❌ Get user active subscription error:', error);
       if (axios.isAxiosError(error)) {
         const errorData = error.response?.data as ErrorResponse;
         const message = errorData?.detail?.[0]?.msg || error.message;

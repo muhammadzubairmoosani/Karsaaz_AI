@@ -1,10 +1,10 @@
 "use client";
-import { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Lottie from "lottie-react";
 import robotAnimation from "../../public/robot.json";
-import { authAPI } from "@/lib/api";
+import { authAPI, Subscription } from "@/lib/api";
 import axios from "axios";
 import { useAuth } from "@/store/authStore";
 import AuthDrawer from "@/components/auth/AuthDrawer";
@@ -40,7 +40,34 @@ export default function Home() {
   );
   const [isAuthDrawerOpen, setIsAuthDrawerOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [userSubscriptions, setUserSubscriptions] = useState<Subscription[]>(
+    []
+  );
   const { user, isAuthenticated } = useAuth();
+
+  // Fetch user subscriptions when logged in
+  useEffect(() => {
+    const fetchUserSubscriptions = async () => {
+      if (isAuthenticated && user) {
+        try {
+          const response = await authAPI.getUserSubscriptions();
+          console.log("🔍 User active subscription:", response);
+          setUserSubscriptions(response ? [response] : []);
+        } catch (error) {
+          console.error("Failed to fetch user subscriptions:", error);
+        }
+      }
+    };
+
+    fetchUserSubscriptions();
+  }, [isAuthenticated, user]);
+
+  // Check if user is already subscribed to a specific price ID
+  const isAlreadySubscribed = (priceId: string): boolean => {
+    return userSubscriptions.some(
+      (sub) => sub.stripe_subscription_id === priceId
+    );
+  };
 
   const handleCheckout = async (price_id: string) => {
     console.log("🔍 handleCheckout called with price_id:", price_id);
@@ -1005,12 +1032,16 @@ export default function Home() {
               </div>
 
               <button
-                className="w-full px-7 py-5 bg-gradient-to-r from-purple-400 to-violet-500 rounded-[43.40px] shadow-[0px_1.4100046157836914px_2.397007703781128px_0px_rgba(68,68,68,0.02),0px_6.2040205001831055px_4.963216304779053px_0px_rgba(68,68,68,0.04),0px_15.228050231933594px_9.898232460021973px_0px_rgba(68,68,68,0.05),0px_29.328096389770508px_19.401662826538086px_0px_rgba(68,68,68,0.06),0px_49.35015869140625px_35.673118591308594px_0px_rgba(68,68,68,0.08),0px_76.14025115966797px_60.912200927734375px_0px_rgba(68,68,68,0.10)] inline-flex justify-center items-center gap-1 text-white text-sm font-bold leading-none"
+                className="w-full px-7 py-5 bg-gradient-to-r from-purple-400 to-violet-500 rounded-[43.40px] shadow-[0px_1.4100046157836914px_2.397007703781128px_0px_rgba(68,68,68,0.02),0px_6.2040205001831055px_4.963216304779053px_0px_rgba(68,68,68,0.04),0px_15.228050231933594px_9.898232460021973px_0px_rgba(68,68,68,0.05),0px_29.328096389770508px_19.401662826538086px_0px_rgba(68,68,68,0.06),0px_49.35015869140625px_35.673118591308594px_0px_rgba(68,68,68,0.08),0px_76.14025115966797px_60.912200927734375px_0px_rgba(68,68,68,0.10)] inline-flex justify-center items-center gap-1 text-white text-sm font-bold leading-none disabled:opacity-50 disabled:cursor-not-allowed"
                 onClick={() => handleCheckout(PRICE_IDS.FREE_TRIAL)}
-                disabled={isLoading}
+                disabled={
+                  isLoading || isAlreadySubscribed(PRICE_IDS.FREE_TRIAL)
+                }
               >
                 {processingPriceId === PRICE_IDS.FREE_TRIAL
                   ? "Processing..."
+                  : isAlreadySubscribed(PRICE_IDS.FREE_TRIAL)
+                  ? "Already Subscribed"
                   : "7 Days Free Trail"}
               </button>
               <span className="text-slate-500 text-xs font-normal leading-tight">
@@ -1365,7 +1396,7 @@ export default function Home() {
               </div>
 
               <button
-                className="w-full px-7 py-5 bg-gradient-to-r from-purple-400 to-violet-500 rounded-[43.40px] shadow-[0px_1.4100046157836914px_2.397007703781128px_0px_rgba(68,68,68,0.02),0px_6.2040205001831055px_4.963216304779053px_0px_rgba(68,68,68,0.04),0px_15.228050231933594px_9.898232460021973px_0px_rgba(68,68,68,0.05),0px_29.328096389770508px_19.401662826538086px_0px_rgba(68,68,68,0.06),0px_49.35015869140625px_35.673118591308594px_0px_rgba(68,68,68,0.08),0px_76.14025115966797px_60.912200927734375px_0px_rgba(68,68,68,0.10)] inline-flex justify-center items-center gap-1 text-white text-sm font-bold leading-none"
+                className="w-full px-7 py-5 bg-gradient-to-r from-purple-400 to-violet-500 rounded-[43.40px] shadow-[0px_1.4100046157836914px_2.397007703781128px_0px_rgba(68,68,68,0.02),0px_6.2040205001831055px_4.963216304779053px_0px_rgba(68,68,68,0.04),0px_15.228050231933594px_9.898232460021973px_0px_rgba(68,68,68,0.05),0px_29.328096389770508px_19.401662826538086px_0px_rgba(68,68,68,0.06),0px_49.35015869140625px_35.673118591308594px_0px_rgba(68,68,68,0.08),0px_76.14025115966797px_60.912200927734375px_0px_rgba(68,68,68,0.10)] inline-flex justify-center items-center gap-1 text-white text-sm font-bold leading-none disabled:opacity-50 disabled:cursor-not-allowed"
                 onClick={() =>
                   handleCheckout(
                     isAnnual
@@ -1373,13 +1404,26 @@ export default function Home() {
                       : PRICE_IDS.PRIMARY.MONTHLY
                   )
                 }
-                disabled={isLoading}
+                disabled={
+                  isLoading ||
+                  isAlreadySubscribed(
+                    isAnnual
+                      ? PRICE_IDS.PRIMARY.ANNUAL
+                      : PRICE_IDS.PRIMARY.MONTHLY
+                  )
+                }
               >
                 {processingPriceId ===
                 (isAnnual
                   ? PRICE_IDS.PRIMARY.ANNUAL
                   : PRICE_IDS.PRIMARY.MONTHLY)
                   ? "Processing..."
+                  : isAlreadySubscribed(
+                      isAnnual
+                        ? PRICE_IDS.PRIMARY.ANNUAL
+                        : PRICE_IDS.PRIMARY.MONTHLY
+                    )
+                  ? "Already Subscribed"
                   : "Get started"}
               </button>
               <span className="text-slate-500 text-xs font-normal leading-tight">
@@ -1751,17 +1795,26 @@ export default function Home() {
               </div>
 
               <button
-                className="w-full px-7 py-5 bg-gradient-to-r from-purple-400 to-violet-500 rounded-[43.40px] shadow-[0px_1.4100046157836914px_2.397007703781128px_0px_rgba(68,68,68,0.02),0px_6.2040205001831055px_4.963216304779053px_0px_rgba(68,68,68,0.04),0px_15.228050231933594px_9.898232460021973px_0px_rgba(68,68,68,0.05),0px_29.328096389770508px_19.401662826538086px_0px_rgba(68,68,68,0.06),0px_49.35015869140625px_35.673118591308594px_0px_rgba(68,68,68,0.08),0px_76.14025115966797px_60.912200927734375px_0px_rgba(68,68,68,0.10)] inline-flex justify-center items-center gap-1 text-white text-sm font-bold leading-none"
+                className="w-full px-7 py-5 bg-gradient-to-r from-purple-400 to-violet-500 rounded-[43.40px] shadow-[0px_1.4100046157836914px_2.397007703781128px_0px_rgba(68,68,68,0.02),0px_6.2040205001831055px_4.963216304779053px_0px_rgba(68,68,68,0.04),0px_15.228050231933594px_9.898232460021973px_0px_rgba(68,68,68,0.05),0px_29.328096389770508px_19.401662826538086px_0px_rgba(68,68,68,0.06),0px_49.35015869140625px_35.673118591308594px_0px_rgba(68,68,68,0.08),0px_76.14025115966797px_60.912200927734375px_0px_rgba(68,68,68,0.10)] inline-flex justify-center items-center gap-1 text-white text-sm font-bold leading-none disabled:opacity-50 disabled:cursor-not-allowed"
                 onClick={() =>
                   handleCheckout(
                     isAnnual ? PRICE_IDS.PRO.ANNUAL : PRICE_IDS.PRO.MONTHLY
                   )
                 }
-                disabled={isLoading}
+                disabled={
+                  isLoading ||
+                  isAlreadySubscribed(
+                    isAnnual ? PRICE_IDS.PRO.ANNUAL : PRICE_IDS.PRO.MONTHLY
+                  )
+                }
               >
                 {processingPriceId ===
                 (isAnnual ? PRICE_IDS.PRO.ANNUAL : PRICE_IDS.PRO.MONTHLY)
                   ? "Processing..."
+                  : isAlreadySubscribed(
+                      isAnnual ? PRICE_IDS.PRO.ANNUAL : PRICE_IDS.PRO.MONTHLY
+                    )
+                  ? "Already Subscribed"
                   : "Get started"}
               </button>
               <span className="text-neutral-300 text-xs font-normal leading-tightt">
@@ -2109,7 +2162,7 @@ export default function Home() {
               </div>
 
               <button
-                className="w-full px-7 py-5 bg-gradient-to-r from-purple-400 to-violet-500 rounded-[43.40px] shadow-[0px_1.4100046157836914px_2.397007703781128px_0px_rgba(68,68,68,0.02),0px_6.2040205001831055px_4.963216304779053px_0px_rgba(68,68,68,0.04),0px_15.228050231933594px_9.898232460021973px_0px_rgba(68,68,68,0.05),0px_29.328096389770508px_19.401662826538086px_0px_rgba(68,68,68,0.06),0px_49.35015869140625px_35.673118591308594px_0px_rgba(68,68,68,0.08),0px_76.14025115966797px_60.912200927734375px_0px_rgba(68,68,68,0.10)] inline-flex justify-center items-center gap-1 text-white text-sm font-bold leading-none"
+                className="w-full px-7 py-5 bg-gradient-to-r from-purple-400 to-violet-500 rounded-[43.40px] shadow-[0px_1.4100046157836914px_2.397007703781128px_0px_rgba(68,68,68,0.02),0px_6.2040205001831055px_4.963216304779053px_0px_rgba(68,68,68,0.04),0px_15.228050231933594px_9.898232460021973px_0px_rgba(68,68,68,0.05),0px_29.328096389770508px_19.401662826538086px_0px_rgba(68,68,68,0.06),0px_49.35015869140625px_35.673118591308594px_0px_rgba(68,68,68,0.08),0px_76.14025115966797px_60.912200927734375px_0px_rgba(68,68,68,0.10)] inline-flex justify-center items-center gap-1 text-white text-sm font-bold leading-none disabled:opacity-50 disabled:cursor-not-allowed"
                 onClick={() =>
                   handleCheckout(
                     isAnnual
@@ -2117,13 +2170,26 @@ export default function Home() {
                       : PRICE_IDS.ENTERPRISE.MONTHLY
                   )
                 }
-                disabled={isLoading}
+                disabled={
+                  isLoading ||
+                  isAlreadySubscribed(
+                    isAnnual
+                      ? PRICE_IDS.ENTERPRISE.ANNUAL
+                      : PRICE_IDS.ENTERPRISE.MONTHLY
+                  )
+                }
               >
                 {processingPriceId ===
                 (isAnnual
                   ? PRICE_IDS.ENTERPRISE.ANNUAL
                   : PRICE_IDS.ENTERPRISE.MONTHLY)
                   ? "Processing..."
+                  : isAlreadySubscribed(
+                      isAnnual
+                        ? PRICE_IDS.ENTERPRISE.ANNUAL
+                        : PRICE_IDS.ENTERPRISE.MONTHLY
+                    )
+                  ? "Already Subscribed"
                   : "Get started"}
               </button>
               <span className="text-slate-500 text-xs font-normal leading-tight">
