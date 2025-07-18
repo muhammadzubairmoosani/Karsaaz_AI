@@ -206,13 +206,11 @@ const PricingSection = () => {
                 <ul className="space-y-3">
                   {/* Add feature list items here */}
                   <li className="flex items-center">
-                    <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
-                      <img
-                        src="/CheckCircle.svg"
-                        alt="Check"
-                        className="w-3 h-3"
-                      />
-                    </div>
+                    <img
+                      src="/CheckCircle.svg"
+                      alt="Check"
+                      className="w-6 h-6 mr-2"
+                    />
                     <span className="text-indigo-950 text-lg font-normal leading-tight">
                       Shifa AI, Business Plan
                     </span>
@@ -292,9 +290,11 @@ const PricingSection = () => {
               <ul className="space-y-3">
                 {/* Add feature list items here */}
                 <li className="flex items-center">
-                  {/* <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3"> */}
-                  <img src="/CheckCircle.svg" alt="Check" className="w-6 h-6" />
-                  {/* </div> */}
+                  <img
+                    src="/CheckCircle.svg"
+                    alt="Check"
+                    className="w-6 h-6 mr-2"
+                  />
                   <span className="text-indigo-950 text-lg font-normal leading-tight">
                     Shifa AI, Business Plan
                   </span>
@@ -362,10 +362,10 @@ const PricingSection = () => {
                 />
               </div>
               <div>
-                <p className="text-gray-100 text-sm font-medium  leading-none">
+                <p className="text-gray-100 text-sm font-medium leading-none">
                   For startups
                 </p>
-                <h3 className="text-white text-lg font-bold  leading-relaxed">
+                <h3 className="text-white text-lg font-bold leading-relaxed">
                   Pro
                 </h3>
               </div>
@@ -375,13 +375,13 @@ const PricingSection = () => {
               grow fast.
             </p>
             <div className="mb-6">
-              <span className="text-white text-4xl font-bold leading-[50.25px]">
+              <span className="text-white text-4xl font-bold  leading-[50.25px]">
                 ${isAnnual ? "48" : "60"}
               </span>
               <span className="text-zinc-200 text-base font-medium leading-none ml-2">
                 /{isAnnual ? "monthly" : "monthly"}
               </span>
-              <p className="text-purple-50 text-sm font-medium leading-none">
+              <p className="text-purple-50 text-sm font-medium font-['DM_Sans'] leading-none">
                 ${isAnnual ? "576" : "720"} per Year
               </p>
             </div>
@@ -398,13 +398,11 @@ const PricingSection = () => {
               <ul className="space-y-3">
                 {/* Add feature list items here */}
                 <li className="flex items-center">
-                  <div className="w-5 h-5 bg-white rounded-full flex items-center justify-center mr-3">
-                    <img
-                      src="/CheckCircle.svg"
-                      alt="Check"
-                      className="w-3 h-3"
-                    />
-                  </div>
+                  <img
+                    src="/CheckCircle.svg"
+                    alt="Check"
+                    className="w-6 h-6 mr-2"
+                  />
                   <span className="text-white">Shifa AI, Meeting Summary</span>
                 </li>
                 {/* Add more features as needed */}
@@ -482,13 +480,11 @@ const PricingSection = () => {
               <ul className="space-y-3">
                 {/* Add feature list items here */}
                 <li className="flex items-center">
-                  <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
-                    <img
-                      src="/CheckCircle.svg"
-                      alt="Check"
-                      className="w-3 h-3"
-                    />
-                  </div>
+                  <img
+                    src="/CheckCircle.svg"
+                    alt="Check"
+                    className="w-6 h-6 mr-2"
+                  />
                   <span className="text-indigo-950 text-lg font-normal leading-tight">
                     Shifa AI, Business Plan
                   </span>
