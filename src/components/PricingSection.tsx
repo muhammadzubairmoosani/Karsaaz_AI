@@ -54,7 +54,7 @@ const PricingSection = () => {
   // Check if user is already subscribed to a specific price ID
   const isAlreadySubscribed = (priceId: string): boolean => {
     return userSubscriptions.some(
-      (sub) => sub.stripe_subscription_id === priceId
+      (sub) => sub.stripe_subscription_id === priceId && sub.is_active
     );
   };
 
@@ -292,13 +292,9 @@ const PricingSection = () => {
               <ul className="space-y-3">
                 {/* Add feature list items here */}
                 <li className="flex items-center">
-                  <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3">
-                    <img
-                      src="/CheckCircle.svg"
-                      alt="Check"
-                      className="w-3 h-3"
-                    />
-                  </div>
+                  {/* <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center mr-3"> */}
+                  <img src="/CheckCircle.svg" alt="Check" className="w-6 h-6" />
+                  {/* </div> */}
                   <span className="text-indigo-950 text-lg font-normal leading-tight">
                     Shifa AI, Business Plan
                   </span>
