@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { authAPI } from "@/lib/api";
-import { Loader2, X, Download, Printer } from "lucide-react";
+import { Loader2, Download, Printer } from "lucide-react";
 import { FiSearch } from "react-icons/fi";
 
 // Invoice interface based on API response
@@ -21,16 +21,6 @@ interface Invoice {
       currency: string;
     }>;
   };
-}
-
-interface InvoicesResponse {
-  user_email: string;
-  stripe_customer_id: string;
-  page: number;
-  per_page: number;
-  total_invoice_count: number;
-  total_pages: number;
-  invoices: Invoice[];
 }
 
 // Helper function to format date
@@ -96,7 +86,7 @@ export default function BillingInvoicesTable() {
 
   const itemsPerPage = 10;
 
-  // Fetch invoices on component mount
+  // Fetch invoices on component mount and when page changes
   useEffect(() => {
     const fetchInvoices = async () => {
       try {
@@ -121,6 +111,11 @@ export default function BillingInvoicesTable() {
 
     fetchInvoices();
   }, [currentPage]);
+
+  // Reset to first page when search changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search]);
 
   // Transform API data to table format
   const transformedInvoices = invoices.map((invoice) => ({
@@ -328,23 +323,58 @@ export default function BillingInvoicesTable() {
       {totalPages > 1 && (
         <div className="flex items-center justify-between mt-6 pt-4 border-t border-gray-100">
           <div className="text-sm text-gray-600">
-            Showing page {currentPage} of {totalPages}
+            Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
+            {Math.min(currentPage * itemsPerPage, totalCount)} of {totalCount}{" "}
+            invoices
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
-              className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               Previous
             </button>
-            <span className="px-3 py-1 text-sm bg-purple-100 text-purple-600 rounded-lg">
-              {currentPage}
-            </span>
+
+            {/* Page Numbers */}
+            <div className="flex items-center gap-1">
+              {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                let pageNum;
+                if (totalPages <= 5) {
+                  pageNum = i + 1;
+                } else if (currentPage <= 3) {
+                  pageNum = i + 1;
+                } else if (currentPage >= totalPages - 2) {
+                  pageNum = totalPages - 4 + i;
+                } else {
+                  pageNum = currentPage - 2 + i;
+                }
+
+                return (
+                  <button
+                    key={pageNum}
+                    onClick={() => handlePageChange(pageNum)}
+                    className={`px-3 py-1 text-sm rounded-lg transition-colors ${
+                      currentPage === pageNum
+                        ? "bg-purple-100 text-purple-600 font-medium"
+                        : "border border-gray-300 hover:bg-gray-50"
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                );
+              })}
+
+              {/* Show ellipsis if there are more pages */}
+              {totalPages > 5 && currentPage < totalPages - 2 && (
+                <span className="px-2 text-gray-400">...</span>
+              )}
+            </div>
+
             <button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               Next
             </button>
