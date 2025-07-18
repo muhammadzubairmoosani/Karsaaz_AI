@@ -8,6 +8,7 @@ import DashboardHeader from "@/components/layout/DashboardHeader";
 import DashboardStats from "@/components/layout/DashboardStats";
 import OrderHistory from "@/components/layout/OrderHistory";
 import SubscriptionsTable from "@/components/layout/SubscriptionsTable";
+import BillingInvoicesTable from "@/components/layout/BillingInvoicesTable";
 import AccountDetails from "@/components/layout/AccountDetails";
 import { Subscription } from "@/lib/api";
 import { X } from "lucide-react";
@@ -109,16 +110,7 @@ export default function DashboardLayout() {
       case "account-details":
         return <AccountDetails />;
       case "billing-invoices":
-        return (
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">
-              Billing and Invoices
-            </h2>
-            <p className="text-gray-600">
-              Billing and invoices management coming soon...
-            </p>
-          </div>
-        );
+        return <BillingInvoicesTable />;
       default:
         return <SubscriptionsTable />;
     }

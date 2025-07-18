@@ -440,6 +440,51 @@ export const authAPI = {
     }
   },
 
+  // Get Customer Invoices
+  getCustomerInvoices: async (page: number = 1, per_page: number = 10): Promise<{
+    user_email: string;
+    stripe_customer_id: string;
+    page: number;
+    per_page: number;
+    total_invoice_count: number;
+    total_pages: number;
+    invoices: Array<{
+      id: string;
+      number: string;
+      created: number;
+      status: string;
+      total: number;
+      currency: string;
+      hosted_invoice_url: string;
+      invoice_pdf: string;
+      lines: {
+        data: Array<{
+          description: string;
+          amount: number;
+          currency: string;
+        }>;
+      };
+    }>;
+  }> => {
+    try {
+      console.log('🚀 Fetching customer invoices...');
+      
+      const response = await apiClient.get(`/customer-invoices?page=${page}&per_page=${per_page}`);
+      
+      console.log('✅ Customer invoices response:', response.data);
+      
+      return response.data;
+    } catch (error) {
+      console.error('❌ Get customer invoices error:', error);
+      if (axios.isAxiosError(error)) {
+        const errorData = error.response?.data as ErrorResponse;
+        const message = errorData?.detail?.[0]?.msg || error.message;
+        throw new Error(message);
+      }
+      throw error;
+    }
+  },
+
   // Update User
   updateUser: async (userData: { first_name: string; last_name: string }): Promise<{ message: string; user: { id: number; first_name: string; last_name: string; email: string } }> => {
     try {

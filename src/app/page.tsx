@@ -1,9 +1,4 @@
 "use client";
-import React from "react";
-// import { authAPI, Subscription } from "@/lib/api";
-// import axios from "axios";
-// import { useAuth } from "@/store/authStore";
-// import AuthDrawer from "@/components/auth/AuthDrawer";
 import Hero from "@/components/Hero";
 import AboutUs from "@/components/AboutUs";
 import Features from "@/components/Features";
@@ -16,136 +11,7 @@ import DownloadAppSection from "@/components/DownloadAppSection";
 import FooterSection from "@/components/FooterSection";
 import PricingSection from "@/components/PricingSection";
 
-// Price ID Constants
-// const PRICE_IDS = {
-//   // Free Trial
-//   FREE_TRIAL: "price_1Rl7rkFbQiY6rDWWHoIEGPqL",
-
-//   // Primary Plan
-//   PRIMARY: {
-//     MONTHLY: "price_1RiBgAFbQiY6rDWWsWOPIq5y",
-//     ANNUAL: "price_1RiBijFbQiY6rDWWvBzNG4T9",
-//   },
-
-//   // Pro Plan
-//   PRO: {
-//     MONTHLY: "price_1RiW9ZFbQiY6rDWWW9kwuVlN",
-//     ANNUAL: "price_1RiWAvFbQiY6rDWWNh9QGd0l",
-//   },
-
-//   // Enterprise Plan
-//   ENTERPRISE: {
-//     MONTHLY: "price_1RiWCqFbQiY6rDWWOJgwbAnB",
-//     ANNUAL: "price_1RiWCqFbQiY6rDWWvpHIUkdu",
-//   },
-// } as const;
-
 export default function Home() {
-  // const [isAnnual, setIsAnnual] = useState(false);
-  // const [processingPriceId, setProcessingPriceId] = useState<string | null>(
-  //   null
-  // );
-  // const [isAuthDrawerOpen, setIsAuthDrawerOpen] = useState(false);
-  // const [isLoading, setIsLoading] = useState(false);
-  // const [userSubscriptions, setUserSubscriptions] = useState<Subscription[]>(
-  //   []
-  // );
-  // const { user, isAuthenticated } = useAuth();
-
-  // Fetch user subscriptions when logged in
-  // useEffect(() => {
-  //   const fetchUserSubscriptions = async () => {
-  //     if (isAuthenticated && user) {
-  //       try {
-  //         const response = await authAPI.getUserSubscriptions();
-  //         console.log("🔍 User active subscription:", response);
-  //         setUserSubscriptions(response ? [response] : []);
-  //       } catch (error) {
-  //         console.error("Failed to fetch user subscriptions:", error);
-  //       }
-  //     }
-  //   };
-
-  //   fetchUserSubscriptions();
-  // }, [isAuthenticated, user]);
-
-  // // Check if user is already subscribed to a specific price ID
-  // const isAlreadySubscribed = (priceId: string): boolean => {
-  //   return userSubscriptions.some(
-  //     (sub) => sub.stripe_subscription_id === priceId
-  //   );
-  // };
-
-  // const handleCheckout = async (price_id: string) => {
-  //   console.log("🔍 handleCheckout called with price_id:", price_id);
-  //   console.log("🔍 Authentication state:", { isAuthenticated, user });
-  //   console.log("🔍 Loading state:", isLoading);
-
-  //   // Check if user is authenticated
-  //   if (!isAuthenticated || !user) {
-  //     console.log("🔍 User not authenticated, opening auth drawer");
-  //     setIsAuthDrawerOpen(true);
-  //     return;
-  //   }
-  //   setIsLoading(true);
-  //   setProcessingPriceId(price_id);
-  //   try {
-  //     console.log("🚀 Creating checkout session for price_id:", price_id);
-
-  //     const response = await authAPI.createCheckoutSession(price_id);
-
-  //     console.log("✅ Checkout session response:", response);
-
-  //     const { checkout_url } = response;
-  //     if (checkout_url) {
-  //       console.log("🔗 Redirecting to checkout URL:", checkout_url);
-  //       window.location.href = checkout_url;
-  //     } else {
-  //       alert("Unexpected response from server. Please try again.");
-  //     }
-  //   } catch (error: unknown) {
-  //     console.error("❌ Checkout error:", error);
-  //     let message = "Failed to create checkout session";
-
-  //     if (axios.isAxiosError(error)) {
-  //       console.log("🔍 Checkout error details:", {
-  //         status: error.response?.status,
-  //         statusText: error.response?.statusText,
-  //         url: error.config?.url,
-  //         data: error.response?.data,
-  //       });
-
-  //       if (error.response?.data) {
-  //         if (typeof error.response.data === "string") {
-  //           message = error.response.data;
-  //         } else if (typeof error.response.data === "object") {
-  //           const errorData = error.response.data as Record<string, unknown>;
-  //           if (errorData.detail) {
-  //             if (typeof errorData.detail === "string") {
-  //               message = errorData.detail;
-  //             } else if (Array.isArray(errorData.detail)) {
-  //               const detailItem = errorData.detail[0] as Record<
-  //                 string,
-  //                 unknown
-  //               >;
-  //               message = (detailItem?.msg as string) || message;
-  //             }
-  //           } else if (errorData.error) {
-  //             message = errorData.error as string;
-  //           }
-  //         }
-  //       }
-  //     } else if (error instanceof Error) {
-  //       message = error.message;
-  //     }
-
-  //     alert("Error: " + message);
-  //   } finally {
-  //     setProcessingPriceId(null);
-  //     setIsLoading(false);
-  //   }
-  // };
-
   const featuresCards = [
     {
       icon: "/7.png",
@@ -270,11 +136,22 @@ export default function Home() {
 
   return (
     <>
+      {/* Hero Section */}
       <Hero />
+
+      {/* About Us Section */}
       <AboutUs />
+
+      {/* Features Section */}
       <Features featuresCards={featuresCards} />
+
+      {/* Services Carousel Section */}
       <ServicesCarousel />
+
+      {/* Business Stream Section */}
       <BusinessStream />
+
+      {/* Helping Businesses Section */}
       <HelpingBusinesses statisticsData={statisticsData} />
 
       {/* Pricing Section */}
@@ -291,16 +168,6 @@ export default function Home() {
 
       {/* Footer Section */}
       <FooterSection />
-
-      {/* <AuthDrawer
-        open={isAuthDrawerOpen}
-        onOpenChange={(open) => {
-          setIsAuthDrawerOpen(open);
-          if (!open) {
-            setProcessingPriceId(null);
-          }
-        }}
-      /> */}
     </>
   );
 }

@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { authAPI, Subscription } from "@/lib/api";
 import axios from "axios";
 import { useAuth } from "@/store/authStore";
+import AuthDrawer from "@/components/auth/AuthDrawer";
 
 // Price ID Constants
 const PRICE_IDS = {
@@ -34,6 +35,7 @@ const PricingSection = () => {
   const [userSubscriptions, setUserSubscriptions] = useState<Subscription[]>(
     []
   );
+  const [isAuthDrawerOpen, setIsAuthDrawerOpen] = useState(false);
   const { user, isAuthenticated } = useAuth();
 
   // Fetch user subscriptions when logged in
@@ -60,9 +62,10 @@ const PricingSection = () => {
 
   const handleCheckout = async (price_id: string) => {
     if (!isAuthenticated || !user) {
-      // Optionally, trigger auth drawer in parent or show a message
+      setIsAuthDrawerOpen(true);
       return;
     }
+
     setIsLoading(true);
     setProcessingPriceId(price_id);
     try {
@@ -531,6 +534,16 @@ const PricingSection = () => {
           </div>
         </div>
       </div>
+
+      <AuthDrawer
+        open={isAuthDrawerOpen}
+        onOpenChange={(open) => {
+          setIsAuthDrawerOpen(open);
+          if (!open) {
+            setProcessingPriceId(null);
+          }
+        }}
+      />
     </section>
   );
 };
