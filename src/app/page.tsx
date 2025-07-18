@@ -148,46 +148,46 @@ export default function Home() {
 
   const featuresCards = [
     {
-      icon: "/hammer.png",
+      icon: "/7.png",
       alt: "Hammer Icon",
-      title: "Shifa AI – Health & Wellness Assistant",
+      title: "Competitor Intelligence",
+      description:
+        "This attribute offers insights into competitors' strategy, strengths, and weaknesses. Examine their positioning in the market, pricing strategy, customer attitudes, and product offerings. Through data-driven insights, companies can tweak their strategies so as to remain competitive in the challenging market.",
+    },
+    {
+      icon: "/8.png",
+      alt: "Hammer Icon",
+      title: "Digital Safety Scanner (Cybersecurity Tools)",
+      description:
+        "In today’s digital world, one wrong click can expose your data or finances. Karsaaz AI provides AI-powered tools to assess digital safety before clicking. Scan websites, domains, emails, IPs, and QR codes. Get AI-estimated trust scores and scam alerts.",
+    },
+    {
+      icon: "/9.png",
+      alt: "Hammer Icon",
+      title: "⁠Business Idea Validation (Trade & Market Insight)",
+      description:
+        "Don’t invest based on guesswork. Karsaaz AI offers AI-supported insights on market trends, demand analysis, import/export flows, and global logistics. Discover what’s trending, who’s importing your product, and more.",
+    },
+    {
+      icon: "/10.png",
+      alt: "Hammer Icon",
+      title: "Find Buyers & Sellers (Trade Assistant)",
+      description:
+        "Looking to export or find suppliers? With Karsaaz AI, access buyer/seller leads based on public trade databases. Filter by product, region, and demand index. Connect with verified leads from trusted sources.",
+    },
+    {
+      icon: "/11.png",
+      alt: "Hammer Icon",
+      title: "Health AI – Health & Wellness Assistant",
       description:
         "Describe your symptoms and let Shifa AI provide personalized wellness guidance. Receive mental health support, symptom tips, and smart nutrition advice.",
     },
     {
-      icon: "/hammer.png",
+      icon: "/12.png",
       alt: "Hammer Icon",
-      title: "Shifa AI – Health & Wellness Assistant",
+      title: "Global Trade Intelligence (Import/Export Flows)",
       description:
-        "Describe your symptoms and let Shifa AI provide personalized wellness guidance. Receive mental health support, symptom tips, and smart nutrition advice.",
-    },
-    {
-      icon: "/hammer.png",
-      alt: "Hammer Icon",
-      title: "Shifa AI – Health & Wellness Assistant",
-      description:
-        "Describe your symptoms and let Shifa AI provide personalized wellness guidance. Receive mental health support, symptom tips, and smart nutrition advice.",
-    },
-    {
-      icon: "/hammer.png",
-      alt: "Hammer Icon",
-      title: "Shifa AI – Health & Wellness Assistant",
-      description:
-        "Describe your symptoms and let Shifa AI provide personalized wellness guidance. Receive mental health support, symptom tips, and smart nutrition advice.",
-    },
-    {
-      icon: "/hammer.png",
-      alt: "Hammer Icon",
-      title: "Shifa AI – Health & Wellness Assistant",
-      description:
-        "Describe your symptoms and let Shifa AI provide personalized wellness guidance. Receive mental health support, symptom tips, and smart nutrition advice.",
-    },
-    {
-      icon: "/hammer.png",
-      alt: "Hammer Icon",
-      title: "Shifa AI – Health & Wellness Assistant",
-      description:
-        "Describe your symptoms and let Shifa AI provide personalized wellness guidance. Receive mental health support, symptom tips, and smart nutrition advice.",
+        "Explore real-time data on top importing/exporting nations, demand trends, and product-specific flows. Get country-level insights to support your export strategy.",
     },
   ];
 
