@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { authAPI } from "@/lib/api";
 import { Loader2, Download, Printer } from "lucide-react";
 import { FiSearch } from "react-icons/fi";
+import Image from "next/image";
 
 // Invoice interface based on API response
 interface Invoice {
@@ -234,29 +235,40 @@ export default function BillingInvoicesTable() {
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto">
-        <table className="w-full">
-          <thead>
+
+      <div className="relative overflow-x-auto mt-2 rounded-2xl min-h-[400px]">
+        {/* Watermark */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
+          <Image
+            src="/logo.svg"
+            alt="Watermark"
+            width={400}
+            height={400}
+            className="w-2/3 max-w-lg"
+          />
+        </div>
+        <table className="w-full relative z-10">
+          <thead className="bg-gray-50">
             <tr className="border-b border-gray-100">
-              <th className="text-left py-4 px-4 text-sm font-medium text-gray-500">
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Invoice #
               </th>
-              <th className="text-left py-4 px-4 text-sm font-medium text-gray-500">
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Date
               </th>
-              <th className="text-left py-4 px-4 text-sm font-medium text-gray-500">
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Plan Name
               </th>
-              <th className="text-left py-4 px-4 text-sm font-medium text-gray-500">
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Due
               </th>
-              <th className="text-left py-4 px-4 text-sm font-medium text-gray-500">
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Amount
               </th>
-              <th className="text-left py-4 px-4 text-sm font-medium text-gray-500">
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Status
               </th>
-              <th className="text-left py-4 px-4 text-sm font-medium text-gray-500">
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Actions
               </th>
             </tr>
@@ -264,37 +276,38 @@ export default function BillingInvoicesTable() {
           <tbody>
             {sortedInvoices.length === 0 ? (
               <tr>
-                <td colSpan={7} className="text-center py-8 text-gray-500">
-                  No invoices found
+                <td
+                  colSpan={7}
+                  className="px-6 py-24 text-center text-gray-500"
+                >
+                  No subscriptions found
                 </td>
               </tr>
             ) : (
               sortedInvoices.map((invoice, index) => (
                 <tr
-                  key={invoice.originalData.id}
-                  className={`border-b border-gray-50 ${
-                    index % 2 === 0 ? "bg-white" : "bg-gray-50"
-                  }`}
+                  key={index}
+                  className="hover:bg-[#f7f5fd] transition-colors"
                 >
-                  <td className="py-4 px-4 text-sm text-gray-900">
+                  <td className="px-6 py-4 whitespace-nowrap text-base font-semibold text-gray-700">
                     {invoice.invoiceNumber}
                   </td>
-                  <td className="py-4 px-4 text-sm text-gray-900">
+                  <td className="px-6 py-4 whitespace-nowrap text-base font-semibold text-gray-700">
                     {invoice.date}
                   </td>
-                  <td className="py-4 px-4 text-sm font-semibold text-gray-900">
+                  <td className="px-6 py-4 whitespace-nowrap text-base font-semibold text-gray-700">
                     {invoice.planName}
                   </td>
-                  <td className="py-4 px-4 text-sm text-gray-900">
+                  <td className="px-6 py-4 whitespace-nowrap text-base font-semibold text-gray-700">
                     {invoice.due}
                   </td>
-                  <td className="py-4 px-4 text-sm text-gray-900">
+                  <td className="px-6 py-4 whitespace-nowrap text-base font-semibold text-gray-700">
                     {invoice.amount}
                   </td>
-                  <td className="py-4 px-4">
+                  <td className="px-6 py-4 whitespace-nowrap text-base font-semibold text-gray-700">
                     {getStatusBadge(invoice.status)}
                   </td>
-                  <td className="py-4 px-4">
+                  <td className="px-6 py-4 whitespace-nowrap text-base font-semibold text-gray-700">
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => handleDownload(invoice.originalData)}
