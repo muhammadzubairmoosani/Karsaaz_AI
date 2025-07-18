@@ -333,67 +333,56 @@ export default function BillingInvoicesTable() {
       </div>
 
       {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="flex items-center justify-between mt-6 pt-4 border-t border-gray-100">
-          <div className="text-sm text-gray-600">
-            Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
-            {Math.min(currentPage * itemsPerPage, totalCount)} of {totalCount}{" "}
-            invoices
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => handlePageChange(currentPage - 1)}
-              disabled={currentPage === 1}
-              className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-            >
-              Previous
-            </button>
-
-            {/* Page Numbers */}
-            <div className="flex items-center gap-1">
-              {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                let pageNum;
-                if (totalPages <= 5) {
-                  pageNum = i + 1;
-                } else if (currentPage <= 3) {
-                  pageNum = i + 1;
-                } else if (currentPage >= totalPages - 2) {
-                  pageNum = totalPages - 4 + i;
-                } else {
-                  pageNum = currentPage - 2 + i;
-                }
-
-                return (
-                  <button
-                    key={pageNum}
-                    onClick={() => handlePageChange(pageNum)}
-                    className={`px-3 py-1 text-sm rounded-lg transition-colors ${
-                      currentPage === pageNum
-                        ? "bg-purple-100 text-purple-600 font-medium"
-                        : "border border-gray-300 hover:bg-gray-50"
-                    }`}
-                  >
-                    {pageNum}
-                  </button>
-                );
-              })}
-
-              {/* Show ellipsis if there are more pages */}
-              {totalPages > 5 && currentPage < totalPages - 2 && (
-                <span className="px-2 text-gray-400">...</span>
-              )}
-            </div>
-
-            <button
-              onClick={() => handlePageChange(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-            >
-              Next
-            </button>
-          </div>
+      <div className="flex flex-col md:flex-row items-center justify-between px-2 py-4 mt-2">
+        <div className="text-sm text-gray-400 mb-2 md:mb-0">
+          Showing data {(currentPage - 1) * itemsPerPage + 1} to{" "}
+          {Math.min(currentPage * itemsPerPage, totalCount)} of{" "}
+          {totalCount.toLocaleString()} entries
         </div>
-      )}
+        <div className="flex items-center space-x-2">
+          <button
+            onClick={() => handlePageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+            className="px-3 py-2 text-base rounded-xl border border-gray-200 bg-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#f7f5fd]"
+          >
+            &lt;
+          </button>
+          {/* Page numbers */}
+          {Array.from({ length: Math.min(4, totalPages) }, (_, i) => i + 1).map(
+            (page) => (
+              <button
+                key={page}
+                onClick={() => handlePageChange(page)}
+                className={`px-3 py-2 text-base rounded-xl border border-gray-200 bg-white font-bold transition-all duration-200 ${
+                  currentPage === page
+                    ? "bg-gradient-to-br from-[#a084fa] to-[#7c47ff] text-white border-none"
+                    : "hover:bg-[#f7f5fd] text-gray-700"
+                }`}
+              >
+                {page}
+              </button>
+            )
+          )}
+          {totalPages > 4 && (
+            <>
+              <span className="px-2 text-gray-400">...</span>
+              <button
+                onClick={() => handlePageChange(totalPages)}
+                className="px-3 py-2 text-base rounded-xl border border-gray-200 bg-white hover:bg-[#f7f5fd] text-gray-700"
+              >
+                {totalPages}
+              </button>
+            </>
+          )}
+          <button
+            onClick={() => handlePageChange(currentPage + 1)}
+            disabled={currentPage >= totalPages}
+            className="px-3 py-2 text-base rounded-xl border border-gray-200 bg-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#f7f5fd]"
+          >
+            &gt;
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
