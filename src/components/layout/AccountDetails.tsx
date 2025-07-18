@@ -6,12 +6,46 @@ import { User, Mail, Phone, MapPin, Calendar, Shield, X } from "lucide-react";
 import { authAPI } from "@/lib/api";
 
 export default function AccountDetails() {
-  const { user, logout } = useAuth();
+  const { user, logout, updateUser } = useAuth();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isUpdating, setIsUpdating] = useState(false);
+  const [editForm, setEditForm] = useState({
+    first_name: user?.first_name || "",
+    last_name: user?.last_name || "",
+  });
 
   const handleDeleteAccount = () => {
     setShowDeleteModal(true);
+  };
+
+  const handleEditProfile = () => {
+    setEditForm({
+      first_name: user?.first_name || "",
+      last_name: user?.last_name || "",
+    });
+    setShowEditModal(true);
+  };
+
+  const handleUpdateProfile = async () => {
+    if (!editForm.first_name.trim() || !editForm.last_name.trim()) {
+      alert("First name and last name are required");
+      return;
+    }
+
+    try {
+      setIsUpdating(true);
+      await updateUser(editForm);
+      setShowEditModal(false);
+    } catch (error) {
+      console.error("Failed to update profile:", error);
+      alert(
+        error instanceof Error ? error.message : "Failed to update profile"
+      );
+    } finally {
+      setIsUpdating(false);
+    }
   };
 
   const confirmDeleteAccount = async () => {
@@ -211,7 +245,10 @@ export default function AccountDetails() {
       {/* Action Buttons */}
       <div className="mt-8 pt-6 border-t border-gray-100">
         <div className="flex flex-col sm:flex-row gap-3">
-          <button className="bg-gradient-to-br from-[#a084fa] to-[#7c47ff] hover:from-[#7c47ff] hover:to-[#a084fa] text-white px-6 py-3 rounded-xl font-semibold shadow-sm transition-all duration-200">
+          <button
+            onClick={handleEditProfile}
+            className="bg-gradient-to-br from-[#a084fa] to-[#7c47ff] hover:from-[#7c47ff] hover:to-[#a084fa] text-white px-6 py-3 rounded-xl font-semibold shadow-sm transition-all duration-200"
+          >
             Edit Profile
           </button>
           <button className="border border-gray-300 text-gray-700 px-6 py-3 rounded-xl font-semibold hover:bg-gray-50 transition-colors">
@@ -226,6 +263,88 @@ export default function AccountDetails() {
           </button>
         </div>
       </div>
+
+      {/* Edit Profile Modal */}
+      {showEditModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[99999]">
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full mx-4 relative">
+            {/* Close button */}
+            <button
+              onClick={() => setShowEditModal(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Modal content */}
+            <div className="text-center">
+              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <User className="w-8 h-8 text-purple-600" />
+              </div>
+
+              <h3 className="text-xl font-bold text-gray-900 mb-2">
+                Edit Profile
+              </h3>
+              <p className="text-gray-600 mb-6">
+                Update your personal information
+              </p>
+
+              <div className="space-y-4 text-left">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    First Name *
+                  </label>
+                  <input
+                    type="text"
+                    value={editForm.first_name}
+                    onChange={(e) =>
+                      setEditForm((prev) => ({
+                        ...prev,
+                        first_name: e.target.value,
+                      }))
+                    }
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    placeholder="Enter first name"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Last Name *
+                  </label>
+                  <input
+                    type="text"
+                    value={editForm.last_name}
+                    onChange={(e) =>
+                      setEditForm((prev) => ({
+                        ...prev,
+                        last_name: e.target.value,
+                      }))
+                    }
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    placeholder="Enter last name"
+                  />
+                </div>
+              </div>
+
+              <div className="flex gap-3 mt-6">
+                <button
+                  onClick={() => setShowEditModal(false)}
+                  className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleUpdateProfile}
+                  disabled={isUpdating}
+                  className="flex-1 px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-xl font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isUpdating ? "Updating..." : "Update Profile"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Delete Account Confirmation Modal */}
       {showDeleteModal && (

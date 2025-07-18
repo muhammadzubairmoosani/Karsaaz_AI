@@ -440,6 +440,58 @@ export const authAPI = {
     }
   },
 
+  // Update User
+  updateUser: async (userData: { first_name: string; last_name: string }): Promise<{ message: string; user: { id: number; first_name: string; last_name: string; email: string } }> => {
+    try {
+      console.log('🚀 Updating user profile:', userData);
+      
+      // Convert to URLSearchParams for form-urlencoded
+      const formData = new URLSearchParams();
+      formData.append('first_name', userData.first_name);
+      formData.append('last_name', userData.last_name);
+      
+      const response = await apiClient.put<{ message: string; user: { id: number; first_name: string; last_name: string; email: string } }>('/update-user', formData);
+      
+      console.log('✅ Update user response:', response.data);
+      
+      return response.data;
+    } catch (error) {
+      console.error('❌ Update user error:', error);
+      if (axios.isAxiosError(error)) {
+        console.log('🔍 Update user error details:', {
+          status: error.response?.status,
+          statusText: error.response?.statusText,
+          url: error.config?.url,
+          data: error.response?.data
+        });
+        
+        // Handle different error response formats
+        let errorMessage = 'Failed to update profile';
+        
+        if (error.response?.data) {
+          if (typeof error.response.data === 'string') {
+            errorMessage = error.response.data;
+          } else if (typeof error.response.data === 'object') {
+            const errorData = error.response.data as Record<string, unknown>;
+            if (errorData.detail) {
+              if (typeof errorData.detail === 'string') {
+                errorMessage = errorData.detail;
+              } else if (Array.isArray(errorData.detail)) {
+                const detailItem = errorData.detail[0] as Record<string, unknown>;
+                errorMessage = (detailItem?.msg as string) || errorMessage;
+              }
+            } else if (errorData.error) {
+              errorMessage = errorData.error as string;
+            }
+          }
+        }
+        
+        throw new Error(errorMessage);
+      }
+      throw error;
+    }
+  },
+
   // Delete Account
   deleteAccount: async (email: string): Promise<{ message: string }> => {
     try {

@@ -30,6 +30,7 @@ interface AuthState {
   signup: (userData: SignupFormData) => Promise<void>;
   logout: () => Promise<void>;
   forgotPassword: (email: string) => Promise<void>;
+  updateUser: (userData: { first_name: string; last_name: string }) => Promise<void>;
   clearError: () => void;
   initializeAuth: () => void;
 }
@@ -188,6 +189,30 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
+      // Update user action
+      updateUser: async (userData: { first_name: string; last_name: string }) => {
+        set({ isLoading: true, error: null });
+        try {
+          const response = await authAPI.updateUser(userData);
+          
+          // Update the user state with the new data
+          set((state) => ({
+            user: state.user ? {
+              ...state.user,
+              first_name: response.user.first_name,
+              last_name: response.user.last_name,
+            } : null,
+            isLoading: false,
+          }));
+        } catch (error) {
+          set({
+            isLoading: false,
+            error: error instanceof Error ? error.message : "Failed to update user",
+          });
+          throw error;
+        }
+      },
+
       // Clear error
       clearError: () => {
         set({ error: null });
@@ -251,6 +276,7 @@ export const useAuth = () => {
     signup: authStore.signup,
     logout: authStore.logout,
     forgotPassword: authStore.forgotPassword,
+    updateUser: authStore.updateUser,
     clearError: authStore.clearError,
     initializeAuth: authStore.initializeAuth,
   };
