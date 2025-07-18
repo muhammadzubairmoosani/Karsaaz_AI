@@ -9,6 +9,30 @@ import axios from "axios";
 import { useAuth } from "@/store/authStore";
 import AuthDrawer from "@/components/auth/AuthDrawer";
 
+// Price ID Constants
+const PRICE_IDS = {
+  // Free Trial
+  FREE_TRIAL: "price_1Rl7rkFbQiY6rDWWHoIEGPqL",
+
+  // Primary Plan
+  PRIMARY: {
+    MONTHLY: "price_1RiBgAFbQiY6rDWWsWOPIq5y",
+    ANNUAL: "price_1RiBijFbQiY6rDWWvBzNG4T9",
+  },
+
+  // Pro Plan
+  PRO: {
+    MONTHLY: "price_1RiW9ZFbQiY6rDWWW9kwuVlN",
+    ANNUAL: "price_1RiWAvFbQiY6rDWWNh9QGd0l",
+  },
+
+  // Enterprise Plan
+  ENTERPRISE: {
+    MONTHLY: "price_1RiWCqFbQiY6rDWWOJgwbAnB",
+    ANNUAL: "price_1RiWCqFbQiY6rDWWvpHIUkdu",
+  },
+} as const;
+
 export default function Home() {
   const [isAnnual, setIsAnnual] = useState(false);
   const [processingPriceId, setProcessingPriceId] = useState<string | null>(
@@ -579,7 +603,7 @@ export default function Home() {
         id="pricing"
         className="py-20 bg-gradient-to-br from-purple-50 to-blue-50"
       >
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center mb-16">
             <h2 className=" text-indigo-950 text-4xl font-medium font-['Poppins'] leading-[62px]">
@@ -982,10 +1006,10 @@ export default function Home() {
 
               <button
                 className="w-full px-7 py-5 bg-gradient-to-r from-purple-400 to-violet-500 rounded-[43.40px] shadow-[0px_1.4100046157836914px_2.397007703781128px_0px_rgba(68,68,68,0.02),0px_6.2040205001831055px_4.963216304779053px_0px_rgba(68,68,68,0.04),0px_15.228050231933594px_9.898232460021973px_0px_rgba(68,68,68,0.05),0px_29.328096389770508px_19.401662826538086px_0px_rgba(68,68,68,0.06),0px_49.35015869140625px_35.673118591308594px_0px_rgba(68,68,68,0.08),0px_76.14025115966797px_60.912200927734375px_0px_rgba(68,68,68,0.10)] inline-flex justify-center items-center gap-1 text-white text-sm font-bold leading-none"
-                onClick={() => handleCheckout("price_1Rl7rkFbQiY6rDWWHoIEGPqL")}
+                onClick={() => handleCheckout(PRICE_IDS.FREE_TRIAL)}
                 disabled={isLoading}
               >
-                {processingPriceId === "price_1Rl7rkFbQiY6rDWWHoIEGPqL"
+                {processingPriceId === PRICE_IDS.FREE_TRIAL
                   ? "Processing..."
                   : "7 Days Free Trail"}
               </button>
@@ -1345,19 +1369,22 @@ export default function Home() {
                 onClick={() =>
                   handleCheckout(
                     isAnnual
-                      ? "price_1RiBijFbQiY6rDWWvBzNG4T9"
-                      : "price_1RiBgAFbQiY6rDWWsWOPIq5y"
+                      ? PRICE_IDS.PRIMARY.ANNUAL
+                      : PRICE_IDS.PRIMARY.MONTHLY
                   )
                 }
                 disabled={isLoading}
               >
                 {processingPriceId ===
                 (isAnnual
-                  ? "price_1RiBijFbQiY6rDWWvBzNG4T9"
-                  : "price_1RiBgAFbQiY6rDWWsWOPIq5y")
+                  ? PRICE_IDS.PRIMARY.ANNUAL
+                  : PRICE_IDS.PRIMARY.MONTHLY)
                   ? "Processing..."
                   : "Get started"}
               </button>
+              <span className="text-slate-500 text-xs font-normal leading-tight">
+                All the prices are exclusive of taxes
+              </span>
             </div>
 
             {/* Pro Plan - Featured */}
@@ -1727,20 +1754,19 @@ export default function Home() {
                 className="w-full px-7 py-5 bg-gradient-to-r from-purple-400 to-violet-500 rounded-[43.40px] shadow-[0px_1.4100046157836914px_2.397007703781128px_0px_rgba(68,68,68,0.02),0px_6.2040205001831055px_4.963216304779053px_0px_rgba(68,68,68,0.04),0px_15.228050231933594px_9.898232460021973px_0px_rgba(68,68,68,0.05),0px_29.328096389770508px_19.401662826538086px_0px_rgba(68,68,68,0.06),0px_49.35015869140625px_35.673118591308594px_0px_rgba(68,68,68,0.08),0px_76.14025115966797px_60.912200927734375px_0px_rgba(68,68,68,0.10)] inline-flex justify-center items-center gap-1 text-white text-sm font-bold leading-none"
                 onClick={() =>
                   handleCheckout(
-                    isAnnual
-                      ? "price_1RiWAvFbQiY6rDWWNh9QGd0l"
-                      : "price_1RiW9ZFbQiY6rDWWW9kwuVlN"
+                    isAnnual ? PRICE_IDS.PRO.ANNUAL : PRICE_IDS.PRO.MONTHLY
                   )
                 }
                 disabled={isLoading}
               >
                 {processingPriceId ===
-                (isAnnual
-                  ? "price_1RiWAvFbQiY6rDWWNh9QGd0l"
-                  : "price_1RiW9ZFbQiY6rDWWW9kwuVlN")
+                (isAnnual ? PRICE_IDS.PRO.ANNUAL : PRICE_IDS.PRO.MONTHLY)
                   ? "Processing..."
                   : "Get started"}
               </button>
+              <span className="text-neutral-300 text-xs font-normal leading-tightt">
+                All the prices are exclusive of taxes
+              </span>
             </div>
 
             {/* Enterprise Plan */}
@@ -2087,19 +2113,22 @@ export default function Home() {
                 onClick={() =>
                   handleCheckout(
                     isAnnual
-                      ? "price_1RiWCqFbQiY6rDWWvpHIUkdu"
-                      : "price_1RiWCqFbQiY6rDWWOJgwbAnB"
+                      ? PRICE_IDS.ENTERPRISE.ANNUAL
+                      : PRICE_IDS.ENTERPRISE.MONTHLY
                   )
                 }
                 disabled={isLoading}
               >
                 {processingPriceId ===
                 (isAnnual
-                  ? "price_1RiWCqFbQiY6rDWWvpHIUkdu"
-                  : "price_1RiWCqFbQiY6rDWWOJgwbAnB")
+                  ? PRICE_IDS.ENTERPRISE.ANNUAL
+                  : PRICE_IDS.ENTERPRISE.MONTHLY)
                   ? "Processing..."
                   : "Get started"}
               </button>
+              <span className="text-slate-500 text-xs font-normal leading-tight">
+                All the prices are exclusive of taxes
+              </span>
             </div>
           </div>
         </div>

@@ -17,7 +17,7 @@ const apiClient: AxiosInstance = axios.create({
 apiClient.interceptors.request.use(
   (config) => {
     const token = Cookies.get('auth_token');
-    if (token) {
+      if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
@@ -384,6 +384,55 @@ export const authAPI = {
         
         // Handle different error response formats
         let errorMessage = 'Failed to create checkout session';
+        
+        if (error.response?.data) {
+          if (typeof error.response.data === 'string') {
+            errorMessage = error.response.data;
+          } else if (typeof error.response.data === 'object') {
+            const errorData = error.response.data as Record<string, unknown>;
+            if (errorData.detail) {
+              if (typeof errorData.detail === 'string') {
+                errorMessage = errorData.detail;
+              } else if (Array.isArray(errorData.detail)) {
+                const detailItem = errorData.detail[0] as Record<string, unknown>;
+                errorMessage = (detailItem?.msg as string) || errorMessage;
+              }
+            } else if (errorData.error) {
+              errorMessage = errorData.error as string;
+            }
+          }
+        }
+        
+        throw new Error(errorMessage);
+      }
+      throw error;
+    }
+  },
+
+  // Delete Account
+  deleteAccount: async (email: string): Promise<{ message: string }> => {
+    try {
+      console.log('🚀 Deleting account for email:', email);
+      
+      const response = await apiClient.delete<string>('/account-delete-website', {
+        data: { email }
+      });
+      
+      console.log('✅ Delete account response:', response.data);
+      
+      return { message: response.data || 'Account deleted successfully' };
+    } catch (error) {
+      console.error('❌ Delete account error:', error);
+      if (axios.isAxiosError(error)) {
+        console.log('🔍 Delete account error details:', {
+          status: error.response?.status,
+          statusText: error.response?.statusText,
+          url: error.config?.url,
+          data: error.response?.data
+        });
+        
+        // Handle different error response formats
+        let errorMessage = 'Failed to delete account';
         
         if (error.response?.data) {
           if (typeof error.response.data === 'string') {
